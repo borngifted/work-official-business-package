@@ -1,0 +1,19 @@
+# macOS
+.DS_Store
+
+# Incomplete/huge downloads
+*.crdownload
+
+# Dependencies (rebuild with npm install)
+node_modules/
+
+# Not published: copyrighted Data Engineer Academy source materials
+$200 - Free Bundle /
+$200 - Free Bundle -*.zip
+
+# Not published: internal pricing & ops
+01_Archive_Master_Record.html
+
+# Never publish env/secret files
+.env
+*.env

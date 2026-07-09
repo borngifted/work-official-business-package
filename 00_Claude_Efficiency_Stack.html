@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>How I Made Claude More Efficient — Install Log (Apr–Jun 2026)</title>
+<style>
+  :root{
+    --bg:#0d1117; --panel:#161b22; --panel2:#1c2330; --border:#2a3340;
+    --txt:#e6edf3; --muted:#9aa7b4; --accent:#d97757; --accent2:#7aa2ff;
+    --green:#3fb950; --blue:#58a6ff; --purple:#bc8cff; --amber:#e3b341; --pink:#f778ba;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
+    background:radial-gradient(1200px 600px at 80% -10%,#1a2230 0,var(--bg) 55%);
+    color:var(--txt); line-height:1.6; padding:48px 20px;
+  }
+  .wrap{max-width:1080px;margin:0 auto}
+  header{margin-bottom:40px;border-bottom:1px solid var(--border);padding-bottom:28px}
+  .eyebrow{color:var(--accent);font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:12px}
+  h1{font-size:40px;line-height:1.15;margin:10px 0 14px;font-weight:800;letter-spacing:-.02em}
+  h1 span{background:linear-gradient(90deg,var(--accent),#f0a787);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+  .sub{color:var(--muted);font-size:17px;max-width:760px}
+  .meta{margin-top:18px;display:flex;flex-wrap:wrap;gap:10px}
+  .pill{background:var(--panel);border:1px solid var(--border);border-radius:999px;padding:6px 14px;font-size:13px;color:var(--muted)}
+  .pill b{color:var(--txt)}
+
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:34px 0 44px}
+  .stat{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:20px}
+  .stat .n{font-size:34px;font-weight:800;color:var(--accent)}
+  .stat .l{color:var(--muted);font-size:13px;margin-top:2px}
+
+  h2{font-size:24px;margin:46px 0 6px;font-weight:800;letter-spacing:-.01em;display:flex;align-items:center;gap:10px}
+  h2 .dot{width:10px;height:10px;border-radius:3px;background:var(--accent)}
+  .section-sub{color:var(--muted);margin-bottom:22px;font-size:15px}
+
+  .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+  .card{background:linear-gradient(180deg,var(--panel),var(--panel2));border:1px solid var(--border);border-radius:16px;padding:22px;position:relative;overflow:hidden;transition:transform .15s ease,border-color .15s ease}
+  .card:hover{transform:translateY(-3px);border-color:#3a4656}
+  .card .top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+  .card h3{font-size:18px;font-weight:700}
+  .ver{font-size:12px;color:var(--muted);font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+  .badge{font-size:11px;font-weight:700;padding:3px 9px;border-radius:6px;text-transform:uppercase;letter-spacing:.04em}
+  .b-plugin{background:rgba(88,166,255,.15);color:var(--blue)}
+  .b-frame{background:rgba(188,140,255,.15);color:var(--purple)}
+  .b-mcp{background:rgba(63,185,80,.15);color:var(--green)}
+  .b-skill{background:rgba(227,179,65,.15);color:var(--amber)}
+  .b-tool{background:rgba(247,120,186,.15);color:var(--pink)}
+  .card p{color:var(--muted);font-size:14px;margin:4px 0}
+  .card .eff{margin-top:12px;padding-top:12px;border-top:1px dashed var(--border);font-size:13.5px}
+  .card .eff b{color:var(--green)}
+  .src{font-size:12px;color:#6b7785;margin-top:10px;font-family:ui-monospace,Menlo,monospace}
+
+  .timeline{border-left:2px solid var(--border);margin-left:8px;padding-left:24px}
+  .tl{position:relative;padding:10px 0 18px}
+  .tl::before{content:"";position:absolute;left:-31px;top:14px;width:12px;height:12px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px var(--bg)}
+  .tl .d{font-size:12px;color:var(--accent);font-weight:700;font-family:ui-monospace,Menlo,monospace}
+  .tl .t{font-weight:600;margin:2px 0}
+  .tl .x{color:var(--muted);font-size:14px}
+
+  .impact{background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:28px;margin-top:24px}
+  .impact ul{list-style:none}
+  .impact li{padding:10px 0;border-bottom:1px solid var(--border);display:flex;gap:14px;align-items:flex-start}
+  .impact li:last-child{border:0}
+  .impact .ico{font-size:20px;flex-shrink:0}
+  .impact b{color:var(--txt)}
+
+  footer{margin-top:54px;padding-top:24px;border-top:1px solid var(--border);color:#6b7785;font-size:13px;text-align:center}
+  @media(max-width:760px){.grid{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}h1{font-size:30px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="eyebrow">Personal Tooling Log</div>
+    <h1>How I Made <span>Claude</span> More Efficient</h1>
+    <p class="sub">A record of everything I installed into my Claude Code environment over the past two months — plugins, a full workflow framework, custom skills, governance hooks, and connected MCP services — and exactly how each one made Claude faster, more capable, and more reliable for my work.</p>
+    <div class="meta">
+      <span class="pill">Window: <b>Apr 23 – Jun 23, 2026</b></span>
+      <span class="pill">Environment: <b>Claude Code (macOS)</b></span>
+      <span class="pill">Owner: <b>digi2uai@gmail.com</b></span>
+    </div>
+  </header>
+
+  <div class="stats">
+    <div class="stat"><div class="n">4</div><div class="l">Marketplace plugins</div></div>
+    <div class="stat"><div class="n">80+</div><div class="l">GSD workflow skills</div></div>
+    <div class="stat"><div class="n">7</div><div class="l">Connected MCP servers</div></div>
+    <div class="stat"><div class="n">6</div><div class="l">Governance hooks</div></div>
+  </div>
+
+  <!-- ============ PLUGINS ============ -->
+  <h2><span class="dot"></span>Core Plugins</h2>
+  <p class="section-sub">Installed from GitHub marketplaces via <code>/plugin install</code>. These are the foundation of my efficiency stack.</p>
+  <div class="grid">
+
+    <div class="card">
+      <div class="top"><h3>superpowers</h3><span class="badge b-plugin">Plugin</span></div>
+      <div class="ver">v6.0.3 · installed Jun 11, 2026</div>
+      <p>Anthropic's official skills-discipline framework. Forces Claude to discover and follow the right skill <em>before</em> acting — brainstorming, TDD, systematic debugging, plan execution, code review.</p>
+      <div class="eff"><b>Efficiency gain:</b> Stops Claude from charging into a task half-informed. Every job now starts with the correct process, which cuts rework and dead-end attempts.</div>
+      <div class="src">anthropics/claude-plugins-official</div>
+    </div>
+
+    <div class="card">
+      <div class="top"><h3>claude-mem</h3><span class="badge b-plugin">Plugin</span></div>
+      <div class="ver">v13.8.0 · installed Jun 7 · updated Jun 21</div>
+      <p>Persistent cross-session memory. Captures observations as I work and auto-injects relevant past context into new sessions, with a searchable memory database.</p>
+      <div class="eff"><b>Efficiency gain:</b> Claude stops re-learning my projects every session. It remembers how we solved things last time — less re-explaining, faster ramp-up.</div>
+      <div class="src">thedotmack/claude-mem · auto-update on</div>
+    </div>
+
+    <div class="card">
+      <div class="top"><h3>ui-ux-pro-max</h3><span class="badge b-plugin">Plugin</span></div>
+      <div class="ver">v2.5.0 · installed Jun 6, 2026</div>
+      <p>A design-intelligence engine: 50+ styles, 161 color palettes, 57 font pairings, 99 UX guidelines, and 25 chart types across 10 stacks (React, Next, Vue, Svelte, SwiftUI, Flutter, Tailwind, shadcn…).</p>
+      <div class="eff"><b>Efficiency gain:</b> Turns "make it look good" into structured, production-ready design decisions instantly — no more vague UI guesswork.</div>
+      <div class="src">nextlevelbuilder/ui-ux-pro-max-skill</div>
+    </div>
+
+    <div class="card">
+      <div class="top"><h3>obsidian</h3><span class="badge b-plugin">Plugin</span></div>
+      <div class="ver">v1.0.1 · installed Jun 6, 2026</div>
+      <p>Full Obsidian vault toolkit — CLI control, Flavored Markdown, JSON Canvas, Bases (database views), and clean web-page extraction (Defuddle).</p>
+      <div class="eff"><b>Efficiency gain:</b> Lets Claude read from and write directly into my knowledge vault, so research and notes flow into my second brain automatically.</div>
+      <div class="src">kepano/obsidian-skills</div>
+    </div>
+
+  </div>
+
+  <!-- ============ GSD FRAMEWORK ============ -->
+  <h2><span class="dot"></span>GSD — "Get Shit Done" Workflow Framework</h2>
+  <p class="section-sub">The single biggest efficiency install: ~80 <code>gsd-*</code> skills, 30+ specialist agents, 6 governance hooks, and a custom status line — a complete project lifecycle engine. Installed Jun 6, 2026.</p>
+  <div class="grid">
+
+    <div class="card">
+      <div class="top"><h3>Planning Pipeline</h3><span class="badge b-frame">Framework</span></div>
+      <p>Structured flow: <code>new-project → discuss → plan → execute → verify → ship</code>, plus spec, MVP slicing, and roadmap phases.</p>
+      <div class="eff"><b>Efficiency gain:</b> Big tasks get decomposed into verifiable phases instead of one sprawling attempt — fewer mistakes, atomic commits, clean state.</div>
+    </div>
+
+    <div class="card">
+      <div class="top"><h3>Quality Gates</h3><span class="badge b-frame">Framework</span></div>
+      <p>code-review, debug, security audit, eval review, UI review, plus cross-AI peer review of plans.</p>
+      <div class="eff"><b>Efficiency gain:</b> Catches bugs and gaps automatically before they reach me — Claude reviews its own work to a checklist.</div>
+    </div>
+
+    <div class="card">
+      <div class="top"><h3>Specialist Agents</h3><span class="badge b-frame">Framework</span></div>
+      <p>30+ purpose-built sub-agents: planner, executor, debugger, code-reviewer, codebase-mapper, security-auditor, verifier, and more.</p>
+      <div class="eff"><b>Efficiency gain:</b> Parallel, focused agents handle narrow jobs in isolation — more done per turn, less context bloat.</div>
+    </div>
+
+    <div class="card">
+      <div class="top"><h3>Governance Hooks</h3><span class="badge b-frame">Framework</span></div>
+      <p>6 hooks wired into <code>settings.json</code>: context-monitor, prompt-guard, read-guard, workflow-guard, commit-validator, phase-boundary — plus a live status line.</p>
+      <div class="eff"><b>Efficiency gain:</b> Guardrails run automatically on every tool call, preventing bad edits and context overflow before they happen.</div>
+    </div>
+
+  </div>
+
+  <!-- ============ CUSTOM SKILLS ============ -->
+  <h2><span class="dot"></span>Creative &amp; Business Skills</h2>
+  <p class="section-sub">14 domain skills for Levl Studio (film/TV/video) and Work Official LLC (content/marketing). Installed Jun 6–7, 2026.</p>
+  <div class="grid">
+
+    <div class="card">
+      <div class="top"><h3>Production (Levl Studio)</h3><span class="badge b-skill">Skills ×8</span></div>
+      <p>script-breakdown, shot-list, vfx-tracker, producer-report, delivery-checklist, client-revisions, ai-previs-prompts, music-video-treatment.</p>
+      <div class="eff"><b>Efficiency gain:</b> Turns a raw script or brief into full production paperwork in minutes instead of hours of manual breakdown.</div>
+    </div>
+
+    <div class="card">
+      <div class="top"><h3>Content (Work Official LLC)</h3><span class="badge b-skill">Skills ×5</span></div>
+      <p>content-calendar, content-repurpose, song-rollout, youtube-plan, client-proposal.</p>
+      <div class="eff"><b>Efficiency gain:</b> One asset becomes a full multi-platform campaign; proposals and calendars generate to a consistent template.</div>
+    </div>
+
+    <div class="card">
+      <div class="top"><h3>lightrag-kb</h3><span class="badge b-skill">Skill</span></div>
+      <p>Ingest/query a LightRAG knowledge base — a creative-operations "brain" across company and script documents.</p>
+      <div class="eff"><b>Efficiency gain:</b> Ask questions across all my indexed documents at once instead of digging through files.</div>
+    </div>
+
+    <div class="card">
+      <div class="top"><h3>watch</h3><span class="badge b-tool">New · Today</span></div>
+      <div class="ver">installed Jun 23, 2026</div>
+      <p>Gives Claude video input: downloads (yt-dlp), extracts scene-change frames (ffmpeg), transcribes (captions/Whisper), and produces an editorial report with pacing metrics + a 0–10s hook microscope.</p>
+      <div class="eff"><b>Efficiency gain:</b> Claude can now actually "watch" a video and answer timestamped questions — no manual scrubbing.</div>
+      <div class="src">taoufik123-collab/claude-watch</div>
+    </div>
+
+  </div>
+
+  <!-- ============ MCP ============ -->
+  <h2><span class="dot"></span>Connected MCP Servers</h2>
+  <p class="section-sub">External services wired into Claude so it can act on my real accounts and creative tools.</p>
+  <div class="grid">
+
+    <div class="card">
+      <div class="top"><h3>Higgsfield</h3><span class="badge b-mcp">MCP</span></div>
+      <p>AI image / video / audio / 3D generation, upscaling, outpaint, reframe, voice cloning, virality prediction.</p>
+      <div class="eff"><b>Efficiency gain:</b> Generate and edit media directly inside the conversation — no tab-switching.</div>
+    </div>
+
+    <div class="card">
+      <div class="top"><h3>OpenArt</h3><span class="badge b-mcp">MCP</span></div>
+      <p>Image and video generation with a large model catalog and project management.</p>
+      <div class="eff"><b>Efficiency gain:</b> A second creative pipeline for previs and content art on demand.</div>
+    </div>
+
+    <div class="card">
+      <div class="top"><h3>WPwriter (WordPress)</h3><span class="badge b-mcp">MCP</span></div>
+      <p>End-to-end WordPress control: posts, SEO, media, menus, themes, autoblog, analytics, rankings.</p>
+      <div class="eff"><b>Efficiency gain:</b> Publish and optimize site content straight from Claude — full CMS automation.</div>
+    </div>
+
+    <div class="card">
+      <div class="top"><h3>Google Workspace + Notion</h3><span class="badge b-mcp">MCP ×5</span></div>
+      <p>Gmail, Google Calendar, Google Drive, and Notion connectors.</p>
+      <div class="eff"><b>Efficiency gain:</b> Claude reads/writes my email, calendar, files, and docs — it operates inside my actual workspace.</div>
+    </div>
+
+  </div>
+
+  <!-- ============ TIMELINE ============ -->
+  <h2><span class="dot"></span>Install Timeline</h2>
+  <p class="section-sub">The order in which the stack came together.</p>
+  <div class="timeline">
+    <div class="tl"><div class="d">JUN 6, 2026</div><div class="t">Foundation day</div><div class="x">GSD framework (~80 skills + agents + hooks), ui-ux-pro-max, obsidian, and 14 creative/business skills all installed.</div></div>
+    <div class="tl"><div class="d">JUN 7, 2026</div><div class="t">Memory</div><div class="x">claude-mem v13.8.0 added — persistent cross-session memory comes online.</div></div>
+    <div class="tl"><div class="d">JUN 11, 2026</div><div class="t">Discipline</div><div class="x">superpowers v6.0.3 installed — skills-first workflow enforcement.</div></div>
+    <div class="tl"><div class="d">JUN 21, 2026</div><div class="t">Maintenance</div><div class="x">claude-mem auto-updated; superpowers refreshed to latest.</div></div>
+    <div class="tl"><div class="d">JUN 23, 2026</div><div class="t">Video sight</div><div class="x">claude-watch installed — Claude gains the ability to analyze video.</div></div>
+  </div>
+
+  <!-- ============ NET IMPACT ============ -->
+  <h2><span class="dot"></span>Net Impact — Why Claude Is Faster Now</h2>
+  <div class="impact">
+    <ul>
+      <li><span class="ico">🧠</span><div><b>It remembers.</b> claude-mem means no more re-explaining projects each session.</div></li>
+      <li><span class="ico">🧭</span><div><b>It follows process.</b> superpowers + GSD force the right method before any code is written, killing rework.</div></li>
+      <li><span class="ico">⚙️</span><div><b>It self-governs.</b> Six hooks block bad edits, runaway context, and invalid commits automatically.</div></li>
+      <li><span class="ico">👥</span><div><b>It delegates.</b> 30+ specialist agents run focused jobs in parallel instead of one bloated thread.</div></li>
+      <li><span class="ico">🎨</span><div><b>It creates.</b> Design intelligence + media MCPs turn vague asks into production-ready output.</div></li>
+      <li><span class="ico">🔌</span><div><b>It acts in my world.</b> Gmail, Calendar, Drive, Notion, and WordPress connectors let Claude do real work, not just talk.</div></li>
+      <li><span class="ico">👁️</span><div><b>It sees more.</b> Obsidian, LightRAG, and watch give Claude access to my notes, knowledge base, and video.</div></li>
+    </ul>
+  </div>
+
+  <footer>
+    Generated by Claude Code · {data sourced from ~/.claude config, plugins, and skills} · June 23, 2026
+  </footer>
+
+</div>
+</body>
+</html>

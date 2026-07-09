@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HERMES — Agent OS</title>
+<style>
+ :root{--bg:#06070b;--panel:#0e1118;--panel2:#141925;--line:#222a39;--txt:#eaf0f8;--mut:#8595aa;--dim:#586577;
+   --gold:#e8c15a;--cyan:#3bd6ff;--violet:#a98bff;--green:#48d597;--red:#ff5b6e;--mag:#ff6bd0}
+ *{box-sizing:border-box;margin:0;padding:0}
+ html,body{height:100%;overflow:hidden}
+ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,sans-serif;background:var(--bg);color:var(--txt);user-select:none;-webkit-font-smoothing:antialiased}
+ a{color:inherit;text-decoration:none}
+ .mono{font-family:ui-monospace,"SF Mono",Menlo,monospace}
+
+ /* ===== BOOT ===== */
+ #boot{position:fixed;inset:0;z-index:1000;background:radial-gradient(700px 500px at 50% 40%,#0c1422,#06070b 70%);display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity .8s}
+ #boot.gone{opacity:0;pointer-events:none}
+ .glyph{width:88px;height:88px;border-radius:24px;background:linear-gradient(135deg,var(--gold),#b98a2e);display:grid;place-items:center;font-size:46px;color:#1a1206;box-shadow:0 0 60px rgba(232,193,90,.5);animation:rise 1s cubic-bezier(.2,.8,.2,1)}
+ #boot h1{font-size:clamp(34px,7vw,64px);font-weight:900;letter-spacing:.28em;margin:24px 0 6px;background:linear-gradient(90deg,var(--gold),#fff,var(--cyan));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+ #boot .tag{color:var(--mut);letter-spacing:.4em;text-transform:uppercase;font-size:12px}
+ #boot .bar{margin-top:34px;width:240px;height:3px;background:#1a2230;border-radius:3px;overflow:hidden}
+ #boot .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--cyan));animation:load 2.2s ease forwards}
+ #boot .log{margin-top:16px;color:var(--dim);font-size:11px;height:14px}
+ @keyframes load{to{width:100%}} @keyframes rise{from{opacity:0;transform:translateY(20px) scale(.8)}}
+
+ /* ===== DESKTOP ===== */
+ #os{position:fixed;inset:0;opacity:0;transition:opacity .8s;background:
+   radial-gradient(900px 600px at 80% -10%,#10203a 0,transparent 60%),
+   radial-gradient(700px 500px at 0% 100%,#1a1430 0,transparent 55%),#06070b}
+ #os.on{opacity:1}
+ .stars{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+ .stars i{position:absolute;width:2px;height:2px;background:#9fb4d0;border-radius:50%;opacity:.4;animation:tw 4s ease-in-out infinite}
+ @keyframes tw{50%{opacity:1}}
+
+ /* menu bar */
+ .menubar{position:absolute;top:0;left:0;right:0;height:30px;background:rgba(8,10,15,.7);backdrop-filter:blur(14px);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:16px;padding:0 14px;font-size:12px;z-index:500}
+ .menubar .hg{display:flex;align-items:center;gap:8px;font-weight:800;letter-spacing:.12em}
+ .menubar .hg .d{width:16px;height:16px;border-radius:5px;background:linear-gradient(135deg,var(--gold),#b98a2e);display:grid;place-items:center;font-size:10px;color:#1a1206}
+ .menubar .app{color:var(--mut)} .menubar .sp{flex:1}
+ .menubar .stat{display:flex;gap:12px;color:var(--mut)}
+ .menubar .stat b{color:var(--txt);font-weight:600}
+ .dotg{color:var(--green)} .doty{color:var(--gold)} .dotr{color:var(--dim)}
+ .menubar .clk{color:var(--txt);font-variant-numeric:tabular-nums}
+
+ /* desktop icons */
+ .desk{position:absolute;top:48px;left:18px;display:grid;grid-template-columns:repeat(2,86px);gap:6px 10px;z-index:1}
+ .dicon{display:flex;flex-direction:column;align-items:center;gap:5px;padding:8px 4px;border-radius:12px;cursor:pointer;transition:.12s;width:86px}
+ .dicon:hover{background:rgba(255,255,255,.06)}
+ .dicon .ic{width:46px;height:46px;border-radius:13px;display:grid;place-items:center;font-size:23px;background:linear-gradient(160deg,var(--panel2),#0c1018);border:1px solid var(--line);box-shadow:0 6px 16px rgba(0,0,0,.4)}
+ .dicon span{font-size:10.5px;color:#cdd8e6;text-align:center;line-height:1.2;text-shadow:0 1px 3px #000}
+
+ /* dock */
+ .dock{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);display:flex;gap:8px;padding:9px 12px;background:rgba(12,16,24,.6);backdrop-filter:blur(20px);border:1px solid var(--line);border-radius:20px;z-index:400;max-width:94vw;overflow-x:auto}
+ .dock .di{width:46px;height:46px;border-radius:13px;display:grid;place-items:center;font-size:23px;cursor:pointer;transition:.15s;background:linear-gradient(160deg,var(--panel2),#0c1018);border:1px solid var(--line);flex-shrink:0;position:relative}
+ .dock .di:hover{transform:translateY(-10px) scale(1.12)}
+ .dock .di .tip{position:absolute;bottom:56px;left:50%;transform:translateX(-50%);background:#0c1018;border:1px solid var(--line);color:var(--txt);font-size:11px;padding:4px 9px;border-radius:7px;white-space:nowrap;opacity:0;pointer-events:none;transition:.15s}
+ .dock .di:hover .tip{opacity:1}
+
+ /* windows */
+ .win{position:absolute;background:var(--panel);border:1px solid var(--line);border-radius:14px;box-shadow:0 30px 80px rgba(0,0,0,.6);display:flex;flex-direction:column;overflow:hidden;min-width:320px;min-height:220px;z-index:10}
+ .win .bar{height:38px;background:linear-gradient(180deg,#161c28,#11151e);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px;padding:0 12px;cursor:move;flex-shrink:0}
+ .win .lights{display:flex;gap:7px}
+ .win .lights i{width:12px;height:12px;border-radius:50%;cursor:pointer} .lr{background:#ff5f57} .ly{background:#febc2e} .lg{background:#28c840}
+ .win .ti{font-size:12.5px;font-weight:600;color:#cdd8e6;display:flex;align-items:center;gap:8px}
+ .win .body{flex:1;overflow:auto;position:relative;background:#0a0d13}
+ .win iframe{width:100%;height:100%;border:0;display:block;background:#0a0d13}
+ .win .body.pad{padding:22px}
+
+ /* panels */
+ h2.pt{font-size:22px;font-weight:900;letter-spacing:-.01em;margin-bottom:4px}
+ .psub{color:var(--mut);font-size:13.5px;margin-bottom:18px}
+ .field{margin-bottom:12px} .field label{display:block;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);margin-bottom:6px}
+ .field input,.field textarea{width:100%;background:#0a0d13;border:1px solid var(--line);border-radius:9px;color:var(--txt);font:inherit;font-size:14px;padding:10px;outline:none}
+ .field textarea{min-height:70px;resize:vertical}
+ .btn{background:linear-gradient(90deg,var(--gold),#c99a34);color:#1a1206;font-weight:800;border:none;border-radius:9px;padding:10px 16px;cursor:pointer;font-size:13px}
+ .btn:hover{filter:brightness(1.08)} .btn.cy{background:linear-gradient(90deg,var(--cyan),#1f9fd0);color:#04212a}
+ .btn.gh{background:transparent;border:1px solid var(--line);color:var(--txt)}
+ .out{background:#06080c;border:1px solid var(--line);border-radius:9px;padding:12px;font-family:ui-monospace,Menlo,monospace;font-size:12px;white-space:pre-wrap;color:#cfe3d6;margin-top:12px;max-height:230px;overflow:auto}
+ .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+
+ /* oracle */
+ .scan{height:8px;border-radius:6px;background:#10151e;overflow:hidden;margin:14px 0}
+ .scan.busy i{display:block;height:100%;width:40%;background:linear-gradient(90deg,transparent,var(--red),transparent);animation:sweep 1s linear infinite}
+ @keyframes sweep{from{transform:translateX(-100%)}to{transform:translateX(320%)}}
+ .head{border:1px solid var(--line);border-radius:10px;padding:12px;margin-bottom:8px;background:#0a0d13}
+ .head .rk{color:var(--gold);font-weight:800;font-size:12px} .head h4{font-size:14px;margin:3px 0} .head p{color:var(--mut);font-size:12px}
+
+ /* jarvis */
+ .chat{display:flex;flex-direction:column;gap:8px;margin-bottom:12px;max-height:260px;overflow:auto}
+ .msg{padding:9px 12px;border-radius:11px;font-size:13.5px;max-width:85%}
+ .msg.u{align-self:flex-end;background:linear-gradient(90deg,#1f9fd0,#3bd6ff);color:#04212a}
+ .msg.h{align-self:flex-start;background:#11151e;border:1px solid var(--line)}
+ .mic{width:60px;height:60px;border-radius:50%;background:linear-gradient(135deg,var(--cyan),#1f9fd0);border:none;color:#04212a;font-size:24px;cursor:pointer;box-shadow:0 0 0 0 rgba(59,214,255,.5)}
+ .mic.live{animation:mic 1.2s ease-in-out infinite}
+ @keyframes mic{0%,100%{box-shadow:0 0 0 0 rgba(59,214,255,.5)}50%{box-shadow:0 0 0 16px rgba(59,214,255,0)}}
+
+ /* bench */
+ .bench .row{display:grid;grid-template-columns:130px 1fr 48px;gap:10px;align-items:center;margin-bottom:9px;font-size:13px}
+ .bench .track{height:14px;background:#10151e;border-radius:7px;overflow:hidden}
+ .bench .track i{display:block;height:100%;border-radius:7px;background:linear-gradient(90deg,var(--violet),var(--cyan))}
+ .bench .row.top .track i{background:linear-gradient(90deg,var(--gold),#fff)}
+ .bench .row.top b{color:var(--gold)}
+ .applist{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px}
+ .ac{border:1px solid var(--line);border-radius:10px;padding:14px;cursor:pointer;background:#0a0d13;transition:.12s}
+ .ac:hover{border-color:var(--gold);transform:translateY(-2px)} .ac .e{font-size:22px} .ac b{display:block;font-size:13px;margin-top:6px} .ac span{color:var(--mut);font-size:11px}
+ .loop-d{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:12px}
+ .loop-d .n{border:1px solid var(--line);border-radius:9px;padding:10px 12px;font-size:12px;background:#0a0d13} .loop-d .ar{color:var(--gold)}
+ .note{background:rgba(59,214,255,.07);border:1px solid rgba(59,214,255,.3);border-radius:10px;padding:11px 13px;font-size:12.5px;color:#bfe6f2;margin-top:12px}
+</style></head>
+<body>
+
+<!-- BOOT -->
+<div id="boot">
+  <div class="glyph">⬡</div>
+  <h1>HERMES</h1>
+  <div class="tag">Agent Operating System</div>
+  <div class="bar"><i></i></div>
+  <div class="log mono" id="bootlog">initializing kernel…</div>
+</div>
+
+<!-- OS -->
+<div id="os">
+  <div class="stars" id="stars"></div>
+  <div class="menubar">
+    <div class="hg"><span class="d">⬡</span>HERMES</div>
+    <div class="app" id="activeApp">Desktop</div>
+    <div class="sp"></div>
+    <div class="stat">
+      <span><span class="doty">◉</span> Metricool <b>auth</b></span>
+      <span><span class="dotr">◉</span> LightRAG <b>local</b></span>
+      <span><span class="dotg">◉</span> MCP <b>4</b></span>
+    </div>
+    <div class="clk" id="clk">--:--</div>
+  </div>
+  <div class="desk" id="desk"></div>
+  <div class="dock" id="dock"></div>
+</div>
+
+<script>
+// ===== APP REGISTRY =====
+const APPS = [
+ {id:'memory', name:'Memory Galaxy', icon:'🧠', type:'iframe', src:'Visual_Brain.html', desk:1},
+ {id:'command', name:'Command Center', icon:'🎛️', type:'iframe', src:'assets/previews/d2u-ai-hub.html', desk:1},
+ {id:'masterhub', name:'Master Hub', icon:'🛰️', type:'iframe', src:'../Documents/MASTER_HUB/HUB_DASHBOARD.html', desk:1},
+ {id:'creator', name:'Creator Studio', icon:'🎨', type:'iframe', src:'Creator_Studio.html', desk:1},
+ {id:'oracle', name:'Oracle', icon:'🔮', type:'panel', desk:1},
+ {id:'jarvis', name:'Jarvis', icon:'🎙️', type:'panel', desk:1},
+ {id:'builder', name:'Builder', icon:'🛠️', type:'panel', desk:1},
+ {id:'bench', name:'Bench', icon:'📊', type:'panel', desk:1},
+ {id:'metricool', name:'Metricool Loop', icon:'📅', type:'iframe', src:'D2U_Metricool_Workflow.html'},
+ {id:'lightrag', name:'LightRAG', icon:'🕸️', type:'iframe', src:'http://localhost:9621/webui/'},
+ {id:'loop', name:'Loop Engine', icon:'♾️', type:'panel'},
+ {id:'pitch', name:'Client Pitch', icon:'🎯', type:'iframe', src:'02_Client_Pitch.html'},
+ {id:'vision', name:'Team Vision', icon:'🧭', type:'iframe', src:'Member_Vision.html'},
+ {id:'stack', name:'AI Stack', icon:'⚙️', type:'iframe', src:'00_Claude_Efficiency_Stack_v2.html'},
+];
+let z = 10, wins = {};
+
+// ===== BOOT SEQUENCE =====
+const logs=['initializing kernel…','mounting agent registry…','linking Metricool MCP…','waking Memory Galaxy…','consulting the Oracle…','HERMES online.'];
+let li=0; const bl=document.getElementById('bootlog');
+const bi=setInterval(()=>{ bl.textContent=logs[li++]||logs[logs.length-1]; if(li>=logs.length)clearInterval(bi); },380);
+setTimeout(()=>{ document.getElementById('boot').classList.add('gone'); document.getElementById('os').classList.add('on'); }, 2400);
+
+// stars
+const st=document.getElementById('stars'); let sh='';
+for(let i=0;i<70;i++){sh+=`<i style="left:${Math.random()*100}%;top:${Math.random()*100}%;animation-delay:${(i%40)*.1}s"></i>`;}
+st.innerHTML=sh;
+
+// clock
+function tick(){const d=new Date();document.getElementById('clk').textContent=d.toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'});}
+setInterval(tick,1000); tick();
+
+// desktop + dock
+const desk=document.getElementById('desk'), dock=document.getElementById('dock');
+APPS.filter(a=>a.desk).forEach(a=>{
+ const d=document.createElement('div'); d.className='dicon'; d.onclick=()=>openApp(a.id);
+ d.innerHTML=`<div class="ic">${a.icon}</div><span>${a.name}</span>`; desk.appendChild(d);
+});
+APPS.forEach(a=>{
+ const d=document.createElement('div'); d.className='di'; d.onclick=()=>openApp(a.id);
+ d.innerHTML=`${a.icon}<span class="tip">${a.name}</span>`; dock.appendChild(d);
+});
+
+// ===== WINDOW MANAGER =====
+function openApp(id){
+ const a=APPS.find(x=>x.id===id); if(!a) return;
+ if(wins[id]){ focusWin(wins[id]); return; }
+ const w=document.createElement('div'); w.className='win';
+ const ww=Math.min(window.innerWidth*0.72, 1040), wh=Math.min(window.innerHeight*0.74, 720);
+ w.style.width=ww+'px'; w.style.height=wh+'px';
+ w.style.left=(40+Object.keys(wins).length*28)%Math.max(60,window.innerWidth-ww-40)+'px';
+ w.style.top=(58+Object.keys(wins).length*24)%Math.max(60,window.innerHeight-wh-60)+'px';
+ w.style.zIndex=++z;
+ const body = a.type==='iframe'
+   ? `<div class="body"><iframe src="${a.src}" title="${a.name}"></iframe></div>`
+   : `<div class="body pad" id="panel-${id}">${panelHTML(id)}</div>`;
+ w.innerHTML=`<div class="bar"><div class="lights"><i class="lr" data-x></i><i class="ly"></i><i class="lg"></i></div><div class="ti">${a.icon} ${a.name}</div></div>${body}`;
+ document.getElementById('os').appendChild(w);
+ wins[id]=w; document.getElementById('activeApp').textContent=a.name;
+ w.querySelector('[data-x]').onclick=()=>{ w.remove(); delete wins[id]; };
+ w.onmousedown=()=>focusWin(w);
+ dragify(w, w.querySelector('.bar'));
+ if(a.type==='panel') initPanel(id);
+}
+function focusWin(w){ w.style.zIndex=++z; }
+function dragify(w, handle){
+ let ox,oy,drag=false;
+ handle.addEventListener('mousedown',e=>{ if(e.target.dataset.x!==undefined)return; drag=true; ox=e.clientX-w.offsetLeft; oy=e.clientY-w.offsetTop; focusWin(w); e.preventDefault();});
+ document.addEventListener('mousemove',e=>{ if(!drag)return; w.style.left=Math.max(0,e.clientX-ox)+'px'; w.style.top=Math.max(32,e.clientY-oy)+'px';});
+ document.addEventListener('mouseup',()=>drag=false);
+}
+
+// ===== PANELS =====
+function panelHTML(id){
+ if(id==='oracle') return `
+  <h2 class="pt">🔮 The Oracle</h2><div class="psub">Scan the web + your socials for breaking signal, ranked by momentum.</div>
+  <div class="field"><label>Topic / niche</label><input id="orc-q" placeholder="AI agents, creator economy, your brand…"></div>
+  <button class="btn" onclick="consult()">Consult the Oracle</button>
+  <div class="scan" id="orc-scan"><i></i></div>
+  <div id="orc-res"></div>
+  <div class="note">Static shell hands off to your agents: run the generated prompt in a live Claude session (WebSearch + Metricool) to populate real, ranked headlines and auto-draft content.</div>`;
+ if(id==='jarvis') return `
+  <h2 class="pt">🎙️ Jarvis</h2><div class="psub">Talk to HERMES. Try: "open Memory Galaxy", "open Google", or ask anything.</div>
+  <div class="chat" id="jv-chat"></div>
+  <div style="display:flex;align-items:center;gap:12px">
+    <button class="mic" id="jv-mic" title="Hold to talk">🎤</button>
+    <input class="field" style="flex:1;margin:0" id="jv-text" placeholder="…or type a command" onkeydown="if(event.key==='Enter')jvSend(this.value),this.value=''">
+  </div>
+  <div class="note" id="jv-note">Voice uses your browser's speech engine (Chrome works best). Commands like "open &lt;app&gt;" run instantly.</div>`;
+ if(id==='builder') return `
+  <h2 class="pt">🛠️ Builder</h2><div class="psub">Describe anything — get a one-shot build brief for your Fable-5 / Opus agents.</div>
+  <div class="field"><label>Build request</label><textarea id="bd-q" placeholder="An animated pricing page, a game, a dashboard…"></textarea></div>
+  <button class="btn cy" onclick="buildIt()">Generate build brief</button>
+  <div class="out" id="bd-out" style="display:none"></div>
+  <h2 class="pt" style="font-size:15px;margin-top:18px">Already built in this OS</h2>
+  <div class="applist" id="bd-list"></div>`;
+ if(id==='bench') return `
+  <h2 class="pt">📊 Goldie Bench</h2><div class="psub">Model leaderboard — agentic build quality (illustrative).</div>
+  <div class="bench" id="bench-rows"></div>
+  <div class="note">Wire this to live results by logging each agent run's judge-score into a JSON the OS reads.</div>`;
+ if(id==='lightrag') return `
+  <h2 class="pt">🕸️ LightRAG</h2><div class="psub">Your private knowledge brain — Levl Studio + Work Official.</div>
+  <div class="grid2"><a class="btn cy" href="http://localhost:9621/webui" target="_blank">Open WebUI ↗</a><a class="btn gh" href="http://localhost:9621/health" target="_blank">Health ↗</a></div>
+  <div class="field" style="margin-top:14px"><label>Ask the knowledge base</label><textarea id="lr-q" placeholder="Ask across every script, doc & decision…"></textarea></div>
+  <button class="btn" onclick="lrAsk()">Generate query prompt</button>
+  <div class="out" id="lr-out" style="display:none"></div>
+  <div class="note">Live graph at localhost:9621/webui (server must be running). Modes: mix · local · global · hybrid · naive.</div>`;
+ if(id==='loop') return `
+  <h2 class="pt">♾️ Loop Engine</h2><div class="psub">Infinite-quality loop: an agent reruns until a judge says it meets grade.</div>
+  <div class="loop-d"><span class="n">Agent does work</span><span class="ar">→</span><span class="n">Judge grades it</span><span class="ar">→</span><span class="n">Below grade?</span><span class="ar">↺ retry</span><span class="ar">→</span><span class="n">At grade → ship</span></div>
+  <div class="field" style="margin-top:16px"><label>Task to loop</label><textarea id="lp-q" placeholder="e.g. refine this landing page until it's award-winning"></textarea></div>
+  <div class="field"><label>Quality bar</label><input id="lp-bar" placeholder="e.g. 9/10 on clarity + polish"></div>
+  <button class="btn" onclick="loopIt()">Generate loop command</button>
+  <div class="out" id="lp-out" style="display:none"></div>`;
+ return '<div class="psub">Coming soon.</div>';
+}
+
+function initPanel(id){
+ if(id==='bench'){
+  const rows=[['Fable 5',100,1],['Fugu Ultra',97,1],['Opus 4.8',93,0],['Sonnet 4.6',86,0],['Haiku 4.5',74,0],['(prev gen)',61,0]];
+  document.getElementById('bench-rows').innerHTML=rows.map(([n,v,t])=>`<div class="row ${t?'top':''}"><span>${n}</span><div class="track"><i style="width:${v}%"></i></div><b>${v}</b></div>`).join('');
+ }
+ if(id==='builder'){
+  document.getElementById('bd-list').innerHTML=APPS.filter(a=>a.type==='iframe').map(a=>`<div class="ac" onclick="openApp('${a.id}')"><div class="e">${a.icon}</div><b>${a.name}</b><span>open</span></div>`).join('');
+ }
+ if(id==='jarvis'){ jvSetup(); jvSay("HERMES online. How can I help?"); }
+}
+
+// Oracle
+function consult(){
+ const q=document.getElementById('orc-q').value.trim()||'the latest in AI';
+ const s=document.getElementById('orc-scan'); s.classList.add('busy');
+ document.getElementById('orc-res').innerHTML='';
+ setTimeout(()=>{
+  s.classList.remove('busy');
+  document.getElementById('orc-res').innerHTML=`
+   <div class="head"><div class="rk">▲ #1 · momentum</div><h4>Run this in a live Claude session to populate real headlines</h4><p>Oracle hands off to your agents for live data.</p></div>
+   <div class="out">Using WebSearch and Metricool, scan the web and my socials for the latest breaking news on "${q}". Rank the top 8 by momentum/popularity, link each source, and for the #1 item draft an on-brand social post + schedule it via Metricool.</div>`;
+ },1600);
+}
+// Builder
+function buildIt(){
+ const q=document.getElementById('bd-q').value.trim()||'something amazing';
+ const o=document.getElementById('bd-out'); o.style.display='block';
+ o.textContent=`Build this as a single self-contained HTML artifact, Fable-5 quality, then embed all media (run the embed-media skill) so it's shareable:\n\n"${q}"\n\nDeliver: polished UI, responsive, no external deps. Open it when done.`;
+}
+// LightRAG
+function lrAsk(){
+ const q=document.getElementById('lr-q').value.trim()||'summarize our active projects';
+ const o=document.getElementById('lr-out'); o.style.display='block';
+ o.textContent=`Using the lightrag-kb skill (mode: mix), query the knowledge base:\n\n"${q}"\n\nIf the server is down, start it first, then answer with citations.`;
+}
+// Loop
+function loopIt(){
+ const q=document.getElementById('lp-q').value.trim()||'the task';
+ const bar=document.getElementById('lp-bar').value.trim()||'9/10 quality';
+ const o=document.getElementById('lp-out'); o.style.display='block';
+ o.textContent=`/loop — run until a judge grades it ${bar}:\n\nDo: "${q}". After each pass, an independent judge scores it. If below ${bar}, revise and repeat. Stop only when the bar is met. Report each round's score.`;
+}
+// Jarvis voice
+let rec=null;
+function jvSetup(){
+ const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+ const mic=document.getElementById('jv-mic');
+ if(!SR){ mic.style.opacity=.4; mic.title='Voice not supported in this browser'; return; }
+ rec=new SR(); rec.lang='en-US'; rec.interimResults=false;
+ rec.onresult=e=>{ jvSend(e.results[0][0].transcript); };
+ rec.onend=()=>mic.classList.remove('live');
+ mic.onclick=()=>{ try{ mic.classList.add('live'); rec.start(); }catch(e){} };
+}
+function jvAdd(t,who){ const c=document.getElementById('jv-chat'); const m=document.createElement('div'); m.className='msg '+who; m.textContent=t; c.appendChild(m); c.scrollTop=c.scrollHeight; }
+function jvSay(t){ jvAdd(t,'h'); try{ const u=new SpeechSynthesisUtterance(t); u.rate=1.04; speechSynthesis.speak(u);}catch(e){} }
+function jvSend(t){
+ t=(t||'').trim(); if(!t)return; jvAdd(t,'u');
+ const low=t.toLowerCase();
+ // open <app>
+ const app=APPS.find(a=>low.includes('open '+a.name.toLowerCase())||low.includes(a.name.toLowerCase()) && low.startsWith('open'));
+ if(low.startsWith('open ')){
+   const target=low.replace('open ','').trim();
+   const a=APPS.find(x=>x.name.toLowerCase().includes(target)||x.id===target);
+   if(a){ openApp(a.id); jvSay('Opening '+a.name); return; }
+   if(target.includes('google')){ window.open('https://google.com','_blank'); jvSay('Opening Google'); return; }
+   window.open('https://'+target.replace(/\s/g,'')+(target.includes('.')?'':'.com'),'_blank'); jvSay('Opening '+target); return;
+ }
+ if(low.includes('time')){ jvSay('It is '+new Date().toLocaleTimeString()); return; }
+ if(low.includes('which app')||low.includes('what can')){ jvSay('I can open '+APPS.map(a=>a.name).slice(0,6).join(', ')+' and more.'); return; }
+ jvSay('Got it. To act on that with full intelligence, run it in a live Claude session — I can draft the prompt in Builder.');
+}
+</script>
+</body></html>

@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Creator Studio — Digi2U</title>
+<style>
+ :root{--bg:#0c0a0a;--panel:#161313;--panel2:#1e1818;--line:#2f2626;--txt:#f6f2f2;--mut:#a89e9e;--dim:#6a5f5f;
+   --red:#ff0000;--red2:#ff5252;--redsoft:#ffb3b3;--ink:#000;--wht:#fff}
+ *{box-sizing:border-box;margin:0;padding:0}
+ html{scroll-behavior:smooth}
+ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,sans-serif;background:
+   radial-gradient(900px 520px at 85% -8%,#2a0c0c 0,transparent 58%),
+   radial-gradient(700px 460px at -6% 12%,#1a0808 0,transparent 55%),var(--bg);color:var(--txt);line-height:1.6}
+ .wrap{max-width:1100px;margin:0 auto;padding:0 clamp(16px,4vw,30px)}
+ a{color:inherit;text-decoration:none} .mono{font-family:ui-monospace,Menlo,monospace}
+ .grad{background:linear-gradient(90deg,var(--red),var(--red2));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+
+ header{padding:clamp(40px,8vw,84px) 0 8px;text-align:center}
+ .brandrow{display:flex;align-items:center;justify-content:center;gap:11px;margin-bottom:18px}
+ .mk{width:40px;height:40px;border-radius:10px;background:linear-gradient(135deg,var(--red),#b00000);display:grid;place-items:center;font-weight:900;color:#fff;font-size:17px}
+ .brandrow b{font-weight:900;letter-spacing:.06em;font-size:17px}
+ .kick{color:var(--red2);font-size:12px;letter-spacing:.22em;text-transform:uppercase;font-weight:700}
+ h1{font-size:clamp(34px,8vw,68px);font-weight:900;letter-spacing:-.03em;margin:12px 0 10px}
+ .lede{color:var(--mut);max-width:680px;margin:0 auto;font-size:clamp(15px,2.4vw,19px)}
+ nav.toc{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:26px}
+ nav.toc a{font-size:13px;color:var(--mut);background:var(--panel);border:1px solid var(--line);padding:7px 13px;border-radius:999px}
+ nav.toc a:hover{color:var(--txt);border-color:var(--red)}
+
+ section{padding:clamp(44px,7vw,80px) 0;border-top:1px solid var(--line)}
+ .lbl{display:flex;align-items:center;gap:10px;color:var(--red2);font-size:12px;letter-spacing:.2em;text-transform:uppercase;font-weight:700;margin-bottom:8px}
+ .lbl::before{content:"";width:28px;height:1px;background:var(--red)}
+ h2{font-size:clamp(24px,4.6vw,38px);font-weight:900;letter-spacing:-.02em}
+ .ssub{color:var(--mut);max-width:720px;margin:8px 0 24px}
+
+ .tools{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+ @media(max-width:760px){.tools{grid-template-columns:1fr}}
+ .tool{background:linear-gradient(180deg,var(--panel),var(--panel2));border:1px solid var(--line);border-radius:18px;padding:22px;position:relative;overflow:hidden}
+ .tool .ic{font-size:26px} .tool h3{font-size:19px;margin:8px 0 2px} .tool .for{font-size:12px;letter-spacing:.06em;text-transform:uppercase;font-weight:700;color:var(--red2)}
+ .tool p{color:var(--mut);font-size:13.5px;margin:8px 0}
+ .tool ul{list-style:none;font-size:13px;margin-top:6px} .tool li{padding:3px 0 3px 16px;position:relative;color:var(--mut)} .tool li::before{content:"›";position:absolute;left:0;color:var(--red2)}
+ .tool .meta{margin-top:12px;padding-top:10px;border-top:1px dashed var(--line);font-size:12px;color:var(--dim);display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+ .tool .meta a{color:var(--red2)}
+
+ .pipe{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+ .pp{background:linear-gradient(180deg,var(--panel),var(--panel2));border:1px solid var(--line);border-radius:14px;padding:16px;position:relative}
+ .pp .e{font-size:22px} .pp .n{font-family:ui-monospace,Menlo,monospace;color:var(--red2);font-size:11px;font-weight:700;margin-top:6px} .pp h4{font-size:14px;margin:2px 0} .pp p{color:var(--mut);font-size:12px}
+ .pp::after{content:"→";position:absolute;right:-9px;top:42%;color:var(--red);font-weight:900;z-index:2}.pp:last-child::after{content:""}
+ @media(max-width:760px){.pipe{grid-template-columns:1fr 1fr}.pp::after{content:""}}
+
+ table{width:100%;border-collapse:collapse;font-size:13.5px;background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+ th,td{text-align:left;padding:10px 13px;border-bottom:1px solid var(--line);vertical-align:top}
+ th{background:var(--panel2);color:var(--mut);font-size:11.5px;text-transform:uppercase;letter-spacing:.05em}
+ tr:last-child td{border-bottom:0} td b{color:var(--txt)}
+
+ .steps{counter-reset:s}
+ .step{background:linear-gradient(180deg,var(--panel),var(--panel2));border:1px solid var(--line);border-radius:14px;padding:18px 20px 18px 56px;margin-bottom:12px;position:relative}
+ .step::before{counter-increment:s;content:counter(s);position:absolute;left:16px;top:18px;width:26px;height:26px;border-radius:50%;background:linear-gradient(135deg,var(--red),#b00000);color:#fff;font-weight:800;display:grid;place-items:center;font-size:13px}
+ .step h4{font-size:15.5px;margin-bottom:4px} .step p{color:var(--mut);font-size:13.5px} .step code{font-family:ui-monospace,Menlo,monospace;font-size:12px;color:var(--red2);background:rgba(255,0,0,.08);padding:1px 6px;border-radius:5px;word-break:break-word}
+ .chk{list-style:none;margin-top:6px} .chk li{padding:4px 0 4px 22px;position:relative;color:var(--mut);font-size:13.5px} .chk li::before{content:"☐";position:absolute;left:0;color:var(--red2)}
+
+ .recipes{display:grid;grid-template-columns:repeat(2,1fr);gap:14px} @media(max-width:760px){.recipes{grid-template-columns:1fr}}
+ .rec{border:1px solid var(--line);border-radius:14px;padding:18px;background:var(--panel)}
+ .rec h4{font-size:16px} .rec .flow{color:var(--mut);font-size:12.5px;margin:6px 0 8px} .rec .flow b{color:var(--red2)}
+ .rec p{color:var(--mut);font-size:13px}
+
+ .builder{display:grid;grid-template-columns:1fr 1fr;gap:14px} @media(max-width:760px){.builder{grid-template-columns:1fr}}
+ .pane{background:linear-gradient(180deg,var(--panel),var(--panel2));border:1px solid var(--line);border-radius:16px;padding:20px}
+ label{display:block;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);margin:10px 0 5px}
+ input,select,textarea{width:100%;background:#0a0707;border:1px solid var(--line);border-radius:9px;color:var(--txt);font:inherit;font-size:14px;padding:9px 11px;outline:none}
+ input:focus,select:focus,textarea:focus{border-color:var(--red)} textarea{min-height:60px;resize:vertical}
+ .btn{background:linear-gradient(90deg,var(--red),#c00000);color:#fff;font-weight:800;border:none;border-radius:10px;padding:11px 16px;cursor:pointer;font-size:14px;margin-top:14px;width:100%}
+ .btn:hover{filter:brightness(1.1)}
+ .specchip{display:inline-block;background:#0a0707;border:1px solid var(--line);border-radius:999px;padding:5px 11px;font-size:12px;color:var(--mut);margin-top:10px}
+ .block{margin-top:14px} .block .bh{display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;margin-bottom:6px;color:var(--txt)}
+ .copy{background:#0a0707;border:1px solid var(--line);color:var(--mut);font-size:11px;padding:4px 9px;border-radius:7px;cursor:pointer} .copy:hover{color:var(--txt);border-color:var(--red)}
+ .out{background:#070505;border:1px solid var(--line);border-radius:9px;padding:11px;font-family:ui-monospace,Menlo,monospace;font-size:12px;white-space:pre-wrap;color:#e7dada;word-break:break-word}
+
+ .note{background:rgba(255,0,0,.07);border:1px solid rgba(255,0,0,.3);border-radius:12px;padding:12px 15px;font-size:13px;color:#f5d0d0;margin-top:16px}
+ .note b{color:var(--red2)}
+ .src{color:var(--dim);font-size:12px} .src a{color:var(--red2)}
+ footer{border-top:1px solid var(--line);padding:28px 0;color:var(--dim);font-size:12.5px;text-align:center}
+</style></head>
+<body>
+<div class="wrap">
+ <header>
+  <div class="brandrow"><div class="mk">D</div><b>DIGI2U</b></div>
+  <div class="kick">Workforce · Tech · Community Nonprofit</div>
+  <h1>Creator <span class="grad">Studio</span></h1>
+  <p class="lede">Everything a Digi2U member needs to make scroll-stopping <b style="color:var(--txt)">graphics, images, and video</b> with AI — then schedule and measure it. Four tools, one pipeline: <b style="color:var(--red2)">Higgsfield</b>, <b style="color:var(--red2)">Gemini Omni</b>, <b style="color:var(--red2)">Nano Banana Pro</b>, and <b style="color:var(--red2)">Metricool</b>.</p>
+  <nav class="toc">
+   <a href="#toolkit">Toolkit</a><a href="#pipeline">Pipeline</a><a href="#matrix">Which tool?</a>
+   <a href="#system">System Setup</a><a href="#member">Member Setup</a><a href="#recipes">Recipes</a><a href="#builder">Prompt Builder</a>
+  </nav>
+ </header>
+
+ <section id="toolkit">
+  <div class="lbl">The Toolkit</div>
+  <h2>Four tools, clear jobs</h2>
+  <p class="ssub">Use the right tool for each job — don't fight one tool to do everything.</p>
+  <div class="tools">
+   <div class="tool"><div class="ic">🎬</div><div class="for">Cinematic video &amp; image</div><h3>Higgsfield</h3>
+    <p>AI video + image + audio studio. Best for cinematic short-form, motion control, consistent characters (Soul IDs), upscaling, and voice. Connected to Digi2U's HERMES via MCP.</p>
+    <ul><li>Text/image → video, motion &amp; camera control</li><li>Soul V2 characters · Cinema · Kling 3.0 · Seedream 4.5</li><li>Hosts <b>Nano Banana Pro</b> too (2K unlimited on Ultra)</li></ul>
+    <div class="meta"><span>Plans: Starter $15 · Plus $49 · Ultra $129 · Business $89/seat</span><a href="https://higgsfield.ai/pricing" target="_blank">higgsfield.ai ↗</a></div></div>
+
+   <div class="tool"><div class="ic">🌀</div><div class="for">Any-to-any video editing</div><h3>Gemini Omni</h3>
+    <p>Google's unified multimodal model (I/O 2026). Takes text + image + audio + video in one prompt and returns video, edited photos, or avatars — edit clips with plain language, keep context across edits.</p>
+    <ul><li>Edit video by talking: swap backgrounds, style, camera, SFX</li><li>Talking-head avatars for UGC</li><li>Omni Flash: 10s clips in Gemini app, Flow &amp; YouTube Shorts</li></ul>
+    <div class="meta"><span>In Gemini app / Flow / Shorts · API via AI Studio (rolling out)</span><a href="https://deepmind.google/models/gemini-omni/" target="_blank">deepmind.google ↗</a></div></div>
+
+   <div class="tool"><div class="ic">🍌</div><div class="for">Graphics &amp; image editing</div><h3>Nano Banana Pro</h3>
+    <p>Gemini 3 Pro Image — the best for <b>graphics with real text</b>, infographics, posters, program flyers, and precise image edits. Your go-to for static posts &amp; carousels.</p>
+    <ul><li>Accurate text-in-image (titles, quotes, captions)</li><li>Edit/restyle photos, keep brand consistency</li><li>In Gemini app (Create images → Pro/Thinking), Search AI Mode, Slides; dev via AI Studio / Vertex</li></ul>
+    <div class="meta"><span>Free limited · full Pro via Gemini Advanced $20/mo</span><a href="https://deepmind.google/models/gemini-image/pro/" target="_blank">Nano Banana Pro ↗</a></div></div>
+
+   <div class="tool"><div class="ic">📅</div><div class="for">Schedule &amp; measure</div><h3>Metricool</h3>
+    <p>Where finished content goes out and gets measured. Connect every Digi2U account, schedule at best times, and pull analytics — all drivable by Claude/HERMES via MCP.</p>
+    <ul><li>Schedule to IG, TikTok, FB, X, LinkedIn, YouTube, Threads…</li><li>Best-time-to-post from your own data</li><li>Auto analytics &amp; reports</li></ul>
+    <div class="meta"><span>MCP: ai.metricool.com/mcp (connected ✔) · free tier works</span><a href="https://metricool.com/metricool-mcp-claude/" target="_blank">metricool.com ↗</a></div></div>
+  </div>
+ </section>
+
+ <section id="pipeline">
+  <div class="lbl">The Pipeline</div>
+  <h2>Brief → post, every time</h2>
+  <p class="ssub">The repeatable flow every Digi2U member follows for any piece of content.</p>
+  <div class="pipe">
+   <div class="pp"><div class="e">🧠</div><div class="n">01</div><h4>Brief</h4><p>Topic, platform, goal &amp; the Digi2U voice. Use the builder below.</p></div>
+   <div class="pp"><div class="e">🍌</div><div class="n">02</div><h4>Graphics</h4><p>Nano Banana Pro for the image / carousel / flyer.</p></div>
+   <div class="pp"><div class="e">🎬</div><div class="n">03</div><h4>Video</h4><p>Higgsfield (cinematic) or Gemini Omni (edit/avatar).</p></div>
+   <div class="pp"><div class="e">✍️</div><div class="n">04</div><h4>Caption</h4><p>Digi2U-voice caption + hashtags.</p></div>
+   <div class="pp"><div class="e">📅</div><div class="n">05</div><h4>Schedule</h4><p>Metricool at best times → analytics feed back.</p></div>
+  </div>
+ </section>
+
+ <section id="matrix">
+  <div class="lbl">Decision Matrix</div>
+  <h2>Which tool for what</h2>
+  <table>
+   <thead><tr><th>I want to make…</th><th>Use</th><th>Why</th></tr></thead>
+   <tbody>
+    <tr><td>Quote graphic / flyer / announcement (with text)</td><td><b>Nano Banana Pro</b></td><td>Best accurate text-in-image + brand layout.</td></tr>
+    <tr><td>Carousel (multi-slide)</td><td><b>Nano Banana Pro</b></td><td>Consistent style across slides; readable text.</td></tr>
+    <tr><td>Program photo / image edit / restyle</td><td><b>Nano Banana Pro</b></td><td>Precise edits, keeps subject consistent.</td></tr>
+    <tr><td>Cinematic short / Reel / TikTok (from scratch)</td><td><b>Higgsfield</b></td><td>Motion + camera control, Soul characters, music.</td></tr>
+    <tr><td>Edit an existing clip (swap bg, style, SFX)</td><td><b>Gemini Omni</b></td><td>Natural-language video editing, context-aware.</td></tr>
+    <tr><td>Talking-head / avatar UGC</td><td><b>Gemini Omni</b></td><td>Avatars + voice from one prompt.</td></tr>
+    <tr><td>Schedule, best times, analytics</td><td><b>Metricool</b></td><td>Distribution + measurement, drivable by HERMES.</td></tr>
+   </tbody>
+  </table>
+ </section>
+
+ <section id="system">
+  <div class="lbl">For the Admin</div>
+  <h2>System Setup</h2>
+  <p class="ssub">One-time setup by the Digi2U system owner. Do this before inviting members.</p>
+  <div class="steps">
+   <div class="step"><h4>Higgsfield — team workspace + MCP</h4><p>Create the Digi2U org account on <code>higgsfield.ai</code>. Pick <b>Ultra</b> (Nano Banana Pro 2K unlimited, Soul/Cinema/Kling) or <b>Business</b> for multi-seat + shared credits + analytics. It's already wired into HERMES via the Higgsfield MCP.</p><ul class="chk"><li>Subscribe to Ultra/Business · note the shared credit pool</li><li>Confirm Higgsfield MCP is connected in HERMES</li><li>Create shared Digi2U Soul IDs / brand elements for consistency</li></ul></div>
+   <div class="step"><h4>Google — Gemini Advanced (Nano Banana Pro + Omni)</h4><p>Get <b>Google One AI Premium / Gemini Advanced ($20/mo)</b> on the Digi2U Google account for full Nano Banana Pro + Gemini Omni. For automation, create a project in <b>Google AI Studio</b> (<code>aistudio.google.com</code>) and generate a <b>Gemini API key</b>; Vertex AI for higher quotas.</p><ul class="chk"><li>Buy Gemini Advanced on the Digi2U Google account</li><li>AI Studio → create API key → store in the team vault</li><li>(Optional) enable Vertex AI for scale</li></ul></div>
+   <div class="step"><h4>Metricool — connect Digi2U accounts + MCP</h4><p>In Metricool, connect every Digi2U social account (IG, TikTok, FB, X, LinkedIn, YouTube…). The MCP <code>https://ai.metricool.com/mcp</code> is already added to HERMES (user scope, ✔ authenticated).</p><ul class="chk"><li>Add all Digi2U accounts under one Metricool brand</li><li>Verify <code>claude mcp get metricool</code> → ✔ Connected</li><li>Free tier = 30-day data + 20 scheduled posts; upgrade if needed</li></ul></div>
+   <div class="step"><h4>Store keys &amp; the Digi2U brand kit centrally</h4><p>Keep API keys out of files — use a password manager / team vault. Drop the <b>Digi2U brand kit</b> (logo, palette <b style="color:var(--red2)">red #FF0000</b> / black / white, fonts, voice) where members can grab it. Add it to the LightRAG knowledge base so Claude can reference it.</p><ul class="chk"><li>Vault: Gemini API key, any Higgsfield key</li><li>Digi2U brand-kit folder + ingest into LightRAG</li><li>Set the Digi2U voice prompt as the caption default</li></ul></div>
+  </div>
+  <div class="note"><b>Security:</b> never paste API keys into shared HTML or chats. Members create with their own logins or shared workspace seats — keys live with the admin/automation only.</div>
+ </section>
+
+ <section id="member">
+  <div class="lbl">For Members</div>
+  <h2>Member Setup</h2>
+  <p class="ssub">Get creating in ~15 minutes. Ask the Digi2U admin for workspace invites — you don't need your own API keys.</p>
+  <div class="steps">
+   <div class="step"><h4>Get your access</h4><p>Ask the admin to invite you to the Digi2U <b>Higgsfield</b> team workspace and the <b>Metricool</b> brand. Sign in to the <b>Gemini app</b> (gemini.google.com) with the Digi2U Google account (or your own if you have Gemini Advanced).</p><ul class="chk"><li>Higgsfield workspace invite accepted</li><li>Metricool brand access confirmed</li><li>Signed into Gemini app</li></ul></div>
+   <div class="step"><h4>Grab the Digi2U brand kit</h4><p>Download the Digi2U brand kit (logo, red/black/white, fonts) and read the <b>voice guide</b>: community-centered, authentic, outcomes-first, optimistic. Every caption sounds like Digi2U.</p></div>
+   <div class="step"><h4>Make your first post</h4><p>Open the <b>Prompt Builder</b> below → pick a content type + platform + topic → copy the generated prompts into Nano Banana Pro / Higgsfield → generate → caption → hand to Claude/HERMES to schedule in Metricool.</p><ul class="chk"><li>Built a graphic in Nano Banana Pro</li><li>(If video) generated a clip in Higgsfield</li><li>Scheduled it via Metricool</li></ul></div>
+   <div class="step"><h4>Stay on brand &amp; on schedule</h4><p>Use shared Digi2U Soul IDs / templates for consistency. Post on the content-calendar cadence. Check Metricool analytics weekly and double down on what works.</p></div>
+  </div>
+ </section>
+
+ <section id="recipes">
+  <div class="lbl">Playbooks</div>
+  <h2>Recipes</h2>
+  <p class="ssub">Copy these flows for the most common Digi2U posts.</p>
+  <div class="recipes">
+   <div class="rec"><h4>📐 Program flyer</h4><div class="flow"><b>Nano Banana Pro</b> → caption → Metricool</div><p>1080×1080 branded card with program name, date &amp; CTA as crisp text, Digi2U red/black/white, logo bottom-right. Generate 3 variants.</p></div>
+   <div class="rec"><h4>🎞️ Reel / Short</h4><div class="flow"><b>Higgsfield</b> (clip) → Gemini Omni (edit) → Metricool</div><p>5–10s cinematic clip with motion control; add SFX/captions; export 1080×1920; schedule to Reels/TikTok/Shorts.</p></div>
+   <div class="rec"><h4>🖼️ Carousel</h4><div class="flow"><b>Nano Banana Pro</b> ×N → caption → Metricool</div><p>Matching slides (same style/seed). Slide 1 = hook, last = CTA. Large, mobile-legible text.</p></div>
+   <div class="rec"><h4>🗣️ Avatar UGC</h4><div class="flow"><b>Gemini Omni</b> → Metricool</div><p>One prompt → talking-head avatar sharing a tip or success story in the Digi2U voice. Great for FAQs &amp; announcements.</p></div>
+   <div class="rec"><h4>🎓 Success story</h4><div class="flow"><b>Nano Banana Pro</b> → caption → Metricool</div><p>Graduate/member spotlight graphic — photo + name + outcome. Keep the person's photo identical; add clean text.</p></div>
+   <div class="rec"><h4>📰 News react (Oracle)</h4><div class="flow">HERMES Oracle → <b>Nano Banana Pro</b> → Metricool</div><p>Oracle finds a workforce/tech trend → make a reaction graphic → schedule fast while it's hot.</p></div>
+  </div>
+ </section>
+
+ <section id="builder">
+  <div class="lbl">Generator</div>
+  <h2>Prompt &amp; Brief Builder</h2>
+  <p class="ssub">Fill this in → get ready-to-paste prompts for each tool + a Digi2U caption + a Metricool note.</p>
+  <div class="builder">
+   <div class="pane">
+    <label>Content type</label>
+    <select id="ctype">
+     <option value="quote">Quote / program flyer</option><option value="carousel">Carousel</option>
+     <option value="reel">Reel / Short video</option><option value="story">Success story</option>
+     <option value="avatar">Avatar talking-head</option><option value="announcement">Announcement</option>
+    </select>
+    <label>Platform</label>
+    <select id="plat">
+     <option data-spec="1080×1920 · 9:16">Instagram Reels</option>
+     <option data-spec="1080×1920 · 9:16">TikTok</option>
+     <option data-spec="1080×1350 · 4:5">Instagram Feed</option>
+     <option data-spec="1080×1080 · 1:1">Instagram Carousel</option>
+     <option data-spec="1080×1920 · 9:16">YouTube Shorts</option>
+     <option data-spec="1200×627 · 1.91:1">LinkedIn</option>
+     <option data-spec="1600×900 · 16:9">X / Twitter</option>
+    </select>
+    <label>Topic / message</label>
+    <textarea id="topic" placeholder="e.g. Free tech-career training cohort starting this month — apply now"></textarea>
+    <label>Vibe (optional)</label>
+    <input id="vibe" placeholder="bold, hopeful, documentary, clean…">
+    <span class="specchip" id="spec">Spec: 1080×1920 · 9:16</span>
+    <button class="btn" onclick="gen()">⚡ Generate prompts</button>
+   </div>
+   <div class="pane" id="results">
+    <div style="color:var(--dim);font-size:13px">Fill the form and hit generate — your tool prompts appear here.</div>
+   </div>
+  </div>
+  <div class="note"><b>How to run:</b> paste the image/video prompts into Nano Banana Pro / Higgsfield. Paste the caption where you post. Hand the Metricool line to Claude/HERMES (Metricool MCP) to schedule it.</div>
+ </section>
+
+ <section style="border-bottom:none">
+  <p class="src">Sources:
+   <a href="https://higgsfield.ai/pricing" target="_blank">Higgsfield pricing</a> ·
+   <a href="https://deepmind.google/models/gemini-omni/" target="_blank">Gemini Omni</a> ·
+   <a href="https://deepmind.google/models/gemini-image/pro/" target="_blank">Nano Banana Pro (Gemini 3 Pro Image)</a> ·
+   <a href="https://metricool.com/metricool-mcp-claude/" target="_blank">Metricool MCP</a> · verify current limits in each tool's console.</p>
+ </section>
+
+ <footer>Creator Studio · Digi2U · Workforce · Tech · Community · 2026</footer>
+</div>
+
+<script>
+ const sel=id=>document.getElementById(id);
+ sel('plat').addEventListener('change',e=>{ sel('spec').textContent='Spec: '+e.target.selectedOptions[0].dataset.spec; });
+ function blk(title,txt){return `<div class="block"><div class="bh">${title}<button class="copy" onclick="cp(this)">Copy</button></div><div class="out">${txt.replace(/</g,'&lt;')}</div></div>`;}
+ function gen(){
+  const t=sel('topic').value.trim()||'[your topic]';
+  const vibe=sel('vibe').value.trim()||'bold, community-centered, optimistic';
+  const ct=sel('ctype').value;
+  const platOpt=sel('plat').selectedOptions[0]; const plat=platOpt.value; const spec=platOpt.dataset.spec;
+  const dims=spec.split(' · ')[0];
+  const brand='Digi2U brand: red (#FF0000) + black + white, clean bold type, logo bottom-right, high contrast, mobile-legible.';
+  let out='';
+  const video = (ct==='reel'||ct==='avatar');
+  if(!video){
+   let p=`Create a ${dims} ${ct==='carousel'?'set of 5 matching carousel slides':'graphic'} for ${plat} about: "${t}". Style: ${vibe}. ${brand} `;
+   if(ct==='quote') p+=`Put the message as large, crisp, perfectly-spelled headline text. Leave breathing room. 3 variants.`;
+   else if(ct==='carousel') p+=`Slide 1 = scroll-stopping hook, middle slides = the points, last = clear CTA. Consistent style/seed across all slides.`;
+   else if(ct==='story') p+=`Member/graduate spotlight: place the uploaded photo, keep the person identical; add name + outcome as clean text.`;
+   else if(ct==='announcement') p+=`Headline + date/CTA as accurate text; eye-catching but on-brand.`;
+   out+=blk('🍌 Nano Banana Pro — image',p);
+  } else {
+   if(ct==='reel'){
+    out+=blk('🎬 Higgsfield — video', `Generate a ${dims} (${spec.split('· ')[1]}) cinematic ${plat} clip, 5–10s, about: "${t}". Mood: ${vibe}. Motion: dynamic camera move, smooth pacing. ${brand} Add a hook in the first 1s. Use a consistent Digi2U Soul ID if available.`);
+    out+=blk('🌀 Gemini Omni — edit/finish', `Take the Higgsfield clip and: add captions for "${t}", layer subtle SFX tied to the action, color-grade to ${vibe}, keep it ${dims}. Export for ${plat}.`);
+   } else {
+    out+=blk('🌀 Gemini Omni — avatar', `Create a ${dims} talking-head avatar for ${plat} delivering this in the Digi2U voice (community-centered, authentic, outcomes-first): "${t}". Natural delivery, captions on, ${vibe} backdrop.`);
+   }
+  }
+  out+=blk('✍️ Digi2U caption + hashtags', `Write a ${plat} caption for "${t}" in the Digi2U voice: community-centered, authentic, outcomes-first, optimistic. 1–2 punchy lines + a clear CTA. Then 8–12 relevant hashtags (#Digi2U #WorkforceDevelopment #TechEducation + topic/location tags).`);
+  out+=blk('📅 Metricool — schedule (hand to Claude/HERMES)', `Using Metricool, schedule this ${plat} post to the Digi2U brand at the best available time this week. Attach the asset, use the caption + hashtags above, and confirm the scheduled time.`);
+  sel('results').innerHTML=out;
+ }
+ function cp(b){ const t=b.parentElement.nextElementSibling.textContent; navigator.clipboard.writeText(t).then(()=>{b.textContent='✓';setTimeout(()=>b.textContent='Copy',1200);}); }
+</script>
+</body></html>

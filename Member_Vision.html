@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Work Official — Team Vision 2026</title>
+<style>
+ :root{--bg:#0a0c10;--panel:#12161d;--panel2:#171c25;--line:#262d38;--txt:#eef2f7;--mut:#94a2b2;--dim:#5e6b7a;
+  --gold:#e0b25c;--copper:#d97757;--teal:#34e2d0;--violet:#a98bff;--green:#48d597;--mag:#ff6bd0}
+ *{box-sizing:border-box;margin:0;padding:0}
+ html{scroll-behavior:smooth}
+ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,sans-serif;background:
+   radial-gradient(1000px 560px at 80% -8%,#1b2230 0,transparent 58%),
+   radial-gradient(700px 420px at -8% 14%,#1a1714 0,transparent 55%),var(--bg);color:var(--txt);line-height:1.65}
+ .wrap{max-width:980px;margin:0 auto;padding:0 clamp(16px,4vw,28px)}
+ a{color:inherit}
+ .hero{padding:clamp(56px,11vw,120px) 0 clamp(30px,6vw,56px);text-align:center;border-bottom:1px solid var(--line)}
+ .conf{display:inline-block;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);border:1px solid rgba(224,178,92,.4);background:rgba(224,178,92,.07);padding:6px 14px;border-radius:999px;margin-bottom:22px}
+ h1{font-size:clamp(34px,8vw,68px);font-weight:900;letter-spacing:-.03em;line-height:1.02}
+ h1 .g{background:linear-gradient(90deg,var(--gold),#f2d79a);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+ .hero p{color:var(--mut);max-width:680px;margin:20px auto 0;font-size:clamp(16px,2.4vw,20px)}
+ .meta{margin-top:24px;color:var(--dim);font-size:13px;letter-spacing:.06em}
+
+ section{padding:clamp(46px,8vw,82px) 0;border-bottom:1px solid var(--line)}
+ .lbl{display:flex;align-items:center;gap:10px;color:var(--gold);font-size:12px;letter-spacing:.2em;text-transform:uppercase;font-weight:700;margin-bottom:16px}
+ .lbl::before{content:"";width:28px;height:1px;background:var(--gold)}
+ h2{font-size:clamp(24px,4.6vw,40px);font-weight:900;letter-spacing:-.02em}
+ .lead{font-size:clamp(17px,2.6vw,22px);line-height:1.6;color:#e4ebf2;max-width:760px;margin-top:14px}
+ .lead b{color:var(--gold)}
+ p.body{color:var(--mut);max-width:740px;margin-top:14px;font-size:15.5px}
+
+ .pillars{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:10px}
+ .pillar{background:linear-gradient(180deg,var(--panel),var(--panel2));border:1px solid var(--line);border-radius:16px;padding:24px;position:relative;overflow:hidden}
+ .pillar .tag{font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:700}
+ .pillar h3{font-size:20px;margin:6px 0 8px}
+ .pillar p{color:var(--mut);font-size:14px}
+ .t-digi{color:var(--teal)} .t-dao{color:var(--violet)} .t-levl{color:var(--copper)} .t-wo{color:var(--gold)}
+ @media(max-width:760px){.pillars{grid-template-columns:1fr}}
+
+ .vals{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:10px}
+ .val{border:1px solid var(--line);border-radius:14px;padding:18px;background:var(--panel)}
+ .val .ic{font-size:20px} .val b{display:block;margin:6px 0 4px} .val span{color:var(--mut);font-size:13px}
+ @media(max-width:760px){.vals{grid-template-columns:1fr}}
+
+ .flow{margin-top:6px;border-top:1px solid var(--line)}
+ .fr{display:grid;grid-template-columns:46px 1fr 1.5fr;gap:16px;padding:16px 0;border-bottom:1px solid var(--line);align-items:baseline}
+ .fr .n{font-family:ui-monospace,Menlo,monospace;color:var(--gold);font-size:13px} .fr .w{font-weight:800;text-transform:uppercase;font-size:15px} .fr .d{color:var(--mut);font-size:14px}
+ @media(max-width:640px){.fr{grid-template-columns:1fr}}
+
+ .road{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:10px}
+ .q{background:linear-gradient(180deg,var(--panel),var(--panel2));border:1px solid var(--line);border-radius:16px;padding:22px}
+ .q .qh{color:var(--gold);font-weight:800;font-size:13px;letter-spacing:.1em;text-transform:uppercase}
+ .q ul{list-style:none;margin-top:10px} .q li{padding:6px 0 6px 18px;position:relative;color:var(--mut);font-size:14px} .q li::before{content:"→";position:absolute;left:0;color:var(--gold)}
+ @media(max-width:760px){.road{grid-template-columns:1fr}}
+
+ .edge{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:10px}
+ .ec{border:1px solid var(--line);border-radius:14px;padding:18px;background:var(--panel)}
+ .ec b{color:var(--teal)} .ec p{color:var(--mut);font-size:14px;margin-top:4px}
+ @media(max-width:760px){.edge{grid-template-columns:1fr}}
+
+ .cta{text-align:center;background:radial-gradient(600px 280px at 50% 0,rgba(224,178,92,.13),transparent 60%);border:1px solid var(--line);border-radius:22px;padding:clamp(36px,7vw,68px) 24px;margin:30px 0}
+ .cta h2{margin-bottom:12px} .cta p{color:var(--mut);max-width:560px;margin:0 auto}
+ .btn{display:inline-block;margin-top:22px;background:linear-gradient(90deg,var(--gold),var(--copper));color:#1a1206;font-weight:800;padding:13px 26px;border-radius:11px;text-decoration:none}
+ footer{padding:30px 0;color:var(--dim);font-size:12.5px;text-align:center}
+</style></head>
+<body>
+
+<section class="hero">
+ <div class="wrap">
+  <span class="conf">Internal · For the Team</span>
+  <h1>Where <span class="g">Work Official</span><br>is going.</h1>
+  <p>One ecosystem, one brain, one team. This is our shared picture of what we're building, how we work, and what's next — so everyone is pulling toward the same horizon.</p>
+  <div class="meta">Work Official Management LLC · Team Vision · 2026-06-24</div>
+ </div>
+</section>
+
+<section>
+ <div class="wrap">
+  <div class="lbl">The Mission</div>
+  <p class="lead">We build <b>brands, films, music, and systems</b> at the speed of AI — and we keep the value with the people who create. Work Official is the orchestrator of an ecosystem where education, creative work, and distribution connect into one engine.</p>
+  <p class="body">We are not a content mill and we are not a crypto play. We are a creative-technology studio that ships — turning ideas into finished work, and finished work into opportunity for our members.</p>
+ </div>
+</section>
+
+<section>
+ <div class="wrap">
+  <div class="lbl">The Ecosystem</div>
+  <h2>Four parts, one machine</h2>
+  <div class="pillars">
+   <div class="pillar"><div class="tag t-digi">Education</div><h3>Digi2U</h3><p>Nonprofit — curriculum, workforce development, and the learner pipeline that brings new talent into the ecosystem.</p></div>
+   <div class="pillar"><div class="tag t-dao">Governance</div><h3>Creative DAO</h3><p>Permissioned — projects, contribution agreements, governance decisions, and the compensation logic that pays contributors fairly.</p></div>
+   <div class="pillar"><div class="tag t-levl">Distribution</div><h3>Levl Studio</h3><p>VFX &amp; AI technology — production, release workflows, and commercialization of the work we make.</p></div>
+   <div class="pillar"><div class="tag t-wo">Orchestration</div><h3>Work Official</h3><p>The management layer — admin oversight, audit, standards, and the AI stack that powers everyone.</p></div>
+  </div>
+ </div>
+</section>
+
+<section>
+ <div class="wrap">
+  <div class="lbl">How We Work</div>
+  <h2>Our operating values</h2>
+  <div class="vals">
+   <div class="val"><div class="ic">🚢</div><b>Ship, don't theorize</b><span>MVPs, tradeoffs, execution order. Finished beats perfect.</span></div>
+   <div class="val"><div class="ic">🧠</div><b>One shared brain</b><span>Every doc, decision, and project lives in the knowledge base. Nothing is lost.</span></div>
+   <div class="val"><div class="ic">⚖️</div><b>Keep value with creators</b><span>Clear agreements, transparent compensation, immutable records.</span></div>
+   <div class="val"><div class="ic">🤖</div><b>AI as leverage</b><span>The stack does the heavy lifting so a lean team delivers like an agency.</span></div>
+   <div class="val"><div class="ic">🚫</div><b>No hype</b><span>Allergic to fluff and speculation. Real workflows for real professionals.</span></div>
+   <div class="val"><div class="ic">🔁</div><b>Compounding</b><span>Memory + reusable systems mean every project makes the next one faster.</span></div>
+  </div>
+ </div>
+</section>
+
+<section>
+ <div class="wrap">
+  <div class="lbl">Our Edge</div>
+  <h2>The AI stack is our unfair advantage</h2>
+  <p class="body">A lean team runs like a full studio because of the system behind it — and that system is documented for the whole team in the <b style="color:var(--teal)">Claude Efficiency Stack v2</b> and the <b style="color:var(--violet)">Visual Brain</b>.</p>
+  <div class="edge">
+   <div class="ec"><b>Persistent memory</b><p>claude-mem + LightRAG mean we never re-learn our own projects.</p></div>
+   <div class="ec"><b>Enforced process</b><p>GSD + superpowers turn good intentions into shipped, verified work.</p></div>
+   <div class="ec"><b>The knowledge base</b><p>LightRAG answers any question across every script, doc, and decision.</p></div>
+   <div class="ec"><b>The command center</b><p>D2U AI Hub turns updates and ideas into on-brand action.</p></div>
+  </div>
+ </div>
+</section>
+
+<section>
+ <div class="wrap">
+  <div class="lbl">What We're Building Now</div>
+  <h2>The Private Creative DAO Portal</h2>
+  <p class="body">Our flagship internal system — the portal that ties the ecosystem together. Built as an 8–12 week MVP, it supports the real workflows the team runs every day.</p>
+  <div class="flow">
+   <div class="fr"><div class="n">01</div><div class="w">Learner</div><div class="d">Education path through Digi2U → credential.</div></div>
+   <div class="fr"><div class="n">02</div><div class="w">Contributor</div><div class="d">Project onboarding → agreement signing.</div></div>
+   <div class="fr"><div class="n">03</div><div class="w">Producer</div><div class="d">Project approval → milestone approval.</div></div>
+   <div class="fr"><div class="n">04</div><div class="w">DAO</div><div class="d">Governance vote → immutable decision record.</div></div>
+   <div class="fr"><div class="n">05</div><div class="w">Compensation</div><div class="d">Entitlement calculation → payout authorization.</div></div>
+   <div class="fr"><div class="n">06</div><div class="w">Distributor</div><div class="d">Levl Studio — release readiness → status tracking.</div></div>
+   <div class="fr"><div class="n">07</div><div class="w">Admin</div><div class="d">Work Official — oversight, audit, emergency controls.</div></div>
+  </div>
+ </div>
+</section>
+
+<section>
+ <div class="wrap">
+  <div class="lbl">The Road Ahead</div>
+  <h2>Where we're headed</h2>
+  <div class="road">
+   <div class="q"><div class="qh">Now · Foundation</div><ul><li>AI stack v2 live &amp; documented</li><li>Knowledge base feeding the brain</li><li>Portfolio &amp; client pitch shipped</li><li>Command center in daily use</li></ul></div>
+   <div class="q"><div class="qh">Next · Portal MVP</div><ul><li>Creative DAO Portal (8–12 wks)</li><li>Contribution &amp; compensation flows</li><li>Governance + immutable records</li><li>First cohort onboarded via Digi2U</li></ul></div>
+   <div class="q"><div class="qh">Then · Scale</div><ul><li>Levl Studio release pipeline</li><li>Member-led projects &amp; revenue share</li><li>Productize the AI setup for clients</li><li>Grow the team around the system</li></ul></div>
+  </div>
+ </div>
+</section>
+
+<section style="border-bottom:none">
+ <div class="wrap">
+  <div class="cta">
+   <div class="lbl" style="justify-content:center">To the Team</div>
+   <h2>Let's build it together.</h2>
+   <p>You're not joining a job — you're joining a system designed to make your work go further. Bring your craft; the stack handles the rest. Questions, ideas, or ready to take on a project? Reach out.</p>
+   <a class="btn" href="mailto:digi2uai@gmail.com?subject=Team%20—%20Work%20Official%20Vision">Talk to the team →</a>
+  </div>
+ </div>
+</section>
+
+<footer>Work Official Management LLC · Team Vision · Internal · 2026</footer>
+</body></html>

@@ -1,0 +1,2573 @@
+<!--
+=====================================================================
+  DIGI2U — HOMEPAGE (matches Donations page design system)
+  ---------------------------------------------------------------------
+  Same brand language as /donate/:
+    • White background + Red (#FF0000) + Black
+    • Heavy uppercase display type
+    • Thick borders, red accent rails
+    • Zeffy donation modal reused for the "Donate" CTAs
+    • Working inquiry form (mailto support@digi2u.org)
+
+  INSTALL IN ELEMENTOR:
+  1. Go to your Home page → Edit with Elementor
+  2. Page Settings (gear icon, bottom-left) → Page Layout →
+     select "Elementor Full Width" (or Canvas)
+  3. Drag an HTML widget onto the page
+  4. Paste EVERYTHING below
+  5. Click Update and set this page as your Front Page
+     (Settings → Reading → Homepage → select this page)
+=====================================================================
+-->
+
+<style>
+  /* ===== Root palette (also available to moved modals) ===== */
+  :root {
+    --d2u-red: #FF0000;
+    --d2u-red-dark: #D90000;
+    --d2u-red-soft: #FFE8E8;
+    --d2u-red-tint: #FFF5F5;
+    --d2u-black: #000000;
+    --d2u-charcoal: #1A1A1A;
+    --d2u-white: #FFFFFF;
+    --d2u-off-white: #FAFAFA;
+    --d2u-light-gray: #F4F4F4;
+    --d2u-gray: #8A8A8A;
+    --d2u-gray-dark: #4A4A4A;
+    --d2u-line: rgba(0, 0, 0, 0.1);
+    --d2u-line-strong: rgba(0, 0, 0, 0.18);
+    --d2u-shadow-soft: 0 4px 20px rgba(0, 0, 0, 0.06);
+    --d2u-shadow-lift: 0 20px 60px rgba(0, 0, 0, 0.1);
+    --d2u-shadow-red: 0 10px 30px rgba(255, 0, 0, 0.25);
+  }
+  .d2u-page {
+    /* ===== Digi2U palette ===== */
+    --d2u-red: #FF0000;
+    --d2u-red-dark: #D90000;
+    --d2u-red-soft: #FFE8E8;
+    --d2u-red-tint: #FFF5F5;
+
+    --d2u-black: #000000;
+    --d2u-charcoal: #1A1A1A;
+
+    --d2u-white: #FFFFFF;
+    --d2u-off-white: #FAFAFA;
+    --d2u-light-gray: #F4F4F4;
+    --d2u-gray: #8A8A8A;
+    --d2u-gray-dark: #4A4A4A;
+
+    --d2u-line: rgba(0, 0, 0, 0.1);
+    --d2u-line-strong: rgba(0, 0, 0, 0.18);
+
+    --d2u-shadow-soft: 0 4px 20px rgba(0, 0, 0, 0.06);
+    --d2u-shadow-lift: 0 20px 60px rgba(0, 0, 0, 0.1);
+    --d2u-shadow-red: 0 10px 30px rgba(255, 0, 0, 0.25);
+
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    color: var(--d2u-black);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    background: var(--d2u-white);
+  }
+  .d2u-page *, .d2u-page *::before, .d2u-page *::after { box-sizing: border-box; }
+  .d2u-page h1, .d2u-page h2, .d2u-page h3, .d2u-page h4, .d2u-page h5 {
+    margin: 0; padding: 0; color: var(--d2u-black); font-weight: 900;
+    letter-spacing: -0.02em;
+  }
+  .d2u-page p { margin: 0; padding: 0; }
+  .d2u-page a { text-decoration: none; }
+  .d2u-page img { max-width: 100%; height: auto; display: block; }
+  .d2u-wrap { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+
+  /* ============ HERO ============ */
+  .d2u-hero {
+    background: var(--d2u-white);
+    color: var(--d2u-black);
+    padding: 120px 0 90px;
+    position: relative;
+    overflow: hidden;
+  }
+  .d2u-hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(0,0,0,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,0,0,0.03) 1px, transparent 1px);
+    background-size: 48px 48px;
+    pointer-events: none;
+    mask-image: radial-gradient(ellipse at center, black 30%, transparent 75%);
+    -webkit-mask-image: radial-gradient(ellipse at center, black 30%, transparent 75%);
+  }
+  .d2u-hero::after {
+    content: ''; position: absolute;
+    top: 30%; right: -15%;
+    width: 640px; height: 640px;
+    background: radial-gradient(circle, rgba(255, 0, 0, 0.1) 0%, transparent 60%);
+    filter: blur(60px);
+    pointer-events: none;
+  }
+  .d2u-hero-inner {
+    position: relative; z-index: 2;
+    max-width: 980px;
+    margin: 0 auto;
+    text-align: center;
+  }
+  .d2u-eyebrow {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: var(--d2u-red-tint);
+    border: 1px solid var(--d2u-red);
+    padding: 10px 20px;
+    font-size: 12px; font-weight: 700;
+    letter-spacing: 0.15em; text-transform: uppercase;
+    margin-bottom: 32px;
+    color: var(--d2u-black);
+  }
+  .d2u-eyebrow .d2u-dot {
+    width: 8px; height: 8px;
+    background: var(--d2u-red);
+    box-shadow: 0 0 12px var(--d2u-red);
+    animation: d2uPulse 1.8s infinite;
+  }
+  @keyframes d2uPulse { 0%,100%{opacity:1; transform:scale(1);} 50%{opacity:0.5; transform:scale(1.3);} }
+
+  .d2u-page h1.d2u-hero-title {
+    font-size: clamp(52px, 9vw, 112px);
+    font-weight: 900;
+    line-height: 0.95;
+    letter-spacing: -0.04em;
+    margin-bottom: 28px;
+    color: var(--d2u-black);
+    text-transform: uppercase;
+  }
+  .d2u-hero-title .d2u-accent { color: var(--d2u-red); }
+  .d2u-hero-lede {
+    font-size: 20px; line-height: 1.5;
+    color: var(--d2u-gray-dark);
+    margin-bottom: 44px !important;
+    max-width: 700px;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    font-weight: 400;
+  }
+  .d2u-cta-row {
+    display: flex; flex-wrap: wrap; gap: 14px;
+    align-items: center; justify-content: center;
+  }
+
+  /* ============ BUTTONS ============ */
+  .d2u-btn-primary {
+    display: inline-flex; align-items: center; gap: 12px;
+    background: var(--d2u-red);
+    color: var(--d2u-white) !important;
+    padding: 18px 36px;
+    font-weight: 700; font-size: 15px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    border-radius: 0;
+    border: 2px solid var(--d2u-red);
+    cursor: pointer;
+    transition: all 0.2s ease;
+    text-decoration: none !important;
+    box-shadow: var(--d2u-shadow-red);
+    font-family: inherit;
+  }
+  .d2u-btn-primary:hover {
+    background: var(--d2u-red-dark);
+    border-color: var(--d2u-red-dark);
+    color: var(--d2u-white) !important;
+    transform: translateY(-2px);
+    box-shadow: 0 14px 36px rgba(255, 0, 0, 0.4);
+  }
+  .d2u-btn-primary .d2u-arrow { transition: transform 0.25s ease; }
+  .d2u-btn-primary:hover .d2u-arrow { transform: translateX(4px); }
+  .d2u-btn-outline {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: transparent;
+    color: var(--d2u-black) !important;
+    padding: 16px 30px;
+    font-weight: 700;
+    font-size: 15px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    border-radius: 0;
+    border: 2px solid var(--d2u-black);
+    transition: all 0.2s;
+    text-decoration: none !important;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .d2u-btn-outline:hover {
+    background: var(--d2u-black);
+    color: var(--d2u-white) !important;
+  }
+
+  /* ============ STATS ============ */
+  .d2u-stats {
+    position: relative; z-index: 2;
+    margin-top: 70px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    max-width: 980px;
+    margin-left: auto;
+    margin-right: auto;
+    border: 2px solid var(--d2u-black);
+  }
+  .d2u-stat {
+    text-align: center;
+    padding: 32px 20px;
+    background: var(--d2u-white);
+    border-right: 2px solid var(--d2u-black);
+  }
+  .d2u-stat:last-child { border-right: none; }
+  .d2u-stat-num {
+    font-size: clamp(32px, 4vw, 48px);
+    font-weight: 900;
+    color: var(--d2u-red);
+    line-height: 1;
+    margin-bottom: 10px;
+    letter-spacing: -0.02em;
+  }
+  .d2u-stat-label {
+    font-size: 12px;
+    color: var(--d2u-black);
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    font-weight: 700;
+  }
+
+  /* ============ TICKER MARQUEE ============ */
+  .d2u-ticker {
+    background: var(--d2u-black);
+    color: var(--d2u-white);
+    padding: 18px 0;
+    overflow: hidden;
+    position: relative;
+    border-top: 3px solid var(--d2u-red);
+    border-bottom: 3px solid var(--d2u-red);
+  }
+  .d2u-ticker-track {
+    display: flex;
+    gap: 48px;
+    animation: d2uTicker 35s linear infinite;
+    white-space: nowrap;
+  }
+  .d2u-ticker-item {
+    display: inline-flex; align-items: center; gap: 16px;
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+  }
+  .d2u-ticker-item::after {
+    content: '';
+    width: 10px; height: 10px;
+    background: var(--d2u-red);
+    display: inline-block;
+    flex-shrink: 0;
+  }
+  @keyframes d2uTicker {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+
+  /* ============ SECTIONS ============ */
+  .d2u-section { padding: 110px 0; }
+  .d2u-section-white { background: var(--d2u-white); }
+  .d2u-section-gray { background: var(--d2u-off-white); }
+  .d2u-section-black { background: var(--d2u-black); color: var(--d2u-white); }
+  .d2u-section-black h2, .d2u-section-black h3, .d2u-section-black h4 { color: var(--d2u-white); }
+
+  .d2u-section-head { text-align: center; max-width: 780px; margin: 0 auto 68px; }
+  .d2u-tag {
+    display: inline-flex; align-items: center; gap: 10px;
+    font-size: 12px; font-weight: 700;
+    letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--d2u-red);
+    margin-bottom: 20px;
+  }
+  .d2u-tag::before {
+    content: ''; display: inline-block;
+    width: 28px; height: 2px;
+    background: var(--d2u-red);
+  }
+  .d2u-page h2.d2u-h2 {
+    font-size: clamp(36px, 5.5vw, 60px);
+    font-weight: 900;
+    line-height: 1.02;
+    letter-spacing: -0.03em;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+  }
+  .d2u-section-head p {
+    font-size: 18px;
+    color: var(--d2u-gray-dark);
+    font-weight: 400;
+  }
+  .d2u-section-black .d2u-section-head p { color: rgba(255,255,255,0.75); }
+
+  /* ============ MISSION SPLIT ============ */
+  .d2u-mission-split {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+  .d2u-mission-visual {
+    position: relative;
+    aspect-ratio: 4 / 5;
+    background: var(--d2u-light-gray) center/cover no-repeat;
+    background-image: url('https://digi2u.org/wp-content/uploads/elementor/thumbs/Studio_Way_layout-scaled-r0nlxe9c4rz9h4dn0qvxlppj88s0l87squgxt8borc.jpg');
+    border: 2px solid var(--d2u-black);
+    border-top: 6px solid var(--d2u-red);
+  }
+  .d2u-mission-visual::after {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(180deg, transparent 55%, rgba(0,0,0,0.55) 100%);
+  }
+  .d2u-mission-badge {
+    position: absolute; top: 20px; left: 20px;
+    background: var(--d2u-red); color: var(--d2u-white);
+    font-size: 11px; font-weight: 800;
+    letter-spacing: 0.15em; text-transform: uppercase;
+    padding: 8px 14px; z-index: 2;
+  }
+  .d2u-mission-caption {
+    position: absolute; bottom: 22px; left: 22px; right: 22px; z-index: 2;
+    color: var(--d2u-white);
+    font-size: 14px; font-weight: 700;
+    letter-spacing: 0.12em; text-transform: uppercase;
+  }
+  .d2u-mission-text p.d2u-big {
+    font-size: 22px; line-height: 1.45;
+    color: var(--d2u-gray-dark);
+    font-weight: 400;
+    margin-bottom: 28px !important;
+  }
+  .d2u-mission-text p.d2u-big strong {
+    color: var(--d2u-black);
+    background: linear-gradient(transparent 70%, var(--d2u-red-soft) 70%);
+    padding: 0 4px;
+    font-weight: 800;
+  }
+  .d2u-pillars {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+    margin: 32px 0 36px;
+    border-top: 2px solid var(--d2u-black);
+    border-left: 2px solid var(--d2u-black);
+  }
+  .d2u-pillar {
+    padding: 22px 20px;
+    border-right: 2px solid var(--d2u-black);
+    border-bottom: 2px solid var(--d2u-black);
+  }
+  .d2u-pillar-k {
+    font-size: 28px; font-weight: 900; color: var(--d2u-red);
+    line-height: 1; margin-bottom: 6px; letter-spacing: -0.02em;
+  }
+  .d2u-pillar-l {
+    font-size: 12px; font-weight: 800;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--d2u-black);
+  }
+
+  /* ============ PROGRAMS GRID ============ */
+  .d2u-programs {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+  .d2u-program {
+    appearance: none;
+    -webkit-appearance: none;
+    background: var(--d2u-white);
+    border: 2px solid var(--d2u-black);
+    padding: 0;
+    font: inherit;
+    color: inherit;
+    text-align: left;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+    display: flex; flex-direction: column;
+    overflow: hidden;
+  }
+  .d2u-program:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--d2u-shadow-lift);
+  }
+  .d2u-program:focus-visible {
+    outline: 3px solid var(--d2u-red);
+    outline-offset: 3px;
+  }
+  .d2u-program-img {
+    width: 100%;
+    height: 200px;
+    background-color: var(--d2u-light-gray);
+    background-size: cover;
+    background-position: center;
+    border-bottom: 2px solid var(--d2u-black);
+    position: relative;
+    transition: transform 0.3s ease;
+  }
+  .d2u-program-img::after {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(180deg, transparent 40%, rgba(0,0,0,0.35) 100%);
+  }
+  .d2u-program:hover .d2u-program-img {
+    transform: scale(1.04);
+  }
+  .d2u-program-body {
+    padding: 28px 28px 32px;
+    display: flex; flex-direction: column;
+    flex-grow: 1;
+    position: relative;
+  }
+  .d2u-program-body::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 0;
+    background: var(--d2u-red);
+    transition: height 0.2s;
+  }
+  .d2u-program:hover .d2u-program-body::before { height: 4px; }
+  .d2u-program-icon {
+    width: 48px; height: 48px;
+    background: var(--d2u-black);
+    color: var(--d2u-white);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px; font-weight: 900;
+    margin-bottom: 18px;
+    margin-top: -42px;
+    border: 3px solid var(--d2u-white);
+    position: relative;
+    z-index: 2;
+    transition: background 0.2s;
+  }
+  .d2u-program:hover .d2u-program-icon { background: var(--d2u-red); }
+  .d2u-program-kicker {
+    font-size: 11px;
+    font-weight: 800;
+    color: var(--d2u-red);
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    margin-bottom: 10px;
+    line-height: 1.3;
+  }
+  .d2u-page h3.d2u-program-title {
+    font-size: 22px;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: -0.01em;
+    margin-bottom: 12px;
+    line-height: 1.15;
+  }
+  .d2u-program-desc {
+    font-size: 14.5px;
+    color: var(--d2u-gray-dark);
+    line-height: 1.6;
+    margin-bottom: 22px !important;
+    flex-grow: 1;
+  }
+  .d2u-program-link {
+    display: inline-flex; align-items: center; gap: 10px;
+    font-size: 12px; font-weight: 800;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--d2u-black);
+    border-bottom: 2px solid var(--d2u-black);
+    padding-bottom: 4px;
+    align-self: flex-start;
+    transition: all 0.2s;
+    margin-top: 4px;
+  }
+  .d2u-program:hover .d2u-program-link {
+    color: var(--d2u-red);
+    border-bottom-color: var(--d2u-red);
+  }
+  .d2u-program-link span { transition: transform 0.2s; }
+  .d2u-program:hover .d2u-program-link span { transform: translateX(4px); }
+
+  /* ============ CERTIFICATIONS ============ */
+  .d2u-certs {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+  }
+  .d2u-cert {
+    background: var(--d2u-white);
+    border: 2px solid var(--d2u-black);
+    border-top: 6px solid var(--d2u-red);
+    padding: 36px 32px;
+    display: flex; flex-direction: column;
+    transition: all 0.25s ease;
+    position: relative;
+  }
+  .d2u-cert:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--d2u-shadow-lift);
+  }
+  .d2u-cert-stamp {
+    display: inline-block;
+    align-self: flex-start;
+    background: var(--d2u-black);
+    color: var(--d2u-white);
+    font-size: 14px; font-weight: 900;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 10px 16px;
+    margin-bottom: 22px;
+    border-left: 4px solid var(--d2u-red);
+  }
+  .d2u-page h3.d2u-cert-title {
+    font-size: 22px; font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: -0.01em;
+    margin-bottom: 14px;
+    line-height: 1.15;
+  }
+  .d2u-cert-desc {
+    font-size: 14.5px;
+    color: var(--d2u-gray-dark);
+    line-height: 1.6;
+  }
+
+  /* ============ VIDEO SECTION ============ */
+  .d2u-video-section { padding: 110px 0; background: var(--d2u-white); position: relative; }
+  .d2u-video-wrap { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+  .d2u-video-head { text-align: center; max-width: 720px; margin: 0 auto 48px; }
+  .d2u-video-frame {
+    position: relative; width: 100%;
+    aspect-ratio: 16 / 9;
+    border: 2px solid var(--d2u-black);
+    border-top: 6px solid var(--d2u-red);
+    overflow: hidden;
+    background: var(--d2u-black);
+    cursor: pointer;
+  }
+  .d2u-video-thumb {
+    position: absolute; inset: 0;
+    width: 100%; height: 100%;
+    object-fit: cover; z-index: 1;
+    transition: transform 0.4s ease;
+  }
+  .d2u-video-frame:hover .d2u-video-thumb { transform: scale(1.03); }
+  .d2u-video-frame::after {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(180deg, rgba(0,0,0,0.2) 0%, rgba(0,0,0,0.5) 100%);
+    z-index: 2; pointer-events: none; transition: opacity 0.3s;
+  }
+  .d2u-video-frame:hover::after { opacity: 0.7; }
+  .d2u-video-play {
+    position: absolute; top: 50%; left: 50%;
+    transform: translate(-50%, -50%); z-index: 3;
+    width: 100px; height: 100px;
+    background: var(--d2u-red);
+    display: flex; align-items: center; justify-content: center;
+    border: 4px solid var(--d2u-white);
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+    transition: all 0.25s ease;
+  }
+  .d2u-video-frame:hover .d2u-video-play {
+    transform: translate(-50%, -50%) scale(1.1);
+    background: var(--d2u-red-dark);
+  }
+  .d2u-video-play::before {
+    content: ''; width: 0; height: 0;
+    border-top: 18px solid transparent;
+    border-bottom: 18px solid transparent;
+    border-left: 28px solid var(--d2u-white);
+    margin-left: 6px;
+  }
+  .d2u-video-caption {
+    position: absolute; left: 24px; bottom: 24px; z-index: 3;
+    color: var(--d2u-white);
+    font-weight: 700; font-size: 14px;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
+  }
+  .d2u-video-frame.d2u-video-active .d2u-video-thumb,
+  .d2u-video-frame.d2u-video-active::after,
+  .d2u-video-frame.d2u-video-active .d2u-video-play,
+  .d2u-video-frame.d2u-video-active .d2u-video-caption { display: none; }
+  .d2u-video-frame iframe {
+    position: absolute; inset: 0;
+    width: 100% !important; height: 100% !important;
+    border: 0; z-index: 4;
+  }
+
+  /* ============ OUR IMPACT ============ */
+  .d2u-serves {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+    border: 2px solid var(--d2u-white);
+  }
+  .d2u-serve-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .d2u-serve-list li {
+    padding: 10px 0;
+    font-size: 14px;
+    color: rgba(255,255,255,0.7);
+    border-bottom: 1px solid rgba(255,255,255,0.12);
+    line-height: 1.4;
+  }
+  .d2u-serve-list li:last-child { border-bottom: none; }
+  .d2u-serve-list strong {
+    color: var(--d2u-red);
+    font-weight: 900;
+    margin-right: 10px;
+    display: inline-block;
+    min-width: 52px;
+    letter-spacing: 0.05em;
+  }
+  .d2u-serve {
+    padding: 36px 28px;
+    background: var(--d2u-charcoal);
+    border-right: 1px solid rgba(255,255,255,0.15);
+    transition: all 0.25s ease;
+    position: relative;
+    cursor: default;
+  }
+  .d2u-serve:last-child { border-right: none; }
+  .d2u-serve:hover { background: var(--d2u-black); }
+  .d2u-serve::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 0;
+    background: var(--d2u-red);
+    transition: height 0.2s;
+  }
+  .d2u-serve:hover::before { height: 5px; }
+  .d2u-serve-num {
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.15em;
+    color: var(--d2u-red);
+    display: block;
+    margin-bottom: 16px;
+  }
+  .d2u-page h4.d2u-serve-title {
+    font-size: 24px;
+    font-weight: 900;
+    color: var(--d2u-white);
+    text-transform: uppercase;
+    margin-bottom: 12px;
+    letter-spacing: -0.02em;
+  }
+  .d2u-serve-desc {
+    font-size: 14px;
+    color: rgba(255,255,255,0.7);
+    line-height: 1.6;
+  }
+
+  /* ============ IMPACT STRIP ============ */
+  .d2u-impact-strip {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+    margin-top: 60px;
+    border: 2px solid var(--d2u-white);
+  }
+  .d2u-impact-cell {
+    padding: 38px 32px;
+    background: var(--d2u-black);
+    border-right: 2px solid var(--d2u-white);
+    text-align: left;
+  }
+  .d2u-impact-cell:last-child { border-right: none; }
+  .d2u-impact-k {
+    font-size: clamp(44px, 5vw, 60px);
+    font-weight: 900;
+    color: var(--d2u-red);
+    line-height: 1;
+    letter-spacing: -0.03em;
+    margin-bottom: 12px;
+  }
+  .d2u-impact-l {
+    font-size: 13px;
+    color: var(--d2u-white);
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .d2u-impact-s {
+    font-size: 14px;
+    color: rgba(255,255,255,0.65);
+    line-height: 1.5;
+  }
+
+  /* ============ TESTIMONIAL ============ */
+  .d2u-testimonial-wrap {
+    max-width: 900px;
+    margin: 0 auto;
+    background: var(--d2u-white);
+    border: 2px solid var(--d2u-black);
+    border-left: 8px solid var(--d2u-red);
+    padding: 56px 60px;
+    position: relative;
+  }
+  .d2u-testimonial-wrap::before {
+    content: '\201C';
+    position: absolute;
+    top: -20px; left: 32px;
+    font-size: 160px;
+    font-weight: 900;
+    color: var(--d2u-red);
+    line-height: 1;
+    font-family: Georgia, serif;
+  }
+  .d2u-testimonial-quote {
+    font-size: clamp(22px, 2.4vw, 28px);
+    line-height: 1.4;
+    color: var(--d2u-black);
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    margin-bottom: 28px !important;
+    position: relative;
+    z-index: 2;
+  }
+  .d2u-testimonial-author {
+    display: flex; align-items: center; gap: 16px;
+    padding-top: 24px;
+    border-top: 2px solid var(--d2u-black);
+  }
+  .d2u-author-badge {
+    width: 52px; height: 52px;
+    background: var(--d2u-black); color: var(--d2u-white);
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 900; font-size: 18px;
+    flex-shrink: 0;
+  }
+  .d2u-author-name {
+    font-weight: 900; font-size: 16px;
+    text-transform: uppercase; letter-spacing: 0.02em;
+    color: var(--d2u-black);
+  }
+  .d2u-author-role {
+    font-size: 13px; color: var(--d2u-gray);
+    letter-spacing: 0.08em; text-transform: uppercase;
+    font-weight: 700; margin-top: 3px;
+  }
+
+  /* ============ SIGNATURE EVENTS ============ */
+  .d2u-events-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+    border: 2px solid var(--d2u-black);
+  }
+  .d2u-event-card {
+    background: var(--d2u-white);
+    padding: 38px 30px;
+    border-right: 1px solid var(--d2u-line);
+    transition: all 0.25s ease;
+    position: relative;
+    display: flex; flex-direction: column;
+  }
+  .d2u-event-card:last-child { border-right: none; }
+  .d2u-event-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 0;
+    background: var(--d2u-red);
+    transition: height 0.2s;
+  }
+  .d2u-event-card:hover::before { height: 5px; }
+  .d2u-event-card:hover { background: var(--d2u-off-white); }
+  .d2u-event-num {
+    font-size: 12px; font-weight: 800;
+    letter-spacing: 0.15em;
+    color: var(--d2u-red);
+    margin-bottom: 18px;
+  }
+  .d2u-page h3.d2u-event-title {
+    font-size: 22px; font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: -0.01em;
+    margin-bottom: 12px;
+    line-height: 1.15;
+  }
+  .d2u-event-desc {
+    font-size: 14px;
+    color: var(--d2u-gray-dark);
+    line-height: 1.6;
+  }
+
+  /* ============ NEWS / EVENTS ============ */
+  .d2u-news {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+  }
+  .d2u-news-card {
+    background: var(--d2u-white);
+    border: 2px solid var(--d2u-black);
+    overflow: hidden;
+    transition: all 0.3s ease;
+    display: flex; flex-direction: column;
+  }
+  .d2u-news-card:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--d2u-shadow-lift);
+  }
+  .d2u-news-img {
+    height: 220px;
+    background: var(--d2u-light-gray) center/cover no-repeat;
+    border-bottom: 2px solid var(--d2u-black);
+    position: relative;
+  }
+  .d2u-news-img::after {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(180deg, transparent 55%, rgba(0,0,0,0.35) 100%);
+  }
+  .d2u-news-body {
+    padding: 28px 28px 32px;
+    flex-grow: 1;
+    display: flex; flex-direction: column;
+  }
+  .d2u-news-meta {
+    display: flex; align-items: center; gap: 12px;
+    font-size: 11px; font-weight: 800;
+    letter-spacing: 0.15em; text-transform: uppercase;
+    margin-bottom: 14px;
+  }
+  .d2u-news-meta .d2u-news-type { color: var(--d2u-red); }
+  .d2u-news-meta .d2u-news-date {
+    color: var(--d2u-gray);
+    padding-left: 12px;
+    border-left: 2px solid var(--d2u-line);
+  }
+  .d2u-page h3.d2u-news-title {
+    font-size: 20px; font-weight: 900;
+    text-transform: uppercase;
+    margin-bottom: 14px;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+    flex-grow: 1;
+  }
+  .d2u-news-excerpt {
+    font-size: 14px;
+    color: var(--d2u-gray-dark);
+    line-height: 1.6;
+    margin-bottom: 22px !important;
+  }
+  .d2u-news-more {
+    align-self: flex-start;
+    font-size: 12px; font-weight: 800;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--d2u-black) !important;
+    border-bottom: 2px solid var(--d2u-red);
+    padding-bottom: 3px;
+    transition: color 0.2s;
+  }
+  .d2u-news-more:hover { color: var(--d2u-red) !important; }
+
+  /* ============ PARTNERS ============ */
+  .d2u-partners {
+    background: var(--d2u-white);
+    border: 2px solid var(--d2u-black);
+    border-top: 4px solid var(--d2u-red);
+    padding: 40px;
+    text-align: center;
+  }
+  .d2u-partners-label {
+    font-size: 12px; font-weight: 800;
+    letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--d2u-gray);
+    margin-bottom: 24px;
+  }
+  .d2u-partners-row {
+    display: flex; flex-wrap: wrap;
+    align-items: center; justify-content: center;
+    gap: 22px 40px;
+  }
+  .d2u-partner-pill {
+    font-size: 15px; font-weight: 900;
+    letter-spacing: 0.05em; text-transform: uppercase;
+    color: var(--d2u-black);
+    padding: 12px 22px;
+    border: 2px solid var(--d2u-black);
+    background: var(--d2u-white);
+    transition: all 0.2s;
+    cursor: default;
+  }
+  .d2u-partner-pill:hover {
+    background: var(--d2u-black);
+    color: var(--d2u-white);
+    transform: translateY(-2px);
+  }
+
+  /* ============ GET INVOLVED CTA ============ */
+  .d2u-involve-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+  }
+  .d2u-involve-card {
+    background: var(--d2u-white);
+    border: 2px solid var(--d2u-black);
+    padding: 40px 32px 36px;
+    display: flex; flex-direction: column;
+    transition: all 0.25s ease;
+    position: relative;
+    overflow: hidden;
+  }
+  .d2u-involve-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 5px;
+    background: var(--d2u-red);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s ease;
+  }
+  .d2u-involve-card:hover::before { transform: scaleX(1); }
+  .d2u-involve-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--d2u-shadow-lift);
+  }
+  .d2u-involve-num {
+    font-size: 48px; font-weight: 900;
+    color: var(--d2u-red);
+    line-height: 1;
+    letter-spacing: -0.04em;
+    margin-bottom: 20px;
+  }
+  .d2u-page h3.d2u-involve-title {
+    font-size: 22px; font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: -0.01em;
+    margin-bottom: 14px;
+  }
+  .d2u-involve-desc {
+    font-size: 14.5px;
+    color: var(--d2u-gray-dark);
+    line-height: 1.6;
+    margin-bottom: 26px !important;
+    flex-grow: 1;
+  }
+  .d2u-involve-card .d2u-btn-outline {
+    align-self: flex-start;
+    padding: 12px 20px;
+    font-size: 13px;
+  }
+
+  /* ============ MID CTA ============ */
+  .d2u-mid-cta {
+    background: var(--d2u-white);
+    color: var(--d2u-black);
+    padding: 70px 60px;
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 40px;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    border: 2px solid var(--d2u-black);
+    border-left: 8px solid var(--d2u-red);
+  }
+  .d2u-mid-cta::after {
+    content: 'DIGI2U';
+    position: absolute;
+    right: -40px; bottom: -90px;
+    font-size: 260px; font-weight: 900;
+    color: rgba(255, 0, 0, 0.05);
+    letter-spacing: -0.05em;
+    pointer-events: none;
+    line-height: 1;
+  }
+  .d2u-page h2.d2u-mid-title {
+    font-size: clamp(30px, 4vw, 44px);
+    font-weight: 900; line-height: 1.05;
+    letter-spacing: -0.03em;
+    margin-bottom: 14px;
+    color: var(--d2u-black);
+    text-transform: uppercase;
+  }
+  .d2u-mid-cta p {
+    font-size: 17px;
+    color: var(--d2u-gray-dark);
+    font-weight: 500;
+  }
+  .d2u-mid-right { text-align: right; position: relative; z-index: 2; }
+
+  /* ============ CONTACT + FORM ============ */
+  .d2u-contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 70px;
+    align-items: start;
+  }
+  .d2u-contact-info > p {
+    font-size: 17px;
+    color: var(--d2u-gray-dark);
+    margin-bottom: 40px !important;
+    line-height: 1.6;
+  }
+  .d2u-contact-methods {
+    display: grid;
+    gap: 16px;
+    margin-bottom: 40px;
+  }
+  .d2u-contact-method {
+    display: flex; gap: 18px; align-items: center;
+    padding: 20px 24px;
+    background: var(--d2u-white);
+    border: 2px solid var(--d2u-black);
+    transition: all 0.2s;
+  }
+  .d2u-contact-method:hover {
+    border-color: var(--d2u-red);
+    transform: translateX(4px);
+  }
+  .d2u-contact-icon {
+    width: 48px; height: 48px;
+    background: var(--d2u-black);
+    color: var(--d2u-white);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0; font-size: 22px;
+    transition: background 0.2s;
+  }
+  .d2u-contact-method:hover .d2u-contact-icon { background: var(--d2u-red); }
+  .d2u-contact-label {
+    font-size: 11px; color: var(--d2u-gray);
+    text-transform: uppercase; letter-spacing: 0.15em;
+    font-weight: 700; margin-bottom: 4px;
+  }
+  .d2u-contact-value {
+    font-size: 16px;
+    color: var(--d2u-black) !important;
+    font-weight: 700;
+    text-decoration: none !important;
+  }
+  .d2u-contact-value:hover { color: var(--d2u-red) !important; }
+  .d2u-nonprofit-note {
+    padding: 22px;
+    background: var(--d2u-white);
+    color: var(--d2u-black);
+    font-size: 14px;
+    line-height: 1.6;
+    border: 2px solid var(--d2u-black);
+    border-left: 6px solid var(--d2u-red);
+  }
+  .d2u-nonprofit-note strong {
+    display: block;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 6px;
+    color: var(--d2u-red);
+    font-weight: 800;
+    font-size: 12px;
+  }
+
+  /* Form */
+  .d2u-form-card {
+    background: var(--d2u-white);
+    padding: 48px;
+    border: 2px solid var(--d2u-black);
+    border-top: 6px solid var(--d2u-red);
+  }
+  .d2u-form-card h3 {
+    font-size: 28px; font-weight: 900;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+    letter-spacing: -0.02em;
+  }
+  .d2u-form-card > p {
+    font-size: 15px;
+    color: var(--d2u-gray-dark);
+    margin-bottom: 28px !important;
+  }
+  .d2u-form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin-bottom: 14px;
+  }
+  .d2u-field {
+    display: block; width: 100%;
+    padding: 16px 18px;
+    border: 2px solid var(--d2u-line-strong);
+    border-radius: 0;
+    font-size: 15px;
+    font-family: inherit;
+    color: var(--d2u-black);
+    background: var(--d2u-white);
+    transition: all 0.2s;
+    margin-bottom: 14px;
+  }
+  .d2u-field:focus {
+    outline: none;
+    border-color: var(--d2u-red);
+    box-shadow: 0 0 0 3px rgba(255, 0, 0, 0.1);
+  }
+  .d2u-field::placeholder { color: var(--d2u-gray); }
+  .d2u-field.d2u-textarea {
+    min-height: 130px; resize: vertical; line-height: 1.5;
+  }
+  .d2u-form-row .d2u-field { margin-bottom: 0; }
+  .d2u-form-btn {
+    width: 100%; margin-top: 10px;
+    justify-content: center;
+  }
+
+  /* ============ NEWSLETTER ============ */
+  .d2u-newsletter-section {
+    padding: 100px 0;
+    background: var(--d2u-black);
+    color: var(--d2u-white);
+    position: relative;
+    overflow: hidden;
+  }
+  .d2u-newsletter-section::before {
+    content: '';
+    position: absolute;
+    top: -40%; left: -10%;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(255,0,0,0.18) 0%, transparent 60%);
+    filter: blur(70px);
+    pointer-events: none;
+  }
+  .d2u-newsletter {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+    padding: 60px;
+    background: var(--d2u-charcoal);
+    border: 2px solid var(--d2u-white);
+    border-top: 6px solid var(--d2u-red);
+  }
+  .d2u-newsletter .d2u-tag { color: var(--d2u-red); }
+  .d2u-page .d2u-newsletter h2.d2u-h2 { color: var(--d2u-white); }
+  .d2u-newsletter-text p {
+    font-size: 16px;
+    color: rgba(255,255,255,0.7);
+    margin-top: 8px !important;
+    margin-bottom: 24px !important;
+  }
+  .d2u-socials {
+    display: flex;
+    gap: 12px;
+    margin-top: 8px;
+  }
+  .d2u-social {
+    width: 44px; height: 44px;
+    display: flex; align-items: center; justify-content: center;
+    background: transparent;
+    color: var(--d2u-white) !important;
+    border: 2px solid rgba(255,255,255,0.3);
+    font-size: 12px; font-weight: 900;
+    letter-spacing: 0.05em;
+    transition: all 0.2s;
+  }
+  .d2u-social:hover {
+    background: var(--d2u-red);
+    border-color: var(--d2u-red);
+    color: var(--d2u-white) !important;
+    transform: translateY(-2px);
+  }
+  .d2u-newsletter-form .d2u-newsletter-label {
+    display: block;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.6);
+    margin-bottom: 12px;
+  }
+  .d2u-newsletter-row {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 12px;
+  }
+  .d2u-newsletter-form .d2u-field {
+    background: var(--d2u-black);
+    color: var(--d2u-white);
+    border-color: rgba(255,255,255,0.25);
+  }
+  .d2u-newsletter-form .d2u-field::placeholder { color: rgba(255,255,255,0.45); }
+  .d2u-newsletter-form .d2u-field:focus {
+    border-color: var(--d2u-red);
+    box-shadow: 0 0 0 3px rgba(255,0,0,0.2);
+  }
+
+  /* ============ FINAL CTA ============ */
+  .d2u-final {
+    text-align: center;
+    padding: 120px 40px;
+    background: var(--d2u-white);
+    color: var(--d2u-black);
+    position: relative;
+    overflow: hidden;
+    border-top: 6px solid var(--d2u-red);
+  }
+  .d2u-final::before,
+  .d2u-final::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(255, 0, 0, 0.06) 0%, transparent 70%);
+    filter: blur(60px);
+    pointer-events: none;
+  }
+  .d2u-final::before { left: -10%; }
+  .d2u-final::after { right: -10%; }
+  .d2u-final > * { position: relative; z-index: 2; }
+  .d2u-page h2.d2u-final-title {
+    font-size: clamp(40px, 6vw, 72px);
+    font-weight: 900;
+    line-height: 0.98;
+    letter-spacing: -0.04em;
+    margin: 0 auto 24px;
+    max-width: 860px;
+    color: var(--d2u-black);
+    text-transform: uppercase;
+  }
+  .d2u-final-title .d2u-accent { color: var(--d2u-red); }
+  .d2u-final-lede {
+    font-size: 18px;
+    color: var(--d2u-gray-dark);
+    max-width: 640px;
+    margin: 0 auto 40px !important;
+  }
+  .d2u-final .d2u-cta-row { justify-content: center; }
+
+  /* ============ MODAL (Zeffy donation form) ============ */
+  .d2u-modal {
+    display: none;
+    position: fixed !important;
+    top: 0 !important; left: 0 !important;
+    right: 0 !important; bottom: 0 !important;
+    width: 100vw !important; height: 100vh !important;
+    z-index: 999999 !important;
+    background: rgba(0, 0, 0, 0.85) !important;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    padding: 30px 20px;
+    overflow-y: auto;
+    animation: d2uFadeIn 0.2s ease;
+    margin: 0 !important;
+  }
+  .d2u-modal.d2u-modal-open {
+    display: flex !important;
+    align-items: flex-start;
+    justify-content: center;
+  }
+  @keyframes d2uFadeIn { from { opacity: 0; } to { opacity: 1; } }
+  .d2u-modal-inner {
+    background: var(--d2u-white);
+    width: 100%; max-width: 760px;
+    border: 2px solid var(--d2u-black);
+    border-top: 6px solid var(--d2u-red);
+    position: relative;
+    animation: d2uSlideUp 0.3s ease;
+  }
+  @keyframes d2uSlideUp {
+    from { transform: translateY(20px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+  }
+  .d2u-modal-header {
+    padding: 22px 28px;
+    border-bottom: 2px solid var(--d2u-black);
+    display: flex; justify-content: space-between; align-items: center;
+    gap: 20px; background: var(--d2u-white);
+  }
+  .d2u-modal-title {
+    font-size: 16px; font-weight: 900;
+    text-transform: uppercase; letter-spacing: 0.05em;
+    color: var(--d2u-black);
+  }
+  .d2u-modal-title span { color: var(--d2u-red); margin-right: 8px; }
+  .d2u-modal-close {
+    width: 40px; height: 40px;
+    background: var(--d2u-black); color: var(--d2u-white);
+    border: none; cursor: pointer;
+    font-size: 20px; font-weight: 900;
+    display: flex; align-items: center; justify-content: center;
+    transition: background 0.2s;
+    font-family: inherit; flex-shrink: 0;
+  }
+  .d2u-modal-close:hover { background: var(--d2u-red); }
+  .d2u-modal-body { padding: 0; background: var(--d2u-white); }
+  .d2u-modal-body iframe {
+    border: 0 !important; width: 100% !important; display: block;
+  }
+
+  /* ============ PROGRAM LIGHTBOX ============ */
+  .d2u-program-modal-inner {
+    max-width: 860px;
+    padding: 0;
+    overflow: visible;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    color: #000000;
+    background: #FFFFFF;
+  }
+  .d2u-program-modal-inner * { box-sizing: border-box; }
+  .d2u-program-close {
+    position: absolute;
+    top: 18px; right: 18px;
+    z-index: 10;
+    width: 44px; height: 44px;
+    background: #000000;
+    color: #FFFFFF;
+    border: none;
+    cursor: pointer;
+    font-size: 22px; font-weight: 900;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.35);
+    transition: background 0.2s;
+    font-family: inherit;
+  }
+  .d2u-program-close:hover { background: #FF0000; }
+  .d2u-program-modal-img {
+    width: 100%;
+    height: 280px;
+    background-color: #F4F4F4;
+    background-size: cover;
+    background-position: center;
+    position: relative;
+    border-bottom: 2px solid #000000;
+  }
+  .d2u-program-modal-img::after {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(180deg, transparent 50%, rgba(0,0,0,0.45) 100%);
+    pointer-events: none;
+  }
+  .d2u-program-modal-body {
+    padding: 40px 44px 44px;
+    background: #FFFFFF;
+    color: #000000;
+  }
+  .d2u-program-modal-kicker {
+    display: inline-block;
+    font-size: 11px; font-weight: 800;
+    color: #FF0000;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    margin: 0 0 16px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #FF0000;
+    line-height: 1.4;
+  }
+  h2.d2u-program-modal-title {
+    font-size: clamp(26px, 3.4vw, 36px);
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: -0.02em;
+    margin: 0 0 20px;
+    line-height: 1.1;
+    color: #000000;
+  }
+  p.d2u-program-modal-desc {
+    font-size: 16px;
+    color: #4A4A4A;
+    line-height: 1.65;
+    margin: 0 0 28px;
+    font-weight: 400;
+  }
+  .d2u-program-modal-bullets {
+    list-style: none;
+    margin: 0 0 28px;
+    padding: 0;
+    border-top: 2px solid #000000;
+    border-bottom: 2px solid #000000;
+  }
+  .d2u-program-modal-bullets li {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    padding: 14px 0;
+    border-bottom: 1px solid rgba(0,0,0,0.08);
+    font-size: 14.5px;
+    color: #1A1A1A;
+    line-height: 1.5;
+  }
+  .d2u-program-modal-bullets li:last-child { border-bottom: none; }
+  .d2u-program-modal-bullets li::before {
+    content: '';
+    flex-shrink: 0;
+    width: 8px; height: 8px;
+    background: #FF0000;
+    margin-top: 7px;
+  }
+  .d2u-program-modal-bullets li strong {
+    color: #000000;
+    font-weight: 900;
+    margin-right: 6px;
+  }
+  .d2u-program-modal-meta {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+    border: 2px solid #000000;
+    margin-bottom: 32px;
+  }
+  .d2u-pm-meta-cell {
+    padding: 18px 14px;
+    text-align: center;
+    border-right: 2px solid #000000;
+    background: #FFFFFF;
+  }
+  .d2u-pm-meta-cell:last-child { border-right: none; }
+  .d2u-pm-meta-label {
+    font-size: 10px;
+    font-weight: 800;
+    color: #8A8A8A;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    margin-bottom: 6px;
+  }
+  .d2u-pm-meta-value {
+    font-size: 14px;
+    font-weight: 900;
+    color: #000000;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+    line-height: 1.2;
+  }
+  .d2u-program-modal-cta {
+    display: flex; flex-wrap: wrap; gap: 12px;
+  }
+  .d2u-program-modal-cta .d2u-btn-primary,
+  .d2u-program-modal-cta .d2u-btn-outline {
+    font-family: inherit;
+  }
+  @media (max-width: 600px) {
+    .d2u-program-modal-img { height: 220px; }
+    .d2u-program-modal-body { padding: 28px 24px 32px; }
+    .d2u-program-modal-meta { grid-template-columns: 1fr; }
+    .d2u-pm-meta-cell { border-right: none; border-bottom: 2px solid var(--d2u-black); }
+    .d2u-pm-meta-cell:last-child { border-bottom: none; }
+  }
+
+  /* ============ STICKY BUTTON ============ */
+  .d2u-sticky {
+    position: fixed;
+    bottom: 24px; right: 24px;
+    z-index: 9999;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 0.3s ease;
+    pointer-events: none;
+  }
+  .d2u-sticky.d2u-visible {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+  }
+
+  /* ============ RESPONSIVE ============ */
+  @media (max-width: 960px) {
+    .d2u-hero { padding: 80px 0 60px; }
+    .d2u-stats { grid-template-columns: repeat(2, 1fr); }
+    .d2u-stat:nth-child(2n) { border-right: none; }
+    .d2u-stat:nth-child(-n+2) { border-bottom: 2px solid var(--d2u-black); }
+    .d2u-mission-split { grid-template-columns: 1fr; gap: 50px; }
+    .d2u-programs { grid-template-columns: repeat(2, 1fr); gap: 20px; }
+    .d2u-serves { grid-template-columns: 1fr; }
+    .d2u-serve { border-right: none !important; border-bottom: 1px solid rgba(255,255,255,0.15); }
+    .d2u-serve:last-child { border-bottom: none; }
+    .d2u-events-grid { grid-template-columns: repeat(2, 1fr); }
+    .d2u-event-card:nth-child(2n) { border-right: none; }
+    .d2u-event-card:nth-child(-n+2) { border-bottom: 1px solid var(--d2u-line); }
+    .d2u-certs { grid-template-columns: 1fr; max-width: 560px; margin: 0 auto; }
+    .d2u-impact-strip { grid-template-columns: 1fr; }
+    .d2u-impact-cell { border-right: none; border-bottom: 2px solid var(--d2u-white); }
+    .d2u-impact-cell:last-child { border-bottom: none; }
+    .d2u-news { grid-template-columns: 1fr; max-width: 500px; margin: 0 auto; }
+    .d2u-involve-grid { grid-template-columns: repeat(2, 1fr); max-width: none; }
+    .d2u-mid-cta {
+      grid-template-columns: 1fr;
+      padding: 54px 36px;
+      text-align: center;
+    }
+    .d2u-mid-right { text-align: center; }
+    .d2u-contact-grid { grid-template-columns: 1fr; gap: 50px; }
+    .d2u-newsletter { grid-template-columns: 1fr; gap: 36px; padding: 40px; }
+    .d2u-newsletter-row { grid-template-columns: 1fr; }
+    .d2u-section { padding: 80px 0; }
+    .d2u-final { padding: 80px 24px; }
+    .d2u-mid-cta::after { font-size: 160px; bottom: -50px; }
+    .d2u-testimonial-wrap { padding: 44px 32px; }
+  }
+  @media (max-width: 600px) {
+    .d2u-stats { grid-template-columns: 1fr; }
+    .d2u-stat { border-right: none; border-bottom: 2px solid var(--d2u-black); }
+    .d2u-stat:last-child { border-bottom: none; }
+    .d2u-programs { grid-template-columns: 1fr; max-width: 500px; margin: 0 auto; }
+    .d2u-involve-grid { grid-template-columns: 1fr; max-width: 500px; margin: 0 auto; }
+    .d2u-serves { grid-template-columns: 1fr; }
+    .d2u-serve { border-right: none !important; border-bottom: 1px solid rgba(255,255,255,0.15); }
+    .d2u-serve:last-child { border-bottom: none; }
+    .d2u-events-grid { grid-template-columns: 1fr; }
+    .d2u-event-card { border-right: none !important; border-bottom: 1px solid var(--d2u-line); }
+    .d2u-event-card:last-child { border-bottom: none; }
+    .d2u-pillars { grid-template-columns: 1fr; }
+    .d2u-form-card { padding: 28px; }
+    .d2u-form-row { grid-template-columns: 1fr; }
+    .d2u-sticky { bottom: 16px; right: 16px; left: 16px; }
+    .d2u-sticky.d2u-btn-primary { justify-content: center; padding: 16px 24px; }
+    .d2u-mid-cta { padding: 40px 24px; }
+    .d2u-mid-cta::after { display: none; }
+    .d2u-modal { padding: 15px 10px; }
+    .d2u-video-play { width: 70px; height: 70px; border-width: 3px; }
+    .d2u-video-play::before { border-top-width: 12px; border-bottom-width: 12px; border-left-width: 20px; }
+    .d2u-video-section { padding: 70px 0; }
+    .d2u-video-caption { left: 16px; bottom: 16px; font-size: 11px; }
+    .d2u-testimonial-wrap { padding: 36px 24px; border-left-width: 6px; }
+    .d2u-testimonial-wrap::before { font-size: 110px; top: -10px; left: 16px; }
+  }
+</style>
+
+<div class="d2u-page">
+
+  <!-- ============ HERO ============ -->
+  <section class="d2u-hero">
+    <div class="d2u-wrap">
+      <div class="d2u-hero-inner">
+        <span class="d2u-eyebrow"><span class="d2u-dot"></span> Digi2U &middot; 501(c)(3) Nonprofit &middot; Newark &middot; Jersey City &middot; Atlanta &middot; Houston</span>
+        <h1 class="d2u-hero-title">STEAM skills.<br>Real-world<br>careers<span class="d2u-accent">.</span></h1>
+        <p class="d2u-hero-lede">Digi2U is a nonprofit preparing adults for well-paid technology jobs and in-demand businesses through innovative, hands-on STEAM training &mdash; Science, Technology, Engineering, Arts, and Math &mdash; that excites, inspires, and delivers marketable skills.</p>
+        <div class="d2u-cta-row">
+          <button type="button" class="d2u-btn-primary" onclick="d2uOpenModal()">
+            Donate Now
+            <span class="d2u-arrow">&rarr;</span>
+          </button>
+          <a href="#d2u-programs" class="d2u-btn-outline">Explore Programs</a>
+        </div>
+
+        <div class="d2u-stats">
+          <div class="d2u-stat">
+            <div class="d2u-stat-num">2,000+</div>
+            <div class="d2u-stat-label">Community Hours</div>
+          </div>
+          <div class="d2u-stat">
+            <div class="d2u-stat-num">12</div>
+            <div class="d2u-stat-label">Core Programs</div>
+          </div>
+          <div class="d2u-stat">
+            <div class="d2u-stat-num">3</div>
+            <div class="d2u-stat-label">Certifications</div>
+          </div>
+          <div class="d2u-stat">
+            <div class="d2u-stat-num">4</div>
+            <div class="d2u-stat-label">Cities Served</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ TICKER ============ -->
+  <section class="d2u-ticker" aria-hidden="true">
+    <div class="d2u-ticker-track">
+      <span class="d2u-ticker-item">STEAM Training</span>
+      <span class="d2u-ticker-item">3D Printing &amp; Prototyping</span>
+      <span class="d2u-ticker-item">Documentary Filmmaking</span>
+      <span class="d2u-ticker-item">Media Production</span>
+      <span class="d2u-ticker-item">Makerspace &amp; Woodworking</span>
+      <span class="d2u-ticker-item">Content Creation</span>
+      <span class="d2u-ticker-item">Mobile Media Labs</span>
+      <!-- Duplicate for seamless scroll -->
+      <span class="d2u-ticker-item">STEAM Training</span>
+      <span class="d2u-ticker-item">3D Printing &amp; Prototyping</span>
+      <span class="d2u-ticker-item">Documentary Filmmaking</span>
+      <span class="d2u-ticker-item">Media Production</span>
+      <span class="d2u-ticker-item">Makerspace &amp; Woodworking</span>
+      <span class="d2u-ticker-item">Content Creation</span>
+      <span class="d2u-ticker-item">Mobile Media Labs</span>
+    </div>
+  </section>
+
+  <!-- ============ MISSION ============ -->
+  <section class="d2u-section d2u-section-white">
+    <div class="d2u-wrap">
+      <div class="d2u-mission-split">
+        <div class="d2u-mission-visual">
+          <span class="d2u-mission-badge">Studio Way</span>
+          <div class="d2u-mission-caption">Flagship Campus Network &middot; NJ &amp; ATL</div>
+        </div>
+        <div class="d2u-mission-text">
+          <span class="d2u-tag">Our Mission</span>
+          <h2 class="d2u-h2">Learn by doing.<br>Earn by building.</h2>
+          <p class="d2u-big">Digi2U prepares adults for <strong>well-paid technology jobs and in-demand businesses</strong> through hands-on STEAM training with real-life application. We collaborate with local organizations, schools, government, and businesses to expand access to technology and opportunity.</p>
+
+          <div class="d2u-pillars">
+            <div class="d2u-pillar">
+              <div class="d2u-pillar-k">01</div>
+              <div class="d2u-pillar-l">Mentorship</div>
+            </div>
+            <div class="d2u-pillar">
+              <div class="d2u-pillar-k">02</div>
+              <div class="d2u-pillar-l">Apprenticeship</div>
+            </div>
+            <div class="d2u-pillar">
+              <div class="d2u-pillar-k">03</div>
+              <div class="d2u-pillar-l">Volunteerism</div>
+            </div>
+            <div class="d2u-pillar">
+              <div class="d2u-pillar-k">04</div>
+              <div class="d2u-pillar-l">Sponsorship</div>
+            </div>
+          </div>
+
+          <div class="d2u-cta-row" style="justify-content: flex-start;">
+            <a href="/about/" class="d2u-btn-primary">
+              About Digi2U
+              <span class="d2u-arrow">&rarr;</span>
+            </a>
+            <a href="#d2u-programs" class="d2u-btn-outline">Our Programs</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PROGRAMS ============ -->
+  <section class="d2u-section d2u-section-gray" id="d2u-programs">
+    <div class="d2u-wrap">
+      <div class="d2u-section-head">
+        <span class="d2u-tag">Our Programs</span>
+        <h2 class="d2u-h2">Twelve tracks.<br>One goal: marketable skills.</h2>
+        <p>Every Digi2U program pairs instruction with real-life application &mdash; so adult learners leave with marketable skills, finished products, and portfolios.</p>
+      </div>
+
+      <div class="d2u-programs">
+
+        <button type="button" class="d2u-program" onclick="d2uOpenProgram('3d-design')">
+          <div class="d2u-program-img" style="background-image:url('https://digi2u.org/wp-content/uploads/elementor/thumbs/8d8989_f6dca4743c624345995b74c538c5eb66mv2.png-1-r0nautr06sd8hlbndynxtsi79f9zpkx7m3xz0dad5k.webp'), url('https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?w=900&q=80');"></div>
+          <div class="d2u-program-body">
+            <div class="d2u-program-icon">3D</div>
+            <div class="d2u-program-kicker">Build and Master Your Own 3D Printer</div>
+            <h3 class="d2u-program-title">3D Design &amp; Fabrication</h3>
+            <p class="d2u-program-desc">Learn the fundamentals of 3D modeling, printing, and fabrication techniques to bring creative ideas to life.</p>
+            <span class="d2u-program-link">View Course <span>&rarr;</span></span>
+          </div>
+        </button>
+
+        <button type="button" class="d2u-program" onclick="d2uOpenProgram('audio')">
+          <div class="d2u-program-img" style="background-image:url('https://images.unsplash.com/photo-1598488035139-bdbb2231ce04?w=900&q=80');"></div>
+          <div class="d2u-program-body">
+            <div class="d2u-program-icon">&#9834;</div>
+            <div class="d2u-program-kicker">Mix and Master Professional-Quality Sound</div>
+            <h3 class="d2u-program-title">Audio Production</h3>
+            <p class="d2u-program-desc">Master sound recording, editing, and mixing for music, podcasts, and media production.</p>
+            <span class="d2u-program-link">View Course <span>&rarr;</span></span>
+          </div>
+        </button>
+
+        <button type="button" class="d2u-program" onclick="d2uOpenProgram('art-design')">
+          <div class="d2u-program-img" style="background-image:url('https://images.unsplash.com/photo-1558655146-9f40138edfeb?w=900&q=80');"></div>
+          <div class="d2u-program-body">
+            <div class="d2u-program-icon">&#9998;</div>
+            <div class="d2u-program-kicker">Unleash Creativity Through Digital &amp; Visual Arts</div>
+            <h3 class="d2u-program-title">Art &amp; Design</h3>
+            <p class="d2u-program-desc">Develop skills in graphic design, digital illustration, and branding using Adobe Creative Suite and Corel Draw.</p>
+            <span class="d2u-program-link">View Course <span>&rarr;</span></span>
+          </div>
+        </button>
+
+        <button type="button" class="d2u-program" onclick="d2uOpenProgram('drone')">
+          <div class="d2u-program-img" style="background-image:url('https://images.unsplash.com/photo-1473968512647-3e447244af8f?w=900&q=80');"></div>
+          <div class="d2u-program-body">
+            <div class="d2u-program-icon">&#9883;</div>
+            <div class="d2u-program-kicker">Master Drone Flight &amp; Aerial Photography</div>
+            <h3 class="d2u-program-title">Drone Operation &amp; Aerial Imaging</h3>
+            <p class="d2u-program-desc">Hands-on experience in drone operation, aerial photography, and mapping technology.</p>
+            <span class="d2u-program-link">View Course <span>&rarr;</span></span>
+          </div>
+        </button>
+
+        <button type="button" class="d2u-program" onclick="d2uOpenProgram('fashion')">
+          <div class="d2u-program-img" style="background-image:url('https://images.unsplash.com/photo-1558769132-cb1aea458c5e?w=900&q=80');"></div>
+          <div class="d2u-program-body">
+            <div class="d2u-program-icon">&#9733;</div>
+            <div class="d2u-program-kicker">Design, Create, and Customize Apparel</div>
+            <h3 class="d2u-program-title">Fashion &amp; Design</h3>
+            <p class="d2u-program-desc">Explore fashion production &mdash; embroidery, screen printing, vinyl cutting, and sublimation.</p>
+            <span class="d2u-program-link">View Course <span>&rarr;</span></span>
+          </div>
+        </button>
+
+        <button type="button" class="d2u-program" onclick="d2uOpenProgram('film-tv')">
+          <div class="d2u-program-img" style="background-image:url('https://images.unsplash.com/photo-1485846234645-a62644f84728?w=900&q=80');"></div>
+          <div class="d2u-program-body">
+            <div class="d2u-program-icon">&#9654;</div>
+            <div class="d2u-program-kicker">Tell Stories Through Film, TV &amp; Digital Media</div>
+            <h3 class="d2u-program-title">Film &amp; Television Production</h3>
+            <p class="d2u-program-desc">Train in cinematography, directing, screenwriting, and video editing for digital media.</p>
+            <span class="d2u-program-link">View Course <span>&rarr;</span></span>
+          </div>
+        </button>
+
+        <button type="button" class="d2u-program" onclick="d2uOpenProgram('grants')">
+          <div class="d2u-program-img" style="background-image:url('https://images.unsplash.com/photo-1450101499163-c8848c66ca85?w=900&q=80');"></div>
+          <div class="d2u-program-body">
+            <div class="d2u-program-icon">$</div>
+            <div class="d2u-program-kicker">Creative Threads</div>
+            <h3 class="d2u-program-title">Grants Program</h3>
+            <p class="d2u-program-desc">Financial support and training through grant-funded programs in media, technology, and business development.</p>
+            <span class="d2u-program-link">View Course <span>&rarr;</span></span>
+          </div>
+        </button>
+
+        <button type="button" class="d2u-program" onclick="d2uOpenProgram('wellness')">
+          <div class="d2u-program-img" style="background-image:url('https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?w=900&q=80');"></div>
+          <div class="d2u-program-body">
+            <div class="d2u-program-icon">&#10084;</div>
+            <div class="d2u-program-kicker">Balance Through Fitness, Nutrition &amp; Mindfulness</div>
+            <h3 class="d2u-program-title">Health &amp; Wellness</h3>
+            <p class="d2u-program-desc">Physical, mental, and emotional well-being through fitness, nutrition, stress management, and mindfulness.</p>
+            <span class="d2u-program-link">View Course <span>&rarr;</span></span>
+          </div>
+        </button>
+
+        <button type="button" class="d2u-program" onclick="d2uOpenProgram('marketing')">
+          <div class="d2u-program-img" style="background-image:url('https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=900&q=80');"></div>
+          <div class="d2u-program-body">
+            <div class="d2u-program-icon">&#9632;</div>
+            <div class="d2u-program-kicker">Grow Your Brand with Digital &amp; Social Strategies</div>
+            <h3 class="d2u-program-title">Marketing &amp; Brand Strategy</h3>
+            <p class="d2u-program-desc">Develop, promote, and grow a brand using social media, content, SEO, and advertising strategies.</p>
+            <span class="d2u-program-link">View Course <span>&rarr;</span></span>
+          </div>
+        </button>
+
+        <button type="button" class="d2u-program" onclick="d2uOpenProgram('photography')">
+          <div class="d2u-program-img" style="background-image:url('https://images.unsplash.com/photo-1516035069371-29a1b244cc32?w=900&q=80');"></div>
+          <div class="d2u-program-body">
+            <div class="d2u-program-icon">&#9737;</div>
+            <div class="d2u-program-kicker">Stunning Images with Professional Techniques</div>
+            <h3 class="d2u-program-title">Photography</h3>
+            <p class="d2u-program-desc">Camera operation, lighting, composition, and photo editing for portrait, commercial, event, and storytelling work.</p>
+            <span class="d2u-program-link">View Course <span>&rarr;</span></span>
+          </div>
+        </button>
+
+        <button type="button" class="d2u-program" onclick="d2uOpenProgram('podcast')">
+          <div class="d2u-program-img" style="background-image:url('https://images.unsplash.com/photo-1478737270239-2f02b77fc618?w=900&q=80');"></div>
+          <div class="d2u-program-body">
+            <div class="d2u-program-icon">&#127908;</div>
+            <div class="d2u-program-kicker">Broadcast Your Voice &amp; Engage Audiences</div>
+            <h3 class="d2u-program-title">Podcast &amp; Streaming Production</h3>
+            <p class="d2u-program-desc">Master audio recording, live broadcasting, and digital storytelling for podcasts and streams.</p>
+            <span class="d2u-program-link">View Course <span>&rarr;</span></span>
+          </div>
+        </button>
+
+        <button type="button" class="d2u-program" onclick="d2uOpenProgram('staging')">
+          <div class="d2u-program-img" style="background-image:url('https://images.unsplash.com/photo-1507676184212-d03ab07a01bf?w=900&q=80');"></div>
+          <div class="d2u-program-body">
+            <div class="d2u-program-icon">&#9879;</div>
+            <div class="d2u-program-kicker">Build, Design, and Execute Stage Setups</div>
+            <h3 class="d2u-program-title">Staging &amp; Rigging for Live Events</h3>
+            <p class="d2u-program-desc">Stage design, rigging safety, lighting installation, and event setup for concerts, theater, and live broadcasts.</p>
+            <span class="d2u-program-link">View Course <span>&rarr;</span></span>
+          </div>
+        </button>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CERTIFICATIONS ============ -->
+  <section class="d2u-section d2u-section-white" id="d2u-certs">
+    <div class="d2u-wrap">
+      <div class="d2u-section-head">
+        <span class="d2u-tag">Certification Programs</span>
+        <h2 class="d2u-h2">Industry credentials.<br>Real job readiness.</h2>
+        <p>Earn nationally recognized certifications that employers look for &mdash; delivered by certified Digi2U instructors.</p>
+      </div>
+
+      <div class="d2u-certs">
+        <div class="d2u-cert">
+          <div class="d2u-cert-stamp">OSHA 30</div>
+          <div class="d2u-program-kicker">Workplace Safety &amp; Hazard Prevention</div>
+          <h3 class="d2u-cert-title">OSHA 30 Construction Certification Training</h3>
+          <p class="d2u-cert-desc">Students conduct workplace safety assessments, identifying potential hazards in simulated or real construction environments. They document findings in a hazard report outlining preventive measures, risk controls, and OSHA compliance recommendations to enhance job-site safety.</p>
+        </div>
+        <div class="d2u-cert">
+          <div class="d2u-cert-stamp">ServSafe</div>
+          <div class="d2u-program-kicker">Master Safe Food Handling &amp; Sanitation</div>
+          <h3 class="d2u-cert-title">ServSafe Food Safety Training &amp; Certification</h3>
+          <p class="d2u-cert-desc">Nationally recognized food-safety credential for restaurants, catering, and hospitality workers. Learn safe food handling, sanitation standards, allergen awareness, and regulatory compliance &mdash; the industry-standard credential for food-service careers.</p>
+        </div>
+        <div class="d2u-cert">
+          <div class="d2u-cert-stamp">Part 107</div>
+          <div class="d2u-program-kicker">Become a Certified Commercial Drone Pilot</div>
+          <h3 class="d2u-cert-title">Part 107 Drone Certification Training</h3>
+          <p class="d2u-cert-desc">Prepare for the FAA Part 107 Remote Pilot certification &mdash; the credential required to operate a drone commercially in the U.S. Covers airspace, regulations, weather, emergency procedures, and test-ready skill building.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ VIDEO ============ -->
+  <section class="d2u-video-section">
+    <div class="d2u-video-wrap">
+      <div class="d2u-video-head">
+        <span class="d2u-tag">See The Impact</span>
+        <h2 class="d2u-h2">Watch Digi2U in action.</h2>
+        <p>A quick look at how our programs transform learners, classrooms, and communities.</p>
+      </div>
+
+      <div class="d2u-video-frame" id="d2u-video-frame" onclick="d2uPlayVideo()">
+        <img class="d2u-video-thumb"
+             src="https://img.youtube.com/vi/t-BLQaBI_kA/maxresdefault.jpg"
+             alt="Watch Digi2U video"
+             loading="lazy"
+             onerror="this.src='https://img.youtube.com/vi/t-BLQaBI_kA/hqdefault.jpg'">
+        <div class="d2u-video-play" aria-label="Play video"></div>
+        <div class="d2u-video-caption">&#9654; Watch on YouTube</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ WHO WE SERVE ============ -->
+  <section class="d2u-section d2u-section-black">
+    <div class="d2u-wrap">
+      <div class="d2u-section-head">
+        <span class="d2u-tag">Our Impact</span>
+        <h2 class="d2u-h2">Transforming lives<br>through hands-on training.</h2>
+        <p>Outreach. Training style. Career development. Three pillars that translate classroom hours into real-world outcomes.</p>
+      </div>
+
+      <div class="d2u-serves">
+        <div class="d2u-serve">
+          <span class="d2u-serve-num">01 &middot; Outreach</span>
+          <h4 class="d2u-serve-title">Community Service</h4>
+          <p class="d2u-serve-desc">The Digi2U team engages community service support in Essex County and Hudson County, New Jersey, with our community partners &mdash; collectively committing over <strong style="color:#fff;">2,000 hours</strong> to community outreach and support.</p>
+        </div>
+        <div class="d2u-serve">
+          <span class="d2u-serve-num">02 &middot; Hands On Training</span>
+          <h4 class="d2u-serve-title">Our Training Style</h4>
+          <ul class="d2u-serve-list">
+            <li><strong>SBU</strong> &mdash; Safety and Basic Usage</li>
+            <li><strong>TNT</strong> &mdash; Tools and Techniques</li>
+            <li><strong>SOP</strong> &mdash; Standard Operating Procedure</li>
+            <li><strong>SAT</strong> &mdash; Situational Awareness Training</li>
+            <li><strong>RLPBL</strong> &mdash; Real-Life Project-Based Learning</li>
+          </ul>
+        </div>
+        <div class="d2u-serve">
+          <span class="d2u-serve-num">03 &middot; Career Development</span>
+          <h4 class="d2u-serve-title">Entrepreneurship &amp; Job Readiness</h4>
+          <p class="d2u-serve-desc">Our students experience specialized skillset training, develop a portfolio of work, build employable skills for the job marketplace, and become entrepreneurs in the industries they trained in.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ TESTIMONIAL ============ -->
+  <section class="d2u-section d2u-section-white">
+    <div class="d2u-wrap">
+      <div class="d2u-testimonial-wrap">
+        <p class="d2u-testimonial-quote">Digi2U's year-long intensive gave me the tools, the space, and the people to turn an idea into a real business. The curriculum was rigorous &mdash; but the mentorship is what carried me across the finish line.</p>
+        <div class="d2u-testimonial-author">
+          <div class="d2u-author-badge">MR</div>
+          <div>
+            <div class="d2u-author-name">Digi2U Intensive Graduate</div>
+            <div class="d2u-author-role">25+ Trained &middot; NJ &amp; Atlanta</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SIGNATURE EVENTS ============ -->
+  <section class="d2u-section d2u-section-gray">
+    <div class="d2u-wrap">
+      <div class="d2u-section-head">
+        <span class="d2u-tag">Events &amp; Production</span>
+        <h2 class="d2u-h2">Where Digi2U<br>has shown up.</h2>
+        <p>Beyond the classroom, Digi2U lends production, media, and STEAM services to some of the most recognized cultural events in the country.</p>
+      </div>
+
+      <div class="d2u-events-grid">
+        <div class="d2u-event-card">
+          <div class="d2u-event-num">01</div>
+          <h3 class="d2u-event-title">Comicon</h3>
+          <p class="d2u-event-desc">Contributing media production and creative services to one of the world's largest pop-culture gatherings.</p>
+        </div>
+        <div class="d2u-event-card">
+          <div class="d2u-event-num">02</div>
+          <h3 class="d2u-event-title">Khem Fest</h3>
+          <p class="d2u-event-desc">Production partner for the annual music and culture festival celebrating community, art, and heritage.</p>
+        </div>
+        <div class="d2u-event-card">
+          <div class="d2u-event-num">03</div>
+          <h3 class="d2u-event-title">International Day of Peace</h3>
+          <p class="d2u-event-desc">Media and streaming support for the flagship peace observance in Times Square, New York City.</p>
+        </div>
+        <div class="d2u-event-card">
+          <div class="d2u-event-num">04</div>
+          <h3 class="d2u-event-title">Temple of Hip Hop</h3>
+          <p class="d2u-event-desc">Production collaboration with KRS-One's Temple of Hip Hop &mdash; preserving culture through media and craft.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ GET INVOLVED ============ -->
+  <section class="d2u-section d2u-section-gray" id="d2u-involve">
+    <div class="d2u-wrap">
+      <div class="d2u-section-head">
+        <span class="d2u-tag">Get Involved</span>
+        <h2 class="d2u-h2">Give back through<br>the Digi2U network.</h2>
+        <p>We encourage giving back through mentorship, volunteerism, apprenticeship, and sponsorship &mdash; the four ways anyone can move the mission forward.</p>
+      </div>
+
+      <div class="d2u-involve-grid">
+        <div class="d2u-involve-card">
+          <div class="d2u-involve-num">01</div>
+          <h3 class="d2u-involve-title">Mentor</h3>
+          <p class="d2u-involve-desc">Share your industry expertise with an adult learner or cohort. Even a few hours a month of mentorship creates real career momentum.</p>
+          <a href="#d2u-contact" class="d2u-btn-outline">
+            Become a Mentor
+            <span>&rarr;</span>
+          </a>
+        </div>
+        <div class="d2u-involve-card">
+          <div class="d2u-involve-num">02</div>
+          <h3 class="d2u-involve-title">Volunteer</h3>
+          <p class="d2u-involve-desc">Lend time to a workshop, an event, a production, or a mobile media lab. Every role supports adult learners and community impact.</p>
+          <a href="#d2u-contact" class="d2u-btn-outline">
+            Volunteer
+            <span>&rarr;</span>
+          </a>
+        </div>
+        <div class="d2u-involve-card">
+          <div class="d2u-involve-num">03</div>
+          <h3 class="d2u-involve-title">Apprentice</h3>
+          <p class="d2u-involve-desc">Learn by doing alongside Digi2U instructors and partners on real productions, builds, and client work &mdash; the fastest path to marketable skills.</p>
+          <a href="#d2u-contact" class="d2u-btn-outline">
+            Apply to Apprentice
+            <span>&rarr;</span>
+          </a>
+        </div>
+        <div class="d2u-involve-card">
+          <div class="d2u-involve-num">04</div>
+          <h3 class="d2u-involve-title">Sponsor</h3>
+          <p class="d2u-involve-desc">Businesses, foundations, and individuals sponsor programs, intensives, and events &mdash; fueling the tools, space, and people that make it all work.</p>
+          <button type="button" class="d2u-btn-outline" onclick="d2uOpenModal()">
+            Sponsor Digi2U
+            <span>&rarr;</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ NEWS / EVENTS ============ -->
+  <section class="d2u-section d2u-section-white">
+    <div class="d2u-wrap">
+      <div class="d2u-section-head">
+        <span class="d2u-tag">Our Articles and Blogs</span>
+        <h2 class="d2u-h2">What's happening<br>right now.</h2>
+        <p>Updates from our classrooms, studios, and community partners.</p>
+      </div>
+
+      <div class="d2u-news">
+
+        <article class="d2u-news-card">
+          <div class="d2u-news-img" style="background-image: url('https://digi2u.org/wp-content/uploads/elementor/thumbs/8d8989_f6dca4743c624345995b74c538c5eb66mv2.png-1-r0nautr06sd8hlbndynxtsi79f9zpkx7m3xz0dad5k.webp');"></div>
+          <div class="d2u-news-body">
+            <div class="d2u-news-meta">
+              <span class="d2u-news-type">Initiative</span>
+              <span class="d2u-news-date">1,000 HRS</span>
+            </div>
+            <h3 class="d2u-news-title">Mobile Media Labs On The Move</h3>
+            <p class="d2u-news-excerpt">Digi2U's mobile labs have delivered 1,000+ hours of events and training across metro New Jersey and southwest Atlanta &mdash; and we're expanding.</p>
+            <a href="/mobile-labs/" class="d2u-news-more">Read Story &rarr;</a>
+          </div>
+        </article>
+
+        <article class="d2u-news-card">
+          <div class="d2u-news-img" style="background-image: url('https://digi2u.org/wp-content/uploads/elementor/thumbs/Studio_Way_layout-scaled-r0nlxe9c4rz9h4dn0qvxlppj88s0l87squgxt8borc.jpg');"></div>
+          <div class="d2u-news-body">
+            <div class="d2u-news-meta">
+              <span class="d2u-news-type">Campaign</span>
+              <span class="d2u-news-date">ONGOING</span>
+            </div>
+            <h3 class="d2u-news-title">Studio Way: Help Us Build the Future</h3>
+            <p class="d2u-news-excerpt">We're building our flagship campus so every adult learner, creative, and entrepreneur has a world-class home for STEAM training and production.</p>
+            <a href="/donate/#d2u-causes" class="d2u-news-more">Support The Build &rarr;</a>
+          </div>
+        </article>
+
+        <article class="d2u-news-card">
+          <div class="d2u-news-img" style="background-image: url('https://digi2u.org/wp-content/uploads/elementor/thumbs/dime-r0tj1lfdm0n3o22xrlhvy5t7ibhh2jbckpfbkqoffc.jpg');"></div>
+          <div class="d2u-news-body">
+            <div class="d2u-news-meta">
+              <span class="d2u-news-type">Production</span>
+              <span class="d2u-news-date">3 FILMS</span>
+            </div>
+            <h3 class="d2u-news-title">Three Documentaries On Critical Social Issues</h3>
+            <p class="d2u-news-excerpt">Digi2U has produced three feature-length documentaries addressing the issues shaping our communities. Learn more and watch the films.</p>
+            <a href="/documentaries/" class="d2u-news-more">Watch &amp; Learn &rarr;</a>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PARTNERS ============ -->
+  <section class="d2u-section d2u-section-white" style="padding: 80px 0;">
+    <div class="d2u-wrap">
+      <div class="d2u-section-head" style="margin-bottom: 50px;">
+        <span class="d2u-tag">Our Network</span>
+        <h2 class="d2u-h2">Community partners &amp;<br>corporate supporters.</h2>
+        <p>We couldn't do this work without the organizations, institutions, and businesses standing with us.</p>
+      </div>
+
+      <div class="d2u-partners-stack">
+        <div class="d2u-partners">
+          <div class="d2u-partners-label">Community Partners</div>
+          <div class="d2u-partners-row">
+            <div class="d2u-partner-pill">Essex County</div>
+            <div class="d2u-partner-pill">Hudson County</div>
+            <div class="d2u-partner-pill">Jersey City</div>
+            <div class="d2u-partner-pill">Newark</div>
+            <div class="d2u-partner-pill">Atlanta</div>
+            <div class="d2u-partner-pill">Houston</div>
+            <div class="d2u-partner-pill">Schools &amp; Universities</div>
+          </div>
+        </div>
+
+        <div class="d2u-partners" style="margin-top: 28px;">
+          <div class="d2u-partners-label">Corporate Supporters</div>
+          <div class="d2u-partners-row">
+            <div class="d2u-partner-pill">Creative Threads Grants</div>
+            <div class="d2u-partner-pill">Studio Way</div>
+            <div class="d2u-partner-pill">Local Businesses</div>
+            <div class="d2u-partner-pill">Media Sponsors</div>
+            <div class="d2u-partner-pill">Foundations</div>
+            <div class="d2u-partner-pill">Government Agencies</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ MID CTA ============ -->
+  <section class="d2u-section d2u-section-white" style="padding: 0 0 110px;">
+    <div class="d2u-wrap">
+      <div class="d2u-mid-cta">
+        <div style="position: relative; z-index: 2;">
+          <h2 class="d2u-mid-title">Well-paid tech jobs. In-demand businesses. Start here.</h2>
+          <p>Give once. Give monthly. Give stock. Every gift funds curriculum, tools, space, and the people who make it all work.</p>
+        </div>
+        <div class="d2u-mid-right">
+          <button type="button" class="d2u-btn-primary" onclick="d2uOpenModal()">
+            Donate Now
+            <span class="d2u-arrow">&rarr;</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CONTACT + FORM ============ -->
+  <section class="d2u-section d2u-section-gray" id="d2u-contact">
+    <div class="d2u-wrap">
+      <div class="d2u-contact-grid">
+
+        <div class="d2u-contact-info">
+          <span class="d2u-tag">Get in Touch with Digi2U</span>
+          <h2 class="d2u-h2">Have questions or<br>ready to collaborate?</h2>
+          <p>Whether you're interested in our programs, want to partner with us, or have a specific inquiry, our team is ready to connect. Fill out the form, and we'll get back to you promptly. Together, we can empower communities and make a difference in the digital age.</p>
+
+          <div class="d2u-contact-methods">
+            <div class="d2u-contact-method">
+              <div class="d2u-contact-icon">&#9993;</div>
+              <div>
+                <div class="d2u-contact-label">Email</div>
+                <a href="mailto:support@digi2u.org" class="d2u-contact-value">support@digi2u.org</a>
+              </div>
+            </div>
+            <div class="d2u-contact-method">
+              <div class="d2u-contact-icon">&#9742;</div>
+              <div>
+                <div class="d2u-contact-label">Phone</div>
+                <a href="tel:+12013743553" class="d2u-contact-value">+1 (201) 374-3553</a>
+              </div>
+            </div>
+            <div class="d2u-contact-method">
+              <div class="d2u-contact-icon">&#9873;</div>
+              <div>
+                <div class="d2u-contact-label">Office</div>
+                <span class="d2u-contact-value">317 Pacific Avenue, Jersey City, NJ 07304</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="d2u-nonprofit-note">
+            <strong>501(c)(3) Nonprofit</strong>
+            Digi2U is a tax-exempt nonprofit organization. EIN: 88-3213984. All donations are tax-deductible to the fullest extent allowed by law.
+          </div>
+        </div>
+
+        <form class="d2u-form-card" id="d2u-inquiry-form" onsubmit="return d2uSubmitInquiry(event);">
+          <h3>Inquiry Form</h3>
+          <p>Fill out the form to get more information about Digi2U.</p>
+          <div class="d2u-form-row">
+            <input class="d2u-field" id="d2u-f-name" type="text" placeholder="Name" required>
+            <input class="d2u-field" id="d2u-f-email" type="email" placeholder="Email" required>
+          </div>
+          <input class="d2u-field" id="d2u-f-phone" type="tel" placeholder="Phone (optional)">
+          <input class="d2u-field" id="d2u-f-subject" type="text" placeholder="Subject" required>
+          <textarea class="d2u-field d2u-textarea" id="d2u-f-message" placeholder="Message" required></textarea>
+          <button type="submit" class="d2u-btn-primary d2u-form-btn">
+            Submit
+            <span class="d2u-arrow">&rarr;</span>
+          </button>
+          <p id="d2u-form-status" style="margin-top: 14px; font-size: 13px; color: var(--d2u-gray); text-align: center;"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ NEWSLETTER + SOCIAL ============ -->
+  <section class="d2u-newsletter-section">
+    <div class="d2u-wrap">
+      <div class="d2u-newsletter">
+        <div class="d2u-newsletter-text">
+          <span class="d2u-tag">Stay Connected</span>
+          <h2 class="d2u-h2">Subscribe to<br>our newsletter.</h2>
+          <p>Subscribe and stay up to date with our news and upcoming events.</p>
+          <div class="d2u-socials">
+            <a href="https://twitter.com/" class="d2u-social" aria-label="Twitter" target="_blank" rel="noopener">X</a>
+            <a href="https://instagram.com/" class="d2u-social" aria-label="Instagram" target="_blank" rel="noopener">IG</a>
+            <a href="https://facebook.com/" class="d2u-social" aria-label="Facebook" target="_blank" rel="noopener">FB</a>
+            <a href="https://youtube.com/" class="d2u-social" aria-label="YouTube" target="_blank" rel="noopener">YT</a>
+          </div>
+        </div>
+
+        <form class="d2u-newsletter-form" onsubmit="return d2uSubmitNewsletter(event);">
+          <label for="d2u-newsletter-email" class="d2u-newsletter-label">Email Address</label>
+          <div class="d2u-newsletter-row">
+            <input type="email" id="d2u-newsletter-email" class="d2u-field" placeholder="you@example.com" required style="margin-bottom:0;">
+            <button type="submit" class="d2u-btn-primary">
+              Send
+              <span class="d2u-arrow">&rarr;</span>
+            </button>
+          </div>
+          <p id="d2u-newsletter-status" style="margin-top: 10px; font-size: 12px; color: var(--d2u-gray);"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FINAL CTA ============ -->
+  <section class="d2u-final">
+    <span class="d2u-tag">Join The Mission</span>
+    <h2 class="d2u-h2 d2u-final-title">Learn. Build<span class="d2u-accent">.</span><br>Earn. Repeat<span class="d2u-accent">.</span></h2>
+    <p class="d2u-final-lede">Digi2U exists to unlock well-paid tech jobs and in-demand businesses for adult learners, creatives, and entrepreneurs &mdash; through STEAM training that actually works.</p>
+    <div class="d2u-cta-row">
+      <button type="button" class="d2u-btn-primary" onclick="d2uOpenModal()">
+        Make a Donation
+        <span class="d2u-arrow">&rarr;</span>
+      </button>
+      <a href="#d2u-contact" class="d2u-btn-outline">Contact Us</a>
+    </div>
+  </section>
+
+  <!-- ============ STICKY BUTTON ============ -->
+  <button type="button" class="d2u-btn-primary d2u-sticky" id="d2u-sticky-btn" onclick="d2uOpenModal()">
+    Donate Now
+    <span class="d2u-arrow">&rarr;</span>
+  </button>
+
+  <!-- ============ PROGRAM LIGHTBOX MODAL ============ -->
+  <div class="d2u-modal d2u-program-modal" id="d2u-program-modal" onclick="d2uCloseProgramOnBackdrop(event)">
+    <div class="d2u-modal-inner d2u-program-modal-inner" onclick="event.stopPropagation()">
+      <button type="button" class="d2u-modal-close d2u-program-close" onclick="d2uCloseProgram()" aria-label="Close">&times;</button>
+      <div class="d2u-program-modal-img" id="d2u-pm-img"></div>
+      <div class="d2u-program-modal-body">
+        <div class="d2u-program-modal-kicker" id="d2u-pm-kicker"></div>
+        <h2 class="d2u-program-modal-title" id="d2u-pm-title"></h2>
+        <p class="d2u-program-modal-desc" id="d2u-pm-desc"></p>
+        <div class="d2u-program-modal-subhead" id="d2u-pm-subhead" style="font-size:11px;font-weight:800;color:#8A8A8A;text-transform:uppercase;letter-spacing:0.15em;margin-bottom:14px;">What You'll Learn</div>
+        <ul class="d2u-program-modal-bullets" id="d2u-pm-bullets"></ul>
+        <div class="d2u-program-modal-meta" id="d2u-pm-meta"></div>
+        <div class="d2u-program-modal-cta">
+          <button type="button" class="d2u-btn-primary" onclick="d2uCloseProgram(); d2uScrollToContact();">
+            Apply / Inquire
+            <span class="d2u-arrow">&rarr;</span>
+          </button>
+          <button type="button" class="d2u-btn-outline" onclick="d2uCloseProgram(); d2uOpenModal();">
+            Sponsor This Program
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ DONATION MODAL (Zeffy) ============ -->
+  <div class="d2u-modal" id="d2u-donation-modal" onclick="d2uCloseModalOnBackdrop(event)">
+    <div class="d2u-modal-inner" onclick="event.stopPropagation()">
+      <div class="d2u-modal-header">
+        <div class="d2u-modal-title"><span>&#9733;</span>Donate to Digi2U</div>
+        <button type="button" class="d2u-modal-close" onclick="d2uCloseModal()" aria-label="Close">&times;</button>
+      </div>
+      <div class="d2u-modal-body">
+        <div style="position:relative;overflow:hidden;height:720px;width:100%;">
+          <iframe
+            id="d2u-zeffy-iframe"
+            title="Donation form powered by Zeffy"
+            style="position: absolute; border: 0; top:0; left:0; bottom:0; right:0; width:100%; height:100%;"
+            src="https://www.zeffy.com/embed/donation-form/donate-to-change-lives-3894"
+            allowpaymentrequest
+            allowtransparency="true"
+            loading="lazy"></iframe>
+        </div>
+        <div style="padding: 14px 24px; background: var(--d2u-off-white); border-top: 1px solid var(--d2u-line); text-align: center;">
+          <p style="font-size: 13px; color: var(--d2u-gray-dark);">Having trouble? <a href="https://www.zeffy.com/donation-form/donate-to-change-lives-3894" target="_blank" rel="noopener" style="color: var(--d2u-red); font-weight: 700; text-decoration: underline;">Open donation form in a new tab &rarr;</a></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+/* ============ VIDEO LAZY LOAD ============ */
+function d2uPlayVideo() {
+  var frame = document.getElementById('d2u-video-frame');
+  if (!frame || frame.classList.contains('d2u-video-active')) return;
+  var iframe = document.createElement('iframe');
+  iframe.src = 'https://www.youtube-nocookie.com/embed/t-BLQaBI_kA?start=1&autoplay=1&rel=0';
+  iframe.title = 'Digi2U video';
+  iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+  iframe.setAttribute('allowfullscreen', '');
+  frame.appendChild(iframe);
+  frame.classList.add('d2u-video-active');
+}
+
+/* ============ MODAL CONTROL ============ */
+document.addEventListener('DOMContentLoaded', function() {
+  var modal = document.getElementById('d2u-donation-modal');
+  if (modal && modal.parentNode !== document.body) {
+    document.body.appendChild(modal);
+  }
+});
+(function() {
+  var modal = document.getElementById('d2u-donation-modal');
+  if (modal && document.body && modal.parentNode !== document.body) {
+    document.body.appendChild(modal);
+  }
+})();
+
+function d2uOpenModal() {
+  var modal = document.getElementById('d2u-donation-modal');
+  if (!modal) {
+    window.open('https://www.zeffy.com/donation-form/donate-to-change-lives-3894', '_blank');
+    return;
+  }
+  if (modal.parentNode !== document.body) {
+    document.body.appendChild(modal);
+  }
+  modal.classList.add('d2u-modal-open');
+  document.body.style.overflow = 'hidden';
+}
+function d2uCloseModal() {
+  var modal = document.getElementById('d2u-donation-modal');
+  if (modal) modal.classList.remove('d2u-modal-open');
+  document.body.style.overflow = '';
+}
+function d2uCloseModalOnBackdrop(e) {
+  if (e.target.id === 'd2u-donation-modal') d2uCloseModal();
+}
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'Escape') { d2uCloseModal(); d2uCloseProgram(); }
+});
+
+/* ============ INQUIRY FORM ============ */
+function d2uSubmitInquiry(e) {
+  e.preventDefault();
+  var name = document.getElementById('d2u-f-name').value.trim();
+  var email = document.getElementById('d2u-f-email').value.trim();
+  var phone = document.getElementById('d2u-f-phone').value.trim();
+  var subject = document.getElementById('d2u-f-subject').value.trim();
+  var message = document.getElementById('d2u-f-message').value.trim();
+  var status = document.getElementById('d2u-form-status');
+
+  var body = 'Name: ' + name + '\n' +
+             'Email: ' + email + '\n' +
+             'Phone: ' + (phone || 'N/A') + '\n\n' +
+             'Message:\n' + message + '\n\n' +
+             '---\nSent from digi2u.org homepage inquiry form';
+
+  var mailto = 'mailto:support@digi2u.org' +
+               '?subject=' + encodeURIComponent('[Homepage Inquiry] ' + subject) +
+               '&body=' + encodeURIComponent(body);
+
+  window.location.href = mailto;
+  status.innerHTML = 'Opening your email app... If nothing happens, email us directly at <a href="mailto:support@digi2u.org" style="color: var(--d2u-red); font-weight: 600;">support@digi2u.org</a>';
+  return false;
+}
+
+/* ============ PROGRAM LIGHTBOX ============ */
+var D2U_PROGRAMS = {
+  '3d-design': {
+    img: 'https://digi2u.org/wp-content/uploads/elementor/thumbs/8d8989_f6dca4743c624345995b74c538c5eb66mv2.png-1-r0nautr06sd8hlbndynxtsi79f9zpkx7m3xz0dad5k.webp',
+    kicker: 'Build and Master Your Own 3D Printer',
+    title: '3D Design & Fabrication',
+    desc: 'Learn the fundamentals of 3D modeling, printing, and fabrication techniques to bring creative ideas to life. This program covers design software, prototyping, and production processes used in industries like manufacturing, engineering, and product design.',
+    bullets: [
+      ['CAD & 3D Modeling', 'Design parts from scratch using industry-standard CAD tools and parametric modeling.'],
+      ['Slicing & Print Prep', 'Configure supports, infill, layer heights, and materials to print reliably.'],
+      ['Additive Manufacturing', 'Operate FDM and resin 3D printers safely and maintain production-grade output.'],
+      ['Prototyping Workflow', 'Move from concept to functional prototype on a real product timeline.'],
+      ['Career Pathways', 'Manufacturing, engineering, product design, and small-scale production.']
+    ],
+    meta: [['Format','Hands-On Studio'],['Deliverable','Printed Portfolio'],['Track','STEAM + Maker']]
+  },
+  'audio': {
+    img: 'https://images.unsplash.com/photo-1598488035139-bdbb2231ce04?w=1400&q=80',
+    kicker: 'Mix and Master Professional-Quality Sound',
+    title: 'Audio Production',
+    desc: 'Master the art of sound recording, editing, and mixing for music, podcasts, and media production. Learn to work with industry-standard software and professional audio equipment to produce high-quality sound.',
+    bullets: [
+      ['Recording Fundamentals', 'Microphone selection, signal flow, gain staging, and acoustic treatment.'],
+      ['Editing & Arrangement', 'Clean dialogue, comp vocal takes, and arrange multi-track sessions.'],
+      ['Mixing Techniques', 'EQ, compression, reverb, automation, and spatial placement for a pro mix.'],
+      ['Mastering Basics', 'Loudness, translation across devices, and delivery to streaming platforms.'],
+      ['Industry DAWs', 'Work in Pro Tools, Logic, Ableton, or Reaper on real session files.']
+    ],
+    meta: [['Format','Studio Sessions'],['Software','Pro DAWs'],['Track','Media + Music']]
+  },
+  'art-design': {
+    img: 'https://images.unsplash.com/photo-1558655146-9f40138edfeb?w=1400&q=80',
+    kicker: 'Unleash Creativity Through Digital & Visual Arts',
+    title: 'Art & Design',
+    desc: 'Develop skills in graphic design, digital illustration, and branding using Adobe Creative Suite, Corel Draw, and other industry tools. Perfect for artists looking to expand their creative expertise in digital and print media.',
+    bullets: [
+      ['Graphic Design Principles', 'Typography, color, hierarchy, and composition for digital and print.'],
+      ['Adobe Creative Suite', 'Hands-on Photoshop, Illustrator, and InDesign workflows from file to export.'],
+      ['Corel Draw & Vectors', 'Vector illustration and layout techniques used in apparel and print shops.'],
+      ['Brand Identity', 'Build logos, brand systems, and visual guidelines clients can actually use.'],
+      ['Portfolio Output', 'Leave with published work ready to share with clients and employers.']
+    ],
+    meta: [['Tools','Adobe + Corel'],['Format','Digital + Print'],['Track','Creative Arts']]
+  },
+  'drone': {
+    img: 'https://images.unsplash.com/photo-1473968512647-3e447244af8f?w=1400&q=80',
+    kicker: 'Master Drone Flight & Aerial Photography',
+    title: 'Drone Operation & Aerial Imaging',
+    desc: 'Gain hands-on experience in drone operation, aerial photography, and mapping technology. This program covers FAA regulations, drone flight techniques, and commercial applications in filmmaking, real estate, and surveying.',
+    bullets: [
+      ['FAA Regulations', 'Airspace, waivers, and the rules that keep you and your gear compliant.'],
+      ['Flight Technique', 'Manual and GPS-assisted flying, smooth camera moves, and recovery skills.'],
+      ['Aerial Photography & Video', 'Exposure, framing, and cinematic camera moves from the air.'],
+      ['Mapping & Surveying', 'Photogrammetry workflows for construction, real estate, and land use.'],
+      ['Part 107 Prep', 'Direct preparation for the FAA Remote Pilot certification test.']
+    ],
+    meta: [['Prep','FAA Part 107'],['Use','Commercial'],['Track','Aerial Imaging']]
+  },
+  'fashion': {
+    img: 'https://images.unsplash.com/photo-1558769132-cb1aea458c5e?w=1400&q=80',
+    kicker: 'Design, Create, and Customize Apparel',
+    title: 'Fashion & Design',
+    desc: 'Explore the creative and technical aspects of fashion production, including embroidery, screen printing, vinyl cutting, and sublimation. Learn to design, source materials, and manufacture custom apparel.',
+    bullets: [
+      ['Garment Design', 'Move from sketch and concept into production-ready artwork.'],
+      ['Embroidery & Screen Printing', 'Digitize designs, set up machines, and produce clean runs.'],
+      ['Vinyl & Sublimation', 'Weed, press, and finish custom apparel on-demand.'],
+      ['Material Sourcing', 'Pick the right blanks, inks, and threads for durable results.'],
+      ['Launching a Line', 'From prototype to small-batch production and go-to-market.']
+    ],
+    meta: [['Techniques','Print + Embroidery'],['Output','Finished Apparel'],['Track','Maker + Business']]
+  },
+  'film-tv': {
+    img: 'https://images.unsplash.com/photo-1485846234645-a62644f84728?w=1400&q=80',
+    kicker: 'Tell Stories Through Film, TV & Digital Media',
+    title: 'Film & Television Production',
+    desc: 'Train in cinematography, directing, screenwriting, and video editing to create compelling film and TV projects. Work with professional cameras, lighting setups, and post-production software to develop storytelling techniques for digital media.',
+    bullets: [
+      ['Cinematography', 'Camera operation, lenses, exposure, and lighting for narrative and doc.'],
+      ['Directing', 'Working with performers and crew, blocking, and shot design.'],
+      ['Screenwriting', 'Story structure, scene work, and production-ready scripts.'],
+      ['Editing & Post', 'Premiere Pro / DaVinci workflows, color, sound, and delivery.'],
+      ['On-Set Experience', 'Hands-on time on real Digi2U productions and client shoots.']
+    ],
+    meta: [['Roles','DP / Director / Editor'],['Tools','Pro Cameras + NLE'],['Track','Media Production']]
+  },
+  'grants': {
+    img: 'https://images.unsplash.com/photo-1450101499163-c8848c66ca85?w=1400&q=80',
+    kicker: 'Creative Threads',
+    title: 'Grants Program',
+    desc: 'Receive financial support and training opportunities through grant-funded programs in media production, technology, and business development. Learn how to apply for grants and leverage funding for education and career advancement.',
+    bullets: [
+      ['Grant Readiness', 'Build the documentation, budgets, and storylines funders expect.'],
+      ['Application Writing', 'Write competitive applications in media, tech, and business tracks.'],
+      ['Budgeting & Reporting', 'Manage awards, track spending, and report outcomes responsibly.'],
+      ['Funder Relationships', 'Identify and build long-term relationships with the right funders.'],
+      ['Creative Threads', 'Access Digi2U\u2019s Creative Threads grant pathway directly.']
+    ],
+    meta: [['Focus','Media + Tech + Biz'],['Support','Funding + Training'],['Track','Career + Org']]
+  },
+  'wellness': {
+    img: 'https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?w=1400&q=80',
+    kicker: 'Balance Through Fitness, Nutrition & Mindfulness',
+    title: 'Health & Wellness',
+    desc: 'Focus on physical, mental, and emotional well-being through fitness training, nutrition, stress management, and mindfulness. This program promotes sustainable health practices to improve overall lifestyle and community well-being.',
+    bullets: [
+      ['Fitness Training', 'Guided movement and strength practices you can carry into daily life.'],
+      ['Nutrition Basics', 'Practical, culturally aware nutrition that actually fits your routine.'],
+      ['Mindfulness & Stress', 'Breathing, meditation, and recovery tools that reduce burnout.'],
+      ['Mental Health Literacy', 'Recognizing signs, support pathways, and protective routines.'],
+      ['Community Wellness', 'Bring what you learn back to family, team, and neighborhood.']
+    ],
+    meta: [['Pillars','Mind + Body'],['Format','Ongoing Sessions'],['Track','Community']]
+  },
+  'marketing': {
+    img: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=1400&q=80',
+    kicker: 'Grow Your Brand with Digital & Social Strategies',
+    title: 'Marketing & Brand Strategy',
+    desc: 'Learn how to develop, promote, and grow a brand using social media marketing, content creation, SEO, and advertising strategies. This course is ideal for entrepreneurs, business owners, and marketing professionals.',
+    bullets: [
+      ['Brand Foundations', 'Positioning, voice, and visuals that make a brand memorable.'],
+      ['Content Strategy', 'Plan, produce, and publish across the channels your audience actually uses.'],
+      ['Social Media', 'Instagram, TikTok, YouTube, and X strategies that compound.'],
+      ['SEO & Search', 'On-page, keywords, local SEO, and content built to rank.'],
+      ['Paid Advertising', 'Meta and Google ads with real campaign setup and tracking.']
+    ],
+    meta: [['Focus','Organic + Paid'],['Ideal For','Founders + Pros'],['Track','Business Growth']]
+  },
+  'photography': {
+    img: 'https://images.unsplash.com/photo-1516035069371-29a1b244cc32?w=1400&q=80',
+    kicker: 'Stunning Images with Professional Techniques',
+    title: 'Photography',
+    desc: 'Gain skills in camera operation, lighting, composition, and photo editing to create high-quality images. Learn portrait, commercial, event, and storytelling photography techniques while building a professional portfolio.',
+    bullets: [
+      ['Camera & Exposure', 'Master aperture, shutter, ISO, and how they shape an image.'],
+      ['Lighting', 'Natural light, strobes, and continuous lighting setups for any scene.'],
+      ['Composition', 'Framing, lines, and storytelling that elevates every shot.'],
+      ['Post-Processing', 'Lightroom and Photoshop workflows from cull to export.'],
+      ['Portfolio + Client Work', 'Shoot portraits, events, and commercial pieces ready to publish.']
+    ],
+    meta: [['Genres','Portrait / Event / Commercial'],['Outcome','Published Portfolio'],['Track','Creative']]
+  },
+  'podcast': {
+    img: 'https://images.unsplash.com/photo-1478737270239-2f02b77fc618?w=1400&q=80',
+    kicker: 'Broadcast Your Voice & Engage Audiences',
+    title: 'Podcast & Streaming Production',
+    desc: 'Master audio recording, live broadcasting, and digital storytelling for podcasts and live-streamed content. Learn how to use professional microphones, recording software, and audience engagement strategies to grow an online presence.',
+    bullets: [
+      ['Studio Setup', 'Mics, interfaces, mixers, and multi-host recording environments.'],
+      ['Show Format & Storytelling', 'Build episode structures audiences stick with.'],
+      ['Live Streaming', 'OBS, StreamYard, and multi-platform broadcasts done right.'],
+      ['Editing & Publishing', 'Cut, sweeten, and ship to Spotify, Apple, and YouTube.'],
+      ['Audience Growth', 'Release strategy, guests, and community-building that scales.']
+    ],
+    meta: [['Format','Live + On-Demand'],['Tools','Pro Audio + OBS'],['Track','Media']]
+  },
+  'staging': {
+    img: 'https://images.unsplash.com/photo-1507676184212-d03ab07a01bf?w=1400&q=80',
+    kicker: 'Build, Design, and Execute Stage Setups',
+    title: 'Staging & Rigging for Live Events',
+    desc: 'Learn stage design, rigging safety, lighting installation, and event setup for concerts, theater productions, and live broadcasts. Gain technical expertise in stage construction, equipment handling, and event production management.',
+    bullets: [
+      ['Stage Design', 'Layouts, sightlines, and structure for concerts and theater.'],
+      ['Rigging Safety', 'Load calculations, hardware, and industry safety standards.'],
+      ['Lighting Installation', 'Fixtures, power, and rigging for compelling live looks.'],
+      ['Event Production', 'Run-of-show, crew coordination, and gear management.'],
+      ['Live Broadcast Setup', 'Integrate staging with streaming and multi-cam setups.']
+    ],
+    meta: [['Focus','Rigging + Lights'],['Safety','Industry Standards'],['Track','Live Events']]
+  }
+};
+
+function d2uOpenProgram(id) {
+  var p = D2U_PROGRAMS[id];
+  if (!p) return;
+  document.getElementById('d2u-pm-img').style.backgroundImage = "url('" + p.img + "')";
+  document.getElementById('d2u-pm-kicker').textContent = p.kicker;
+  document.getElementById('d2u-pm-title').textContent = p.title;
+  document.getElementById('d2u-pm-desc').textContent = p.desc;
+  var bullets = document.getElementById('d2u-pm-bullets');
+  bullets.innerHTML = (p.bullets || []).map(function(row){
+    return '<li><div><strong>' + row[0] + '</strong>' + row[1] + '</div></li>';
+  }).join('');
+  var meta = document.getElementById('d2u-pm-meta');
+  meta.innerHTML = p.meta.map(function(row){
+    return '<div class="d2u-pm-meta-cell"><div class="d2u-pm-meta-label">' + row[0] + '</div><div class="d2u-pm-meta-value">' + row[1] + '</div></div>';
+  }).join('');
+  var modal = document.getElementById('d2u-program-modal');
+  if (modal.parentNode !== document.body) document.body.appendChild(modal);
+  modal.classList.add('d2u-modal-open');
+  // Reset scroll to top so users always see the title first
+  modal.scrollTop = 0;
+  document.body.style.overflow = 'hidden';
+}
+function d2uCloseProgram() {
+  var modal = document.getElementById('d2u-program-modal');
+  if (modal) modal.classList.remove('d2u-modal-open');
+  document.body.style.overflow = '';
+}
+function d2uCloseProgramOnBackdrop(e) {
+  if (e.target.id === 'd2u-program-modal') d2uCloseProgram();
+}
+function d2uScrollToContact() {
+  var el = document.getElementById('d2u-contact');
+  if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+// Ensure program modal is on body so it escapes Elementor containers
+(function(){
+  var m = document.getElementById('d2u-program-modal');
+  if (m && document.body && m.parentNode !== document.body) document.body.appendChild(m);
+})();
+document.addEventListener('DOMContentLoaded', function() {
+  var m = document.getElementById('d2u-program-modal');
+  if (m && m.parentNode !== document.body) document.body.appendChild(m);
+});
+
+/* ============ NEWSLETTER FORM ============ */
+function d2uSubmitNewsletter(e) {
+  e.preventDefault();
+  var email = document.getElementById('d2u-newsletter-email').value.trim();
+  var status = document.getElementById('d2u-newsletter-status');
+  if (!email) return false;
+  var body = 'Please subscribe ' + email + ' to the Digi2U newsletter.';
+  var mailto = 'mailto:support@digi2u.org' +
+               '?subject=' + encodeURIComponent('[Newsletter Subscribe] ' + email) +
+               '&body=' + encodeURIComponent(body);
+  window.location.href = mailto;
+  status.innerHTML = 'Opening your email app to confirm. If nothing happens, email <a href="mailto:support@digi2u.org" style="color:#FF0000;font-weight:600;">support@digi2u.org</a>.';
+  return false;
+}
+
+/* ============ STICKY BUTTON ============ */
+(function(){
+  var sticky = document.getElementById('d2u-sticky-btn');
+  var hero = document.querySelector('.d2u-hero');
+  if (!sticky || !hero) return;
+  window.addEventListener('scroll', function(){
+    var heroBottom = hero.offsetTop + hero.offsetHeight;
+    if (window.scrollY > heroBottom) {
+      sticky.classList.add('d2u-visible');
+    } else {
+      sticky.classList.remove('d2u-visible');
+    }
+  });
+})();
+</script>

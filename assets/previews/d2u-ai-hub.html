@@ -1,0 +1,1012 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>D2U AI Project Hub v2.3</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{--r:#E8192C;--bk:#080808;--sf:#111;--cd:#181818;--bd:#242424;--tx:#F0EDE8;--mt:#666;
+    --dp:'Bebas Neue',sans-serif;--bt:'DM Sans',sans-serif;--mn:'DM Mono',monospace;
+    --claude:#CC785C;--openai:#10A37F;--gemini:#4285F4;--llama:#8B5CF6;
+    --prog:#3B9ED8;--loc:#E0A03B;--blk:#E8192C;--upd:#2EA55A;}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bk);color:var(--tx);font-family:var(--bt);height:100vh;display:flex;flex-direction:column;overflow:hidden}
+  ::-webkit-scrollbar{width:5px;height:5px}::-webkit-scrollbar-track{background:var(--bk)}::-webkit-scrollbar-thumb{background:var(--bd);border-radius:3px}
+
+  .hdr{background:var(--bk);border-bottom:2px solid var(--r);height:52px;display:flex;align-items:center;padding:0 20px;gap:14px;flex-shrink:0}
+  .logo{font-family:var(--dp);font-size:22px;letter-spacing:.06em}.logo span{color:var(--r)}
+  .hdr-div{width:1px;height:24px;background:var(--bd)}
+  .hdr-sub{font-size:12px;color:var(--mt);font-family:var(--mn)}
+  .ver{font-size:9px;font-family:var(--mn);color:var(--r);border:1px solid var(--r);padding:1px 6px;border-radius:2px}
+  .hdr-right{margin-left:auto;display:flex;align-items:center;gap:10px}
+  .sync-btn{font-size:11px;font-family:var(--mn);background:var(--r);color:#fff;border:none;padding:6px 12px;border-radius:3px;cursor:pointer}
+  .sync-btn.clean{background:transparent;color:var(--mt);border:1px solid var(--bd);cursor:default}
+
+  .layout{display:flex;flex:1;overflow:hidden}
+  .sidebar{width:190px;background:var(--sf);border-right:1px solid var(--bd);display:flex;flex-direction:column;flex-shrink:0}
+  .nav-items{padding:12px 0;flex:1}
+  .nav-btn{display:flex;align-items:center;gap:10px;padding:10px 16px;width:100%;background:none;border:none;border-left:3px solid transparent;color:var(--mt);cursor:pointer;font-size:13px;font-family:var(--bt);text-align:left;transition:all .12s}
+  .nav-btn.active{color:var(--tx);background:rgba(232,25,44,.1);border-left-color:var(--r);font-weight:500}
+  .nav-btn:hover:not(.active){color:var(--tx);background:rgba(255,255,255,.04)}
+  .nav-icon{font-size:13px;width:18px;text-align:center;flex-shrink:0}
+  .nav-badge{margin-left:auto;font-size:10px;font-family:var(--mn);background:var(--bd);color:var(--tx);padding:1px 6px;border-radius:8px;min-width:18px;text-align:center}
+  .sidebar-footer{padding:14px 16px;border-top:1px solid var(--bd);font-size:10px;font-family:var(--mn);color:#444;line-height:1.7}
+  .sidebar-footer span{color:var(--r)}
+
+  .main{flex:1;overflow:auto;padding:22px}
+  .page-title{font-family:var(--dp);font-size:38px;letter-spacing:.04em;line-height:1;margin-bottom:14px;padding-bottom:14px;border-bottom:1px solid var(--bd)}
+  .section{display:none}.section.active{display:block;animation:fadeIn .2s ease}
+
+  .stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:16px}
+  .stat{background:var(--cd);border:1px solid var(--bd);border-radius:6px;padding:14px 16px}
+  .stat-val{font-family:var(--dp);font-size:32px;line-height:1;letter-spacing:.04em}
+  .stat-lbl{font-size:10px;color:var(--mt);font-family:var(--mn);margin-top:4px}
+
+  .panel{background:var(--cd);border:1px solid var(--bd);border-radius:6px;overflow:hidden;margin-bottom:14px}
+  .panel-head{padding:11px 16px;border-bottom:1px solid var(--bd);display:flex;justify-content:space-between;align-items:center}
+  .panel-head span{font-size:10px;font-family:var(--mn);color:var(--mt);letter-spacing:.1em;text-transform:uppercase}
+  .panel-head a{font-size:11px;color:var(--r);background:none;border:none;cursor:pointer;font-family:var(--mn)}
+
+  .row{padding:11px 16px;border-bottom:1px solid var(--bd);cursor:pointer;display:flex;align-items:center;gap:10px;transition:background .12s}
+  .row:hover{background:#1e1e1e}.row:last-child{border-bottom:none}
+  .row-dot{width:7px;height:7px;border-radius:50%;flex-shrink:0}
+  .row-name{font-size:13px;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .row-meta{font-size:11px;color:var(--mt);font-family:var(--mn);margin-top:2px}
+  .empty{padding:32px;text-align:center;color:var(--mt);font-size:13px}
+
+  .pill{font-size:10px;padding:2px 8px;border-radius:2px;font-family:var(--mn);font-weight:600;white-space:nowrap}
+  .drive-badge{font-size:9px;padding:1px 6px;border-radius:2px;font-family:var(--mn);background:rgba(46,165,90,.15);color:#2EA55A}
+  .nosync-badge{font-size:9px;padding:1px 6px;border-radius:2px;font-family:var(--mn);background:rgba(245,158,11,.15);color:#F59E0B;cursor:pointer}
+
+  .form-wrap{max-width:600px}
+  .field{margin-bottom:14px}
+  .field-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}
+  label{display:block;font-size:10px;font-family:var(--mn);color:var(--mt);letter-spacing:.1em;text-transform:uppercase;margin-bottom:6px}
+  input,select,textarea{width:100%;background:var(--sf);border:1px solid var(--bd);border-radius:4px;padding:10px 12px;color:var(--tx);font-size:13px;font-family:var(--bt);outline:none;transition:border-color .12s;color-scheme:dark}
+  input:focus,select:focus,textarea:focus{border-color:var(--r)}
+  textarea{resize:vertical;line-height:1.65}
+
+  .btn-primary{width:100%;background:var(--r);color:#fff;border:none;border-radius:4px;padding:13px;font-size:14px;font-weight:600;cursor:pointer;font-family:var(--bt);letter-spacing:.03em;transition:opacity .15s}
+  .btn-primary:hover{opacity:.88}
+  .btn-ai{background:var(--cd);color:var(--tx);border:1px solid var(--bd);border-radius:4px;padding:9px 14px;font-size:12px;font-family:var(--bt);cursor:pointer;display:inline-flex;align-items:center;gap:6px;transition:all .12s}
+  .btn-ai:hover{border-color:var(--r);color:var(--r)}
+  .btn-sm{font-size:11px;padding:5px 12px;border-radius:3px;cursor:pointer;font-family:var(--mn);border:1px solid var(--bd);background:transparent;color:var(--mt)}
+  .btn-danger{border-color:rgba(232,25,44,.4);color:var(--r)}
+
+  .ai-picker{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+  .ai-pick{background:var(--sf);border:1px solid var(--bd);border-radius:6px;padding:12px 14px;cursor:pointer;display:flex;align-items:center;gap:10px;transition:all .12s}
+  .ai-pick-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0}
+  .ai-pick-name{font-size:14px;font-weight:600}.ai-pick-sub{font-size:10px;color:var(--mt);font-family:var(--mn)}
+
+  .tabs{display:flex;gap:4px;margin-bottom:16px;border-bottom:1px solid var(--bd)}
+  .tab{padding:9px 16px;font-size:12px;font-family:var(--mn);color:var(--mt);background:none;border:none;border-bottom:2px solid transparent;cursor:pointer;letter-spacing:.04em;text-transform:uppercase}
+  .tab.active{color:var(--r);border-bottom-color:var(--r)}
+
+  .filter-row{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap}
+  .filter-row input{flex:1;min-width:140px;padding:7px 12px}
+  .filter-btn{padding:7px 14px;border-radius:3px;border:1px solid var(--bd);background:transparent;color:var(--mt);font-size:11px;font-family:var(--mn);cursor:pointer;text-transform:capitalize}
+  .filter-btn.active{border-color:var(--r);background:rgba(232,25,44,.12);color:var(--r)}
+
+  .item-card{background:var(--cd);border:1px solid var(--bd);border-radius:0 6px 6px 0;padding:13px 16px;margin-bottom:8px;cursor:pointer;transition:background .12s}
+  .item-card:hover{background:#202020}
+  .idea-card{background:var(--cd);border:1px solid var(--bd);border-radius:6px;padding:12px 14px;margin-bottom:8px;display:flex;align-items:center;gap:12px}
+  .idea-text{flex:1;font-size:13px}
+
+  .back-btn{background:none;border:none;color:var(--mt);cursor:pointer;font-size:12px;font-family:var(--mn);padding:0;margin-bottom:16px;display:block}
+  .detail-card{background:var(--cd);border:1px solid var(--bd);border-radius:6px;padding:20px;margin-bottom:14px}
+  .detail-title{font-family:var(--dp);font-size:30px;letter-spacing:.04em;line-height:1;margin-bottom:4px}
+  .detail-meta{font-size:11px;color:var(--mt);font-family:var(--mn);margin-bottom:14px}
+  .result-body{padding:18px;background:var(--sf);border-radius:6px;font-size:13px;color:#D4D0C8;line-height:1.8;white-space:pre-wrap;max-height:420px;overflow-y:auto;margin-top:12px}
+
+  .setting-card{background:var(--cd);border:1px solid var(--bd);border-radius:0 6px 6px 0;padding:18px;margin-bottom:12px}
+  .setting-top{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+  .setting-dot{width:9px;height:9px;border-radius:50%;flex-shrink:0}
+  .setting-name{font-size:14px;font-weight:600}
+  .badge-status{margin-left:auto;font-size:10px;font-family:var(--mn);padding:2px 8px;border-radius:2px}
+  .badge-ok{color:#2EA55A;background:rgba(46,165,90,.12)}.badge-na{color:var(--mt);background:rgba(102,102,102,.15)}
+  .setting-note{font-size:11px;color:var(--mt);margin-top:6px;line-height:1.6}
+
+  .toast{position:fixed;bottom:20px;right:20px;z-index:9999;padding:11px 18px;border-radius:6px;font-size:13px;box-shadow:0 4px 24px rgba(0,0,0,.6);animation:slideUp .2s ease}
+  .toast.ok{background:#0A2A14;border:1px solid rgba(46,165,90,.4);color:#80DDAA}
+  .toast.err{background:#2A0808;border:1px solid rgba(232,25,44,.4);color:#FF9999}
+
+  .platform-chips{display:flex;gap:6px;flex-wrap:wrap}
+  .pchip{font-size:11px;padding:5px 12px;border-radius:14px;border:1px solid var(--bd);background:var(--sf);color:var(--mt);cursor:pointer;font-family:var(--mn)}
+  .pchip.on{border-color:var(--r);background:rgba(232,25,44,.12);color:var(--r)}
+
+  .hist-wrap{margin-top:18px;display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px}
+  .hist-item{position:relative;border:1px solid var(--bd);border-radius:6px;overflow:hidden;cursor:pointer;background:var(--sf)}
+  .hist-item img,.hist-item video{width:100%;height:100px;object-fit:cover;display:block}
+  .hist-item .hist-cap{font-size:9px;font-family:var(--mn);color:var(--mt);padding:4px 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .preset-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:8px}
+  .preset-chip{border:1px solid var(--bd);border-radius:6px;padding:9px 10px;cursor:pointer;font-size:11px;font-family:var(--mn);color:var(--mt);background:var(--sf);transition:all .12s}
+  .preset-chip.on{border-color:var(--r);background:rgba(232,25,44,.12);color:var(--r)}
+  @keyframes fadeIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+  @keyframes slideUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+</style>
+</head>
+<body>
+
+<div class="hdr">
+  <div class="logo">DIGI<span>2</span>U</div>
+  <div class="hdr-div"></div>
+  <div class="hdr-sub">AI Project Hub</div>
+  <span class="ver">v2.3</span>
+  <div class="hdr-right">
+    <button class="sync-btn clean" id="sync-all" onclick="syncAll()">All synced ✓</button>
+  </div>
+</div>
+
+<div class="layout">
+  <div class="sidebar">
+    <div class="nav-items">
+      <button class="nav-btn active" data-v="dashboard" onclick="nav(this,'dashboard')"><span class="nav-icon">◈</span>Dashboard</button>
+      <button class="nav-btn" data-v="new" onclick="nav(this,'new')"><span class="nav-icon">+</span>New Project</button>
+      <button class="nav-btn" data-v="import" onclick="nav(this,'import')"><span class="nav-icon">⇲</span>Import Chat</button>
+      <button class="nav-btn" data-v="studio" onclick="nav(this,'studio')"><span class="nav-icon">✦</span>Creative Studio</button>
+      <button class="nav-btn" data-v="github" onclick="nav(this,'github')"><span class="nav-icon">⎇</span>GitHub Advisor</button>
+      <button class="nav-btn" data-v="projects" onclick="nav(this,'projects')"><span class="nav-icon">≡</span>Projects<span class="nav-badge" id="nb-proj">0</span></button>
+      <button class="nav-btn" data-v="updates" onclick="nav(this,'updates')"><span class="nav-icon">✎</span>Updates<span class="nav-badge" id="nb-upd">0</span></button>
+      <button class="nav-btn" data-v="social" onclick="nav(this,'social')"><span class="nav-icon">◆</span>Social<span class="nav-badge" id="nb-soc">0</span></button>
+      <button class="nav-btn" data-v="settings" onclick="nav(this,'settings')"><span class="nav-icon">⚙</span>Settings</button>
+    </div>
+    <div class="sidebar-footer">EIN: 88-3213984<br><span>Teaching Tomorrow's<br>Technology Today</span></div>
+  </div>
+
+  <div class="main">
+
+    <!-- DASHBOARD -->
+    <div id="v-dashboard" class="section active">
+      <div class="page-title">Dashboard</div>
+      <div class="stats-grid">
+        <div class="stat"><div class="stat-val" id="st-proj" style="color:var(--tx)">0</div><div class="stat-lbl">Projects</div></div>
+        <div class="stat"><div class="stat-val" id="st-upd" style="color:var(--upd)">0</div><div class="stat-lbl">Updates</div></div>
+        <div class="stat"><div class="stat-val" id="st-soc" style="color:var(--gemini)">0</div><div class="stat-lbl">Social Posts</div></div>
+        <div class="stat"><div class="stat-val" id="st-blk" style="color:var(--r)">0</div><div class="stat-lbl">Blockers</div></div>
+      </div>
+      <div class="stats-grid">
+        <div class="stat"><div class="stat-val" id="st-sched" style="color:var(--loc)">0</div><div class="stat-lbl">Scheduled Posts</div></div>
+        <div class="stat"><div class="stat-val" id="st-ideas" style="color:#8B5CF6">0</div><div class="stat-lbl">Content Ideas</div></div>
+        <div class="stat"><div class="stat-val" id="st-nosync" style="color:#F59E0B">0</div><div class="stat-lbl">Needs Sync</div></div>
+        <div class="stat"><div class="stat-val" id="st-week" style="color:var(--tx)">0</div><div class="stat-lbl">This Week</div></div>
+      </div>
+      <div class="panel">
+        <div class="panel-head"><span>Needs Attention</span></div>
+        <div id="attention-list"><div class="empty">Nothing urgent right now.</div></div>
+      </div>
+      <div class="panel">
+        <div class="panel-head"><span>Recent Activity</span></div>
+        <div id="recent-list"><div class="empty">No activity yet.</div></div>
+      </div>
+    </div>
+
+    <!-- NEW PROJECT -->
+    <div id="v-new" class="section">
+      <div class="page-title">New Project</div>
+      <div class="form-wrap">
+        <div style="display:flex;justify-content:flex-end;margin-bottom:10px">
+          <button class="btn-ai" onclick="document.querySelector('[data-v=import]').click()">⇲ Import an existing chat instead</button>
+        </div>
+        <div class="field"><label>Project Name *</label><input id="f-name" placeholder="e.g. BofA Grant — Needs Statement"></div>
+        <div class="field-row">
+          <div><label>Category</label><select id="f-cat"><option>Grant Writing</option><option>Program Content</option><option>Social Media</option><option>Impact Report</option><option>Research</option><option>Admin</option><option>Media Production</option><option>Curriculum</option><option>Other</option></select></div>
+          <div><label>Priority</label><select id="f-pri"><option value="high">🔴 High</option><option value="medium">🟡 Medium</option><option value="low">⚫ Low</option></select></div>
+        </div>
+        <div class="field"><label>Assign To</label><select id="f-who"></select></div>
+        <div class="field"><label>Route to AI</label><div class="ai-picker" id="ai-picker"></div></div>
+        <div class="field"><label>Task Description *</label><textarea id="f-desc" rows="5" placeholder="Describe the task. The AI already knows D2U's voice, programs, and team..."></textarea></div>
+        <button class="btn-primary" id="submit-btn" onclick="submitProject()">Submit to Claude →</button>
+      </div>
+    </div>
+
+    <!-- IMPORT CHAT -->
+    <div id="v-import" class="section">
+      <div class="page-title">Import Chat</div>
+      <div class="form-wrap">
+        <div style="font-size:13px;color:var(--mt);margin-bottom:16px;line-height:1.6">Paste a conversation from ChatGPT, Claude, Gemini, or any AI. The Hub parses it into a searchable project and can summarize it in D2U voice. Works on any chat you copy in — nothing is pulled from your accounts automatically.</div>
+        <div class="field-row">
+          <div><label>Source</label><select id="i-source"><option value="chatgpt">ChatGPT</option><option value="claude">Claude</option><option value="gemini">Gemini</option><option value="copilot">Copilot</option><option value="other">Other</option></select></div>
+          <div><label>Assign To</label><select id="i-who"></select></div>
+        </div>
+        <div class="field"><label>Paste the Full Chat *</label><textarea id="i-paste" rows="8" placeholder="Paste the entire conversation here — including 'You said:' / 'ChatGPT said:' markers. Messy paste is fine."></textarea></div>
+        <div style="display:flex;gap:8px;margin-bottom:14px">
+          <button class="btn-ai" onclick="cleanImport()">✦ Clean &amp; Summarize with AI</button>
+          <button class="btn-ai" onclick="parseImport()">⇲ Parse Turns</button>
+        </div>
+        <div id="i-preview" style="display:none">
+          <div class="field"><label>Title</label><input id="i-title" placeholder="Project title"></div>
+          <div class="field-row">
+            <div><label>Category</label><select id="i-cat"><option>Grant Writing</option><option>Program Content</option><option>Social Media</option><option>Impact Report</option><option>Research</option><option>Curriculum</option><option>Admin</option><option>Other</option></select></div>
+            <div><label>Parsed</label><input id="i-parsed" readonly style="color:var(--mt)"></div>
+          </div>
+          <div class="field"><label>Summary</label><textarea id="i-summary" rows="3" placeholder="AI summary appears here — or write your own"></textarea></div>
+          <div class="field"><label>Key Takeaways</label><textarea id="i-takeaways" rows="3" placeholder="Action items / key points"></textarea></div>
+        </div>
+        <button class="btn-primary" onclick="saveImport()">Save as Project</button>
+      </div>
+    </div>
+
+    <!-- CREATIVE STUDIO -->
+    <div id="v-studio" class="section">
+      <div class="page-title">Creative Studio</div>
+      <div class="form-wrap">
+        <div style="font-size:13px;color:var(--mt);margin-bottom:16px;line-height:1.6">Produce assets with the latest models — all in D2U voice and brand. Pick a mode, describe what you need, and save the result as a project.</div>
+        <div class="tabs">
+          <button class="tab active" data-t="image" onclick="setStudio(this,'image')">◐ Image</button>
+          <button class="tab" data-t="video" onclick="setStudio(this,'video')">▶ Video</button>
+          <button class="tab" data-t="lipsync" onclick="setStudio(this,'lipsync')">◍ Lip Sync</button>
+          <button class="tab" data-t="cinema" onclick="setStudio(this,'cinema')">⛶ Cinema</button>
+          <button class="tab" data-t="web" onclick="setStudio(this,'web')">⌗ Website / UI Code</button>
+          <button class="tab" data-t="copy" onclick="setStudio(this,'copy')">✎ Design Copy</button>
+        </div>
+
+        <!-- Image mode -->
+        <div id="studio-image">
+          <div class="field"><label>Engine</label><select id="st-img-engine" onchange="onImgEngine()"><option value="openai">OpenAI gpt-image-1 (needs OpenAI key)</option><option value="muapi">MuAPI models (needs MuAPI key)</option></select></div>
+          <div class="field" id="st-img-model-wrap" style="display:none"><label>Model</label><select id="st-img-model"></select></div>
+          <div class="field"><label>Describe the image *</label><textarea id="st-img-prompt" rows="4" placeholder="e.g. A bold hero image for the AI Guerrilla Money program — diverse young people building with laptops and 3D printers, red and black D2U palette, energetic, photo-realistic"></textarea></div>
+          <div class="field-row">
+            <div><label>Size / Aspect</label><select id="st-img-size"><option value="1024x1024">Square 1024×1024</option><option value="1792x1024">Wide 1792×1024</option><option value="1024x1792">Tall 1024×1792</option></select></div>
+            <div><label>Save As</label><input id="st-img-name" placeholder="Asset name"></div>
+          </div>
+          <div class="field" id="st-img-ref-wrap" style="display:none"><label>Reference image (optional — image-to-image)</label><input type="file" id="st-img-ref" accept="image/*"></div>
+          <button class="btn-primary" onclick="genImage()">✦ Generate Image</button>
+          <div id="st-img-out" style="margin-top:16px"></div>
+          <div id="st-img-hist" class="hist-wrap"></div>
+        </div>
+
+        <!-- Video mode -->
+        <div id="studio-video" style="display:none">
+          <div class="field"><label>Model</label><select id="st-vid-model"></select></div>
+          <div class="field"><label>Describe the video *</label><textarea id="st-vid-prompt" rows="4" placeholder="e.g. Slow cinematic push-in on a 3D printer building a part, warm light, students watching, hopeful mood"></textarea></div>
+          <div class="field-row">
+            <div><label>Aspect</label><select id="st-vid-aspect"><option>16:9</option><option>9:16</option><option>1:1</option></select></div>
+            <div><label>Duration (sec)</label><select id="st-vid-dur"><option>5</option><option>10</option></select></div>
+          </div>
+          <div class="field"><label>Start image (optional — image-to-video)</label><input type="file" id="st-vid-ref" accept="image/*"></div>
+          <div style="font-size:11px;color:var(--mt);margin-bottom:12px;font-family:var(--mn)">Video can take several minutes. Needs your MuAPI key in Settings.</div>
+          <button class="btn-primary" onclick="genVideo()">✦ Generate Video</button>
+          <div id="st-vid-out" style="margin-top:16px"></div>
+          <div id="st-vid-hist" class="hist-wrap"></div>
+        </div>
+
+        <!-- LipSync mode -->
+        <div id="studio-lipsync" style="display:none">
+          <div class="field"><label>Model</label><select id="st-lip-model"></select></div>
+          <div class="field"><label>Source image or video *</label><input type="file" id="st-lip-media" accept="image/*,video/*"></div>
+          <div class="field"><label>Audio track *</label><input type="file" id="st-lip-audio" accept="audio/*"></div>
+          <div class="field"><label>Prompt (optional)</label><input id="st-lip-prompt" placeholder="optional guidance"></div>
+          <div style="font-size:11px;color:var(--mt);margin-bottom:12px;font-family:var(--mn)">Lip sync can take several minutes. Needs your MuAPI key in Settings.</div>
+          <button class="btn-primary" onclick="genLipSync()">✦ Generate Lip Sync</button>
+          <div id="st-lip-out" style="margin-top:16px"></div>
+          <div id="st-lip-hist" class="hist-wrap"></div>
+        </div>
+
+        <!-- Cinema mode -->
+        <div id="studio-cinema" style="display:none">
+          <div class="field"><label>Engine</label><select id="st-cin-engine"><option value="openai">OpenAI gpt-image-1</option><option value="muapi">MuAPI models</option></select></div>
+          <div class="field" id="st-cin-model-wrap" style="display:none"><label>Model</label><select id="st-cin-model"></select></div>
+          <div class="field"><label>Scene description *</label><textarea id="st-cin-prompt" rows="3" placeholder="e.g. A young inventor presenting her 3D-printed prototype on stage"></textarea></div>
+          <div class="field"><label>Cinematography preset</label><div id="st-cin-presets" class="preset-grid"></div></div>
+          <div class="field-row">
+            <div><label>Aspect</label><select id="st-cin-size"><option value="1792x1024">Wide 1792×1024</option><option value="1024x1024">Square 1024×1024</option><option value="1024x1792">Tall 1024×1792</option></select></div>
+            <div><label>Save As</label><input id="st-cin-name" placeholder="Shot name"></div>
+          </div>
+          <button class="btn-primary" onclick="genCinema()">✦ Generate Shot</button>
+          <div id="st-cin-out" style="margin-top:16px"></div>
+          <div id="st-cin-hist" class="hist-wrap"></div>
+        </div>
+
+        <!-- Web/UI mode -->
+        <div id="studio-web" style="display:none">
+          <div class="field"><label>What should this build? *</label><textarea id="st-web-prompt" rows="5" placeholder="e.g. A single-page landing site for the Jellybox Bootcamp — hero, 3 program highlights, instructor bios, a donate CTA, mobile-friendly. D2U red/black brand."></textarea></div>
+          <div class="field"><label>Output</label><select id="st-web-kind"><option value="A complete single-file HTML page with inline CSS">Full HTML page (single file)</option><option value="A reusable React functional component with Tailwind classes">React component (Tailwind)</option><option value="An Elementor-ready HTML widget block">Elementor HTML widget</option></select></div>
+          <button class="btn-primary" onclick="genWeb()">✦ Generate Code</button>
+          <div id="st-web-out"></div>
+        </div>
+
+        <!-- Copy mode -->
+        <div id="studio-copy" style="display:none">
+          <div class="field"><label>What copy do you need? *</label><textarea id="st-copy-prompt" rows="4" placeholder="e.g. 5 taglines + a 60-word hero paragraph for the BYOAI program landing page"></textarea></div>
+          <button class="btn-primary" onclick="genCopy()">✦ Generate Copy</button>
+          <div id="st-copy-out"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- GITHUB ADVISOR -->
+    <div id="v-github" class="section">
+      <div class="page-title">GitHub Advisor</div>
+      <div class="form-wrap">
+        <div style="font-size:13px;color:var(--mt);margin-bottom:16px;line-height:1.6">Connect GitHub to get AI direction on any project — improvements, workflow ideas, and where AI/automation can benefit it. Add a GitHub token in Settings first (stays on this computer).</div>
+        <div style="display:flex;gap:8px;margin-bottom:14px">
+          <button class="btn-ai" onclick="loadRepos()">⎇ Load My Repositories</button>
+        </div>
+        <div class="field"><label>Repository</label><select id="gh-repo"><option value="">— Load repositories first —</option></select></div>
+        <div class="field"><label>What do you want advice on?</label><select id="gh-focus"><option value="general improvements, code quality, and structure">General improvements</option><option value="workflow automation and CI/CD opportunities">Workflow & automation</option><option value="where AI features or AI-assisted workflows could benefit this project">Where AI could help</option><option value="documentation, onboarding, and readability">Docs & onboarding</option></select></div>
+        <button class="btn-primary" onclick="analyzeRepo()">✦ Analyze with AI</button>
+        <div id="gh-out" style="margin-top:16px"></div>
+      </div>
+    </div>
+
+    <!-- PROJECTS -->
+    <div id="v-projects" class="section">
+      <div class="page-title">Projects</div>
+      <div class="filter-row">
+        <input id="proj-search" placeholder="Search projects..." oninput="renderProjects()">
+        <button class="filter-btn active" data-f="all" onclick="setPF(this,'all')">All</button>
+        <button class="filter-btn" data-f="running" onclick="setPF(this,'running')">Running</button>
+        <button class="filter-btn" data-f="completed" onclick="setPF(this,'completed')">Completed</button>
+        <button class="filter-btn" data-f="error" onclick="setPF(this,'error')">Error</button>
+      </div>
+      <div id="proj-list"></div>
+    </div>
+
+    <!-- UPDATES -->
+    <div id="v-updates" class="section">
+      <div class="page-title">Updates</div>
+      <div class="tabs">
+        <button class="tab active" data-t="log" onclick="setUT(this,'log')">Log an Update</button>
+        <button class="tab" data-t="feed" onclick="setUT(this,'feed')">Update Feed</button>
+      </div>
+
+      <div id="upd-log" class="form-wrap">
+        <div class="field-row">
+          <div><label>Update Type</label><select id="u-type" onchange="toggleBlocker()"><option value="progress">Progress Update</option><option value="program">Program Activity</option><option value="location">Location Activity</option><option value="blocker">Blocker / Needs Attention</option></select></div>
+          <div><label>Member</label><select id="u-who"></select></div>
+        </div>
+        <div class="field-row">
+          <div><label>Related To (optional)</label><select id="u-link"></select></div>
+          <div><label>Date</label><input type="date" id="u-date"></div>
+        </div>
+        <div id="u-blocker-row" class="field" style="display:none">
+          <label>Urgency</label>
+          <select id="u-urgency"><option value="low">Low</option><option value="medium">Medium</option><option value="high">High</option><option value="urgent">🔴 URGENT — notify Pam</option></select>
+        </div>
+        <div class="field"><label>Update Details *</label><textarea id="u-body" rows="5" placeholder="What happened? What's next? Be specific..."></textarea></div>
+        <div style="display:flex;gap:8px;margin-bottom:14px">
+          <button class="btn-ai" onclick="improveUpdate()">✦ Improve with AI</button>
+        </div>
+        <button class="btn-primary" onclick="saveUpdate()">Save Update</button>
+      </div>
+
+      <div id="upd-feed" style="display:none">
+        <div class="filter-row">
+          <input id="upd-search" placeholder="Search updates..." oninput="renderUpdates()">
+          <button class="filter-btn active" data-f="all" onclick="setUF(this,'all')">All</button>
+          <button class="filter-btn" data-f="progress" onclick="setUF(this,'progress')">Progress</button>
+          <button class="filter-btn" data-f="program" onclick="setUF(this,'program')">Program</button>
+          <button class="filter-btn" data-f="location" onclick="setUF(this,'location')">Location</button>
+          <button class="filter-btn" data-f="blocker" onclick="setUF(this,'blocker')">Blockers</button>
+        </div>
+        <div id="upd-list"></div>
+      </div>
+    </div>
+
+    <!-- SOCIAL -->
+    <div id="v-social" class="section">
+      <div class="page-title">Social Media</div>
+      <div class="tabs">
+        <button class="tab active" data-t="new" onclick="setST(this,'new')">New Post</button>
+        <button class="tab" data-t="pipeline" onclick="setST(this,'pipeline')">Pipeline</button>
+        <button class="tab" data-t="ideas" onclick="setST(this,'ideas')">Idea Bank</button>
+      </div>
+
+      <!-- New post -->
+      <div id="soc-new" class="form-wrap">
+        <div class="field"><label>Post Label *</label><input id="s-title" placeholder="e.g. AI Guerrilla graduation announcement"></div>
+        <div class="field"><label>Platforms</label><div class="platform-chips" id="s-platforms"></div></div>
+        <div class="field-row">
+          <div><label>Linked Program / Location (optional)</label><select id="s-link"></select></div>
+          <div><label>Scheduled Date</label><input type="date" id="s-date"></div>
+        </div>
+        <div class="field"><label>Post Copy *</label><textarea id="s-body" rows="5" placeholder="Write your rough draft. Hit Improve with AI to polish it in D2U voice with hashtags..."></textarea></div>
+        <div class="field"><label>Hashtags</label><input id="s-tags" placeholder="#Digi2U #STEAM #MakerEducation"></div>
+        <div style="display:flex;gap:8px;margin-bottom:14px">
+          <button class="btn-ai" onclick="improveSocial()">✦ Improve with AI + suggest hashtags</button>
+        </div>
+        <button class="btn-primary" onclick="saveSocial()">Save Post</button>
+      </div>
+
+      <!-- Pipeline -->
+      <div id="soc-pipeline" style="display:none">
+        <div class="filter-row">
+          <input id="soc-search" placeholder="Search posts..." oninput="renderSocial()">
+          <button class="filter-btn active" data-f="all" onclick="setSF(this,'all')">All</button>
+          <button class="filter-btn" data-f="draft" onclick="setSF(this,'draft')">Draft</button>
+          <button class="filter-btn" data-f="scheduled" onclick="setSF(this,'scheduled')">Scheduled</button>
+          <button class="filter-btn" data-f="posted" onclick="setSF(this,'posted')">Posted</button>
+          <button class="filter-btn" data-f="archived" onclick="setSF(this,'archived')">Archived</button>
+        </div>
+        <div id="soc-list"></div>
+      </div>
+
+      <!-- Ideas -->
+      <div id="soc-ideas" style="display:none">
+        <div class="field" style="max-width:600px">
+          <label>Quick-Capture Idea</label>
+          <div style="display:flex;gap:8px">
+            <input id="idea-input" placeholder="Type a content idea and press Enter..." onkeydown="if(event.key==='Enter')addIdea()">
+            <button class="btn-primary" style="width:auto;padding:10px 18px" onclick="addIdea()">Add</button>
+          </div>
+        </div>
+        <div id="idea-list" style="max-width:600px;margin-top:16px"></div>
+      </div>
+    </div>
+
+    <!-- SETTINGS -->
+    <div id="v-settings" class="section">
+      <div class="page-title">Settings</div>
+      <div class="form-wrap">
+        <div class="setting-card" style="border-left:3px solid var(--upd)">
+          <div class="setting-top"><div class="setting-dot" style="background:var(--upd)"></div><span class="setting-name">Connection Audit</span></div>
+          <div class="setting-note" style="margin-bottom:10px">Tests every service with your saved keys and reports pass/fail with the real error. Save your settings first.</div>
+          <button class="btn-ai" onclick="runDiagnostics()">✦ Run Diagnostics</button>
+          <div id="diag-out" style="margin-top:12px"></div>
+        </div>
+        <div class="setting-card" style="border-left:3px solid var(--claude)">
+          <div class="setting-top"><div class="setting-dot" style="background:var(--claude)"></div><span class="setting-name">Claude (Anthropic)</span><span class="badge-status" id="cla-badge">○ No key</span></div>
+          <input type="password" id="cfg-cla" placeholder="sk-ant-..." oninput="updBadges()">
+          <div class="setting-note">console.anthropic.com → API Keys. Powers all "Improve with AI" features by default.</div>
+        </div>
+        <div class="setting-card" style="border-left:3px solid var(--openai)">
+          <div class="setting-top"><div class="setting-dot" style="background:var(--openai)"></div><span class="setting-name">ChatGPT (OpenAI)</span><span class="badge-status" id="oai-badge">○ No key</span></div>
+          <input type="password" id="cfg-oai" placeholder="sk-proj-..." oninput="updBadges()">
+          <div class="setting-note">platform.openai.com → API Keys</div>
+        </div>
+        <div class="setting-card" style="border-left:3px solid var(--gemini)">
+          <div class="setting-top"><div class="setting-dot" style="background:var(--gemini)"></div><span class="setting-name">Gemini (Google)</span><span class="badge-status" id="gem-badge">○ No key</span></div>
+          <input type="password" id="cfg-gem" placeholder="AIza..." oninput="updBadges()">
+          <div class="setting-note">aistudio.google.com → Get API Key</div>
+        </div>
+        <div class="setting-card" style="border-left:3px solid var(--llama)">
+          <div class="setting-top"><div class="setting-dot" style="background:var(--llama)"></div><span class="setting-name">Llama (Local / Bloxzz)</span></div>
+          <div class="field-row" style="margin-bottom:0">
+            <div><label>Ollama URL</label><input id="cfg-url" value="http://localhost:11434" style="font-family:var(--mn);font-size:12px"></div>
+            <div><label>Model</label><input id="cfg-mdl" value="llama3" style="font-family:var(--mn);font-size:12px"></div>
+          </div>
+        </div>
+        <div class="setting-card" style="border-left:3px solid #6e5494">
+          <div class="setting-top"><div class="setting-dot" style="background:#6e5494"></div><span class="setting-name">GitHub</span><span class="badge-status" id="gh-badge">○ No token</span></div>
+          <input type="password" id="cfg-gh" placeholder="github_pat_... or ghp_..." oninput="updBadges()">
+          <div class="setting-note">github.com → Settings → Developer settings → Personal access tokens. Read-only repo scope is enough. Powers the GitHub Advisor.</div>
+        </div>
+        <div class="setting-card" style="border-left:3px solid #C026D3">
+          <div class="setting-top"><div class="setting-dot" style="background:#C026D3"></div><span class="setting-name">MuAPI (Media Generation)</span><span class="badge-status" id="mu-badge">○ No key</span></div>
+          <input type="password" id="cfg-mu" placeholder="MuAPI key" oninput="updBadges()">
+          <div class="setting-note">muapi.ai → API Keys. Powers Creative Studio image / video / lip-sync / cinema generation. Billed per generation on your MuAPI account.</div>
+        </div>
+        <button class="btn-primary" onclick="saveSettings()">Save Settings</button>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<div id="toast" class="toast" style="display:none"></div>
+
+<script>
+// ── DATA ──
+const AIS=[{id:'claude',label:'Claude',sub:'Anthropic',color:'#CC785C'},{id:'openai',label:'ChatGPT',sub:'OpenAI',color:'#10A37F'},{id:'gemini',label:'Gemini',sub:'Google',color:'#4285F4'},{id:'ollama',label:'Llama',sub:'Local / Bloxzz',color:'#8B5CF6'}];
+const TEAM=['Pam','Tyqawn','Queen','Justice','Jamaal','June','Erica','Peter','Winner'];
+const PROGRAMS=['P02 Jellybox','P07 AI Guerrilla','P18 Writing as Business','P19 BPLA','P20 BYOAI'];
+const LOCATIONS=['Morris Canal JC','King Road ATL','Newark Mobile','Studio Way'];
+const PLATFORMS=['Instagram','Facebook','LinkedIn','TikTok','YouTube','X'];
+const UTYPE={progress:{label:'Progress',color:'#2EA55A'},program:{label:'Program',color:'#3B9ED8'},location:{label:'Location',color:'#E0A03B'},blocker:{label:'Blocker',color:'#E8192C'}};
+const SSTATUS={draft:'#888',scheduled:'#E0A03B',posted:'#2EA55A',archived:'#555'};
+
+const D2U_CTX=`You are embedded in the D2U Organizational Command Center.
+Digi2U (EIN 88-3213984) is a 501(c)(3) nonprofit — "Teaching Tomorrow's Technology Today"
+Locations: Morris Canal JC · Newark Mobile · King Road ATL · Studio Way (planned)
+Programs: P02 Jellybox · P07 AI Guerrilla Money · P18 Writing as Business · P19 BPLA · P20 BYOAI
+Model: Build → Create → Deliver → Produce
+TEAM: Pam Timpson (ED) · Tyqawn Headen (Tech) · Queen Marrero (Grants) · Justice Cerami (Programs) · Jamaal Johnson (King Road) · June Jones (Morris Canal) · Peter Zielyk (Media) · Erica Walker (Marketing & 26 Blocks — strong event planner/organizer, works for City Council) · Winner (STEAM educator, works with Justice on 3D builds)
+VOICE: "we" voice · community-centered · outcomes-first · "emerging talent" not "underserved" · never call 26 Blocks a D2U program
+STATS: 3D printing $35.79B by 2030 17.2% CAGR · media $660B · 51 graduates · 8,200 hours · BofA grant deadline June 29 2026
+Produce thorough, authentic, D2U-aligned content.`;
+
+let projects=[],updates=[],socials=[],ideas=[];
+let cfg={claudeKey:'',openAiKey:'',geminiKey:'',ollamaUrl:'http://localhost:11434',ollamaModel:'llama3',githubToken:'',muapiKey:''};
+let selectedAI='claude',pf='all',uf='all',sf='all',selPlatforms=[];
+
+// ── INIT ──
+(function(){
+  try{
+    if(localStorage.getItem('d2u2-projects'))projects=JSON.parse(localStorage.getItem('d2u2-projects'));
+    if(localStorage.getItem('d2u2-updates'))updates=JSON.parse(localStorage.getItem('d2u2-updates'));
+    if(localStorage.getItem('d2u2-socials'))socials=JSON.parse(localStorage.getItem('d2u2-socials'));
+    if(localStorage.getItem('d2u2-ideas'))ideas=JSON.parse(localStorage.getItem('d2u2-ideas'));
+    if(localStorage.getItem('d2u2-cfg')){cfg=JSON.parse(localStorage.getItem('d2u2-cfg'));loadCfg();}
+  }catch(_){}
+  fillSelect('f-who',TEAM);fillSelect('u-who',TEAM);fillSelect('i-who',TEAM);
+  fillLink('u-link');fillLink('s-link');
+  buildAIPicker();buildPlatforms();buildStudio();
+  document.getElementById('u-date').value=today();
+  renderAll();
+})();
+
+function today(){return new Date().toISOString().slice(0,10);}
+function fillSelect(id,arr){document.getElementById(id).innerHTML=arr.map(x=>`<option>${x}</option>`).join('');}
+function fillLink(id){document.getElementById(id).innerHTML='<option value="">— None —</option>'+[...PROGRAMS,...LOCATIONS].map(x=>`<option>${x}</option>`).join('');}
+function loadCfg(){document.getElementById('cfg-cla').value=cfg.claudeKey||'';document.getElementById('cfg-oai').value=cfg.openAiKey||'';document.getElementById('cfg-gem').value=cfg.geminiKey||'';document.getElementById('cfg-url').value=cfg.ollamaUrl;document.getElementById('cfg-mdl').value=cfg.ollamaModel;document.getElementById('cfg-gh').value=cfg.githubToken||'';document.getElementById('cfg-mu').value=cfg.muapiKey||'';updBadges();}
+
+// ── NAV ──
+function nav(btn,v){document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));btn.classList.add('active');document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));document.getElementById('v-'+v).classList.add('active');renderAll();}
+
+// ── HELPERS ──
+function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,6);}
+function persist(){localStorage.setItem('d2u2-projects',JSON.stringify(projects));localStorage.setItem('d2u2-updates',JSON.stringify(updates));localStorage.setItem('d2u2-socials',JSON.stringify(socials));localStorage.setItem('d2u2-ideas',JSON.stringify(ideas));}
+function aiOf(id){return AIS.find(a=>a.id===id)||AIS[0];}
+function esc(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+function pill(t,c){return`<span class="pill" style="background:${c}22;color:${c}">${t}</span>`;}
+function fmtD(d){return d?new Date(d).toLocaleDateString('en-US',{month:'short',day:'numeric'}):'—';}
+let tt;function notify(m,t='ok'){const e=document.getElementById('toast');e.textContent=m;e.className='toast '+t;e.style.display='block';clearTimeout(tt);tt=setTimeout(()=>e.style.display='none',3500);}
+
+// ── AI PICKER / PLATFORMS ──
+function buildAIPicker(){document.getElementById('ai-picker').innerHTML=AIS.map(a=>`<button class="ai-pick" onclick="selAI('${a.id}')" style="${a.id===selectedAI?`background:${a.color}18;border-color:${a.color}`:''}"><div class="ai-pick-dot" style="background:${a.color}"></div><div><div class="ai-pick-name" style="${a.id===selectedAI?`color:${a.color}`:''}">${a.label}</div><div class="ai-pick-sub">${a.sub}</div></div></button>`).join('');document.getElementById('submit-btn').textContent=`Submit to ${aiOf(selectedAI).label} →`;}
+function selAI(id){selectedAI=id;buildAIPicker();}
+function buildPlatforms(){document.getElementById('s-platforms').innerHTML=PLATFORMS.map(p=>`<button class="pchip ${selPlatforms.includes(p)?'on':''}" onclick="togP('${p}')">${p}</button>`).join('');}
+function togP(p){selPlatforms.includes(p)?selPlatforms=selPlatforms.filter(x=>x!==p):selPlatforms.push(p);buildPlatforms();}
+
+// ── TABS ──
+function setUT(b,t){document.querySelectorAll('#v-updates .tab').forEach(x=>x.classList.remove('active'));b.classList.add('active');document.getElementById('upd-log').style.display=t==='log'?'block':'none';document.getElementById('upd-feed').style.display=t==='feed'?'block':'none';if(t==='feed')renderUpdates();}
+function setST(b,t){document.querySelectorAll('#v-social .tab').forEach(x=>x.classList.remove('active'));b.classList.add('active');document.getElementById('soc-new').style.display=t==='new'?'block':'none';document.getElementById('soc-pipeline').style.display=t==='pipeline'?'block':'none';document.getElementById('soc-ideas').style.display=t==='ideas'?'block':'none';if(t==='pipeline')renderSocial();if(t==='ideas')renderIdeas();}
+function toggleBlocker(){document.getElementById('u-blocker-row').style.display=document.getElementById('u-type').value==='blocker'?'block':'none';}
+
+// ── FILTERS ──
+function setPF(b,f){pf=f;document.querySelectorAll('#v-projects .filter-btn').forEach(x=>x.classList.remove('active'));b.classList.add('active');renderProjects();}
+function setUF(b,f){uf=f;document.querySelectorAll('#upd-feed .filter-btn').forEach(x=>x.classList.remove('active'));b.classList.add('active');renderUpdates();}
+function setSF(b,f){sf=f;document.querySelectorAll('#soc-pipeline .filter-btn').forEach(x=>x.classList.remove('active'));b.classList.add('active');renderSocial();}
+
+// ── RENDER ALL ──
+function renderAll(){renderDashboard();renderProjects();renderUpdates();renderSocial();renderIdeas();updNavBadges();updSyncBtn();}
+function updNavBadges(){document.getElementById('nb-proj').textContent=projects.length;document.getElementById('nb-upd').textContent=updates.length;document.getElementById('nb-soc').textContent=socials.length;}
+function allItems(){return[...projects.map(x=>({...x,_k:'project'})),...updates.map(x=>({...x,_k:'update'})),...socials.map(x=>({...x,_k:'social'})),...ideas.map(x=>({...x,_k:'idea'}))];}
+function updSyncBtn(){const n=allItems().filter(i=>!i.synced).length;const b=document.getElementById('sync-all');if(n>0){b.className='sync-btn';b.textContent=`Sync ${n} to Drive`;}else{b.className='sync-btn clean';b.textContent='All synced ✓';}document.getElementById('st-nosync')&&(document.getElementById('st-nosync').textContent=n);}
+
+// ── DASHBOARD ──
+function renderDashboard(){
+  document.getElementById('st-proj').textContent=projects.length;
+  document.getElementById('st-upd').textContent=updates.length;
+  document.getElementById('st-soc').textContent=socials.length;
+  document.getElementById('st-blk').textContent=updates.filter(u=>u.type==='blocker').length;
+  document.getElementById('st-sched').textContent=socials.filter(s=>s.status==='scheduled').length;
+  document.getElementById('st-ideas').textContent=ideas.length;
+  document.getElementById('st-nosync').textContent=allItems().filter(i=>!i.synced).length;
+  const wk=Date.now()-7*864e5;
+  document.getElementById('st-week').textContent=allItems().filter(i=>new Date(i.createdAt||0).getTime()>wk).length;
+
+  const att=updates.filter(u=>u.type==='blocker'&&u.urgency&&u.urgency!=='low').sort((a,b)=>b.createdAt-a.createdAt);
+  document.getElementById('attention-list').innerHTML=att.length?att.map(u=>`<div class="row"><div class="row-dot" style="background:var(--r)"></div><div style="flex:1;min-width:0"><div class="row-name">${esc(u.body.slice(0,60))}</div><div class="row-meta">${esc(u.member)} · ${(u.urgency||'').toUpperCase()}</div></div>${u.urgency==='urgent'?pill('URGENT','#E8192C'):''}</div>`).join(''):'<div class="empty">Nothing urgent right now.</div>';
+
+  const recent=allItems().sort((a,b)=>(b.createdAt||0)-(a.createdAt||0)).slice(0,6);
+  document.getElementById('recent-list').innerHTML=recent.length?recent.map(i=>{
+    let name=i.name||i.title||i.body||i.text||'(item)';let meta='';let c='#888';
+    if(i._k==='project'){meta='Project · '+i.assignee;c=aiOf(i.ai).color;}
+    else if(i._k==='update'){meta='Update · '+i.member;c=UTYPE[i.type].color;}
+    else if(i._k==='social'){meta='Social · '+(i.platforms||[]).join(', ');c='#4285F4';}
+    else{meta='Idea';c='#8B5CF6';}
+    return`<div class="row"><div class="row-dot" style="background:${c}"></div><div style="flex:1;min-width:0"><div class="row-name">${esc(String(name).slice(0,55))}</div><div class="row-meta">${esc(meta)}</div></div>${i.synced?'<span class="drive-badge">✓ Drive</span>':'<span class="nosync-badge">○ Local</span>'}</div>`;
+  }).join(''):'<div class="empty">No activity yet.</div>';
+}
+
+// ── PROJECTS ──
+function renderProjects(){
+  const q=(document.getElementById('proj-search')?.value||'').toLowerCase();
+  let l=projects.filter(p=>pf==='all'||p.status===pf).filter(p=>!q||p.name.toLowerCase().includes(q)||(p.rawChat||'').toLowerCase().includes(q)||(p.summary||'').toLowerCase().includes(q));
+  document.getElementById('proj-list').innerHTML=l.length?l.map(p=>{const ai=aiOf(p.ai);const sc=p.status==='completed'?'#2EA55A':p.status==='error'?'#E8192C':p.status==='running'?'#F59E0B':'#555';const impBadge=p.imported?pill('⇲ '+(p.source||'imported'),'#8B5CF6'):'';return`<div class="item-card" style="border-left:3px solid ${sc}" onclick="viewProject('${p.id}')"><div style="display:flex;gap:10px;align-items:flex-start"><div style="flex:1;min-width:0"><div class="row-name">${esc(p.name)}</div><div class="row-meta">${esc(p.assignee)} · ${esc(p.category)} · ${fmtD(p.createdAt)}</div></div><div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end">${impBadge}${pill(ai.label,ai.color)}${p.synced?'<span class="drive-badge">✓</span>':'<span class="nosync-badge" onclick="event.stopPropagation();syncOne(\''+p.id+'\',\'project\')">sync</span>'}</div></div></div>`;}).join(''):'<div class="empty">No projects yet.</div>';
+}
+function viewProject(id){const p=projects.find(x=>x.id===id);if(!p)return;const ai=aiOf(p.ai);let h=`<button class="back-btn" onclick="nav(document.querySelector('[data-v=projects]'),'projects')">← Back</button><div class="detail-card"><div class="detail-title">${esc(p.name)}</div><div class="detail-meta">${esc(p.assignee)} · ${esc(p.category)} · ${fmtD(p.createdAt)}</div><div style="display:flex;gap:6px;margin-bottom:12px">${pill(ai.label,ai.color)}${pill(p.status,p.status==='completed'?'#2EA55A':p.status==='error'?'#E8192C':'#F59E0B')}</div><div style="font-size:13px;color:#C8C4BE;line-height:1.7;white-space:pre-wrap">${esc(p.desc)}</div>`;if(p.status==='completed'&&p.result)h+=`<div class="result-body">${esc(p.result)}</div><div style="display:flex;gap:6px;margin-top:12px"><button class="btn-sm" onclick="navigator.clipboard.writeText(${JSON.stringify(p.result).replace(/"/g,'&quot;')});notify('Copied ✓')">Copy</button><button class="btn-sm btn-danger" onclick="delProject('${p.id}')">Delete</button></div>`;if(p.status==='error')h+=`<div style="color:var(--r);font-size:13px;margin-top:12px">${esc(p.error)}</div><button class="btn-sm" style="margin-top:10px" onclick="retryProject('${p.id}')">Retry</button>`;h+='</div>';document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));const v=document.getElementById('v-projects');v.classList.add('active');v.innerHTML='<div class="page-title">Project Detail</div>'+h;}
+function delProject(id){projects=projects.filter(p=>p.id!==id);persist();notify('Deleted');location.reload();}
+
+// ── SUBMIT PROJECT ──
+async function submitProject(){const name=document.getElementById('f-name').value.trim(),desc=document.getElementById('f-desc').value.trim();if(!name||!desc){notify('Name and description required','err');return;}const p={id:uid(),name,desc,category:document.getElementById('f-cat').value,priority:document.getElementById('f-pri').value,assignee:document.getElementById('f-who').value,ai:selectedAI,status:'running',result:'',error:'',synced:false,createdAt:Date.now()};projects.unshift(p);persist();renderAll();document.getElementById('f-name').value='';document.getElementById('f-desc').value='';nav(document.querySelector('[data-v=projects]'),'projects');notify('Running with '+aiOf(p.ai).label+'...');try{const r=await callAI(p.ai,`PROJECT: ${p.name}\nCATEGORY: ${p.category}\nFOR: ${p.assignee}\n\nTASK:\n${p.desc}\n\nDeliver comprehensive D2U-aligned content.`);projects=projects.map(x=>x.id===p.id?{...x,status:'completed',result:r}:x);notify('Completed ✓');}catch(e){projects=projects.map(x=>x.id===p.id?{...x,status:'error',error:e.message}:x);notify(e.message,'err');}persist();renderAll();}
+async function retryProject(id){const p=projects.find(x=>x.id===id);projects=projects.map(x=>x.id===id?{...x,status:'running',error:''}:x);persist();renderProjects();try{const r=await callAI(p.ai,`PROJECT: ${p.name}\n\nTASK:\n${p.desc}\n\nDeliver D2U-aligned content.`);projects=projects.map(x=>x.id===id?{...x,status:'completed',result:r}:x);notify('Done ✓');}catch(e){projects=projects.map(x=>x.id===id?{...x,status:'error',error:e.message}:x);notify(e.message,'err');}persist();viewProject(id);}
+
+// ── UPDATES ──
+async function improveUpdate(){const b=document.getElementById('u-body');if(!b.value.trim()){notify('Write something first','err');return;}notify('Improving...');try{const r=await callAI(selectedAI,`Clean up and professionalize this D2U team update. Keep it concise and factual, D2U voice:\n\n${b.value}`);b.value=r.trim();notify('Improved ✓');}catch(e){notify(e.message,'err');}}
+function saveUpdate(){const body=document.getElementById('u-body').value.trim();if(!body){notify('Update details required','err');return;}const type=document.getElementById('u-type').value;const u={id:uid(),type,member:document.getElementById('u-who').value,link:document.getElementById('u-link').value,date:document.getElementById('u-date').value,body,urgency:type==='blocker'?document.getElementById('u-urgency').value:null,synced:false,createdAt:Date.now()};updates.unshift(u);persist();document.getElementById('u-body').value='';renderAll();notify('Update saved'+(u.urgency==='urgent'?' — flagged URGENT':''));}
+function renderUpdates(){const q=(document.getElementById('upd-search')?.value||'').toLowerCase();let l=updates.filter(u=>uf==='all'||u.type===uf).filter(u=>!q||u.body.toLowerCase().includes(q)||u.member.toLowerCase().includes(q));const el=document.getElementById('upd-list');if(!el)return;el.innerHTML=l.length?l.map(u=>{const t=UTYPE[u.type];return`<div class="item-card" style="border-left:3px solid ${t.color}"><div style="display:flex;gap:10px;align-items:flex-start"><div style="flex:1;min-width:0"><div style="display:flex;gap:6px;align-items:center;margin-bottom:4px">${pill(t.label,t.color)}${u.urgency&&u.urgency!=='low'?pill(u.urgency.toUpperCase(),'#E8192C'):''}<span class="row-meta">${esc(u.member)}${u.link?' · '+esc(u.link):''} · ${fmtD(u.date)}</span></div><div style="font-size:13px;color:#C8C4BE;line-height:1.6">${esc(u.body)}</div></div>${u.synced?'<span class="drive-badge">✓</span>':'<span class="nosync-badge" onclick="syncOne(\''+u.id+'\',\'update\')">sync</span>'}</div></div>`;}).join(''):'<div class="empty">No updates yet.</div>';}
+
+// ── SOCIAL ──
+async function improveSocial(){const b=document.getElementById('s-body');if(!b.value.trim()){notify('Write a draft first','err');return;}const plat=selPlatforms.join(', ')||'social media';notify('Improving...');try{const r=await callAI(selectedAI,`Rewrite this as an engaging ${plat} post for D2U. Use D2U voice — community-centered, authentic, outcomes-first. Then on a new line starting with "HASHTAGS:" suggest 6-8 relevant hashtags.\n\nDraft:\n${b.value}`);const parts=r.split(/HASHTAGS:/i);b.value=parts[0].trim();if(parts[1])document.getElementById('s-tags').value=parts[1].trim();notify('Improved ✓');}catch(e){notify(e.message,'err');}}
+function saveSocial(){const title=document.getElementById('s-title').value.trim(),body=document.getElementById('s-body').value.trim();if(!title||!body){notify('Label and copy required','err');return;}const date=document.getElementById('s-date').value;const s={id:uid(),title,platforms:[...selPlatforms],link:document.getElementById('s-link').value,date,body,tags:document.getElementById('s-tags').value,status:date?'scheduled':'draft',synced:false,createdAt:Date.now()};socials.unshift(s);persist();document.getElementById('s-title').value='';document.getElementById('s-body').value='';document.getElementById('s-tags').value='';selPlatforms=[];buildPlatforms();renderAll();notify('Post saved as '+s.status);}
+function renderSocial(){const q=(document.getElementById('soc-search')?.value||'').toLowerCase();let l=socials.filter(s=>sf==='all'||s.status===sf).filter(s=>!q||s.title.toLowerCase().includes(q));const el=document.getElementById('soc-list');if(!el)return;el.innerHTML=l.length?l.map(s=>`<div class="item-card" style="border-left:3px solid ${SSTATUS[s.status]}"><div style="display:flex;gap:10px;align-items:flex-start"><div style="flex:1;min-width:0"><div style="display:flex;gap:6px;align-items:center;margin-bottom:4px"><span class="row-name">${esc(s.title)}</span>${pill(s.status,SSTATUS[s.status])}</div><div class="row-meta">${(s.platforms||[]).join(' · ')||'no platform'}${s.date?' · '+fmtD(s.date):''}</div><div style="font-size:12px;color:#9A938A;line-height:1.5;margin-top:6px">${esc(s.body.slice(0,120))}${s.body.length>120?'...':''}</div></div></div><div style="display:flex;gap:6px;margin-top:10px">${s.status!=='posted'?`<button class="btn-sm" onclick="markPosted('${s.id}')">Mark Posted</button>`:''}<button class="btn-sm" onclick="navigator.clipboard.writeText(${JSON.stringify(s.body+'\\n\\n'+s.tags).replace(/"/g,'&quot;')});notify('Copied ✓')">Copy</button>${s.synced?'<span class="drive-badge" style="align-self:center">✓ Drive</span>':`<button class="btn-sm" onclick="syncOne('${s.id}','social')">Sync</button>`}<button class="btn-sm btn-danger" onclick="delSocial('${s.id}')">Delete</button></div></div>`).join(''):'<div class="empty">No posts yet.</div>';}
+function markPosted(id){socials=socials.map(s=>s.id===id?{...s,status:'posted'}:s);persist();renderAll();notify('Marked as posted ✓');}
+function delSocial(id){socials=socials.filter(s=>s.id!==id);persist();renderAll();notify('Deleted');}
+
+// ── IDEAS ──
+function addIdea(){const i=document.getElementById('idea-input');if(!i.value.trim())return;ideas.unshift({id:uid(),text:i.value.trim(),synced:false,createdAt:Date.now()});i.value='';persist();renderAll();notify('Idea saved');}
+function renderIdeas(){const el=document.getElementById('idea-list');if(!el)return;el.innerHTML=ideas.length?ideas.map(i=>`<div class="idea-card"><div class="idea-text">${esc(i.text)}</div><button class="btn-sm" onclick="ideaToPost('${i.id}')">→ Post</button><button class="btn-sm btn-danger" onclick="delIdea('${i.id}')">×</button></div>`).join(''):'<div class="empty">No ideas captured yet.</div>';}
+function ideaToPost(id){const i=ideas.find(x=>x.id===id);if(!i)return;document.querySelectorAll('#v-social .tab')[0].click();document.getElementById('s-title').value=i.text.slice(0,40);document.getElementById('s-body').value=i.text;notify('Idea loaded — improve and save it');}
+function delIdea(id){ideas=ideas.filter(x=>x.id!==id);persist();renderIdeas();renderDashboard();}
+
+// ── SYNC (copy/export path for HTML version) ──
+function syncOne(id,kind){let item,dest;if(kind==='project'){item=projects.find(x=>x.id===id);dest=item&&item.imported?'11_TOOLS_APPS/D2U_AI_Hub/Imported_Chats/':'11_TOOLS_APPS/D2U_AI_Hub/Outputs/';}else if(kind==='update'){item=updates.find(x=>x.id===id);dest=item.type==='blocker'?'04_COMMUNICATIONS/Import_Requests/':item.type==='program'?'07_PROGRAMS_OPS/':item.type==='location'?'08_LOCATIONS/':'04_COMMUNICATIONS/Weekly_Updates/';}else if(kind==='social'){item=socials.find(x=>x.id===id);dest='10_MEDIA_PRODUCTION/Content_Calendar';}if(!item)return;const block=formatForDrive(item,kind,dest);navigator.clipboard.writeText(block);if(kind==='project')projects=projects.map(x=>x.id===id?{...x,synced:true}:x);if(kind==='update')updates=updates.map(x=>x.id===id?{...x,synced:true}:x);if(kind==='social')socials=socials.map(x=>x.id===id?{...x,synced:true}:x);persist();renderAll();notify('Copied for Drive → paste into '+dest);}
+function syncAll(){const pending=allItems().filter(i=>!i.synced);if(!pending.length){notify('Everything is already synced');return;}let out='# D2U HUB — SYNC BATCH '+new Date().toLocaleString()+'\\n\\n';pending.forEach(i=>{out+=formatForDrive(i,i._k,'')+'\\n\\n---\\n\\n';});navigator.clipboard.writeText(out);projects=projects.map(x=>({...x,synced:true}));updates=updates.map(x=>({...x,synced:true}));socials=socials.map(x=>({...x,synced:true}));ideas=ideas.map(x=>({...x,synced:true}));persist();renderAll();notify(pending.length+' items copied — paste into Drive');}
+function formatForDrive(i,kind,dest){if(kind==='project')return`## PROJECT: ${i.name}\nAssignee: ${i.assignee} | Category: ${i.category} | AI: ${aiOf(i.ai).label} | ${new Date(i.createdAt).toLocaleString()}\nDestination: ${dest}\n\nTASK:\n${i.desc}\n\nRESULT:\n${i.result||'(pending)'}`;if(kind==='update')return`## ${UTYPE[i.type].label.toUpperCase()} UPDATE${i.urgency==='urgent'?' — URGENT':''}\nMember: ${i.member} | ${i.link||''} | ${i.date}\nDestination: ${dest}\n\n${i.body}`;if(kind==='social')return`## SOCIAL POST: ${i.title}\nPlatforms: ${(i.platforms||[]).join(', ')} | Status: ${i.status} | ${i.date||'unscheduled'}\nDestination: ${dest}\n\n${i.body}\n\n${i.tags||''}`;return`## IDEA\n${i.text}`;}
+
+// ── IMPORT CHAT ──
+function parseImport(){
+  const raw=document.getElementById('i-paste').value.trim();
+  if(!raw){notify('Paste a chat first','err');return;}
+  const src=document.getElementById('i-source').value;
+  let turns=[];
+  // Source-specific turn markers; Claude/Copilot use Q&A-style markers, ChatGPT uses "You said:/ChatGPT said:"
+  const markerRe = src==='claude'
+    ? /(?:^|\n)\s*(You:|Human:|Assistant:|Claude:)/i
+    : src==='copilot'
+    ? /(?:^|\n)\s*(You:|Copilot said:|Copilot:)/i
+    : /(?:^|\n)\s*(You said:|ChatGPT said:)/i;
+  if(src==='chatgpt'||src==='claude'||src==='copilot'){
+    const parts=raw.split(markerRe);
+    for(let i=1;i<parts.length;i+=2){const m=parts[i];const role=/you|human/i.test(m)?'user':'ai';const text=(parts[i+1]||'').trim();if(text)turns.push({role,text});}
+  }
+  if(!turns.length){
+    // generic: split on blank lines, alternate
+    const blocks=raw.split(/\n\s*\n/).filter(b=>b.trim());
+    turns=blocks.map((b,i)=>({role:i%2===0?'user':'ai',text:b.trim()}));
+  }
+  window._importTurns=turns;
+  document.getElementById('i-preview').style.display='block';
+  document.getElementById('i-parsed').value=`${turns.length} turns (${turns.filter(t=>t.role==='user').length} you / ${turns.filter(t=>t.role==='ai').length} AI)`;
+  if(!document.getElementById('i-title').value){
+    const first=turns.find(t=>t.role==='user');
+    document.getElementById('i-title').value=first?first.text.slice(0,50):'Imported Chat';
+  }
+  notify('Parsed '+turns.length+' turns ✓');
+}
+
+async function cleanImport(){
+  const raw=document.getElementById('i-paste').value.trim();
+  if(!raw){notify('Paste a chat first','err');return;}
+  parseImport();
+  notify('Summarizing with '+aiOf(selectedAI).label+'...');
+  try{
+    const r=await callAI(selectedAI,`This is a copied AI chat conversation. Produce exactly this format:\nTITLE: (a short clear title, max 8 words)\nCATEGORY: (one of: Grant Writing, Program Content, Social Media, Impact Report, Research, Curriculum, Admin, Other)\nSUMMARY: (2-3 sentences on what this chat covered)\nTAKEAWAYS: (key action items or points, as short lines)\n\nCHAT:\n${raw.slice(0,6000)}`);
+    const t=r.match(/TITLE:\s*(.+)/i);const c=r.match(/CATEGORY:\s*(.+)/i);const s=r.match(/SUMMARY:\s*([\s\S]*?)(?:TAKEAWAYS:|$)/i);const k=r.match(/TAKEAWAYS:\s*([\s\S]*)/i);
+    if(t)document.getElementById('i-title').value=t[1].trim();
+    if(c){const cat=c[1].trim();const opt=[...document.getElementById('i-cat').options].find(o=>o.value.toLowerCase()===cat.toLowerCase());if(opt)document.getElementById('i-cat').value=opt.value;}
+    if(s)document.getElementById('i-summary').value=s[1].trim();
+    if(k)document.getElementById('i-takeaways').value=k[1].trim();
+    notify('Cleaned & summarized ✓');
+  }catch(e){notify(e.message,'err');}
+}
+
+function saveImport(){
+  const raw=document.getElementById('i-paste').value.trim();
+  if(!raw){notify('Paste a chat first','err');return;}
+  if(document.getElementById('i-preview').style.display==='none')parseImport();
+  const p={id:uid(),name:document.getElementById('i-title').value.trim()||'Imported Chat',
+    desc:document.getElementById('i-summary').value.trim()||'(Imported chat — no summary)',
+    category:document.getElementById('i-cat').value,priority:'medium',
+    assignee:document.getElementById('i-who').value,ai:selectedAI,
+    status:'completed',result:raw,
+    imported:true,source:document.getElementById('i-source').value,
+    rawChat:raw,summary:document.getElementById('i-summary').value.trim(),
+    takeaways:document.getElementById('i-takeaways').value.trim(),
+    turns:window._importTurns||[],synced:false,createdAt:Date.now()};
+  projects.unshift(p);persist();
+  document.getElementById('i-paste').value='';document.getElementById('i-title').value='';
+  document.getElementById('i-summary').value='';document.getElementById('i-takeaways').value='';
+  document.getElementById('i-preview').style.display='none';
+  renderAll();nav(document.querySelector('[data-v=projects]'),'projects');
+  notify('Chat imported as project ✓');
+}
+
+// ── CREATIVE STUDIO ──
+// MuAPI media engine — provider-agnostic submit-then-poll client.
+// Submit: POST https://api.muapi.ai/api/v1/{endpoint}  -> {request_id}
+// Poll:   GET  https://api.muapi.ai/api/v1/predictions/{id}/result  every 2s
+// Upload: POST https://api.muapi.ai/api/v1/upload_file (field "file") -> {url}
+// Auth header: x-api-key. Key stays local (Settings). See open-gen-ai-rebuild-handoff.md.
+const MUAPI_BASE='https://api.muapi.ai/api/v1';
+const D2U_BRAND_NOTE='\n\nBrand context: D2U (Digi2U) — bold red (#E8192C), black (#080808), off-white (#F0EDE8); modern, energetic, community-centered.';
+
+// Curated model registry (clean-room from MuAPI slugs; expand by adding entries only).
+const MEDIA_MODELS={
+  t2i:[
+    {id:'flux-dev-image',name:'FLUX Dev (quality)'},
+    {id:'flux-schnell-image',name:'FLUX Schnell (fast)'},
+    {id:'nano-banana',name:'Nano Banana'}
+  ],
+  i2i:[
+    {id:'flux-kontext-pro-i2i',name:'FLUX Kontext Pro (img→img)',imageField:'image_url'},
+    {id:'nano-banana-2-edit',name:'Nano Banana Edit',imageField:'image_url'}
+  ],
+  t2v:[
+    {id:'seedance-v2.0-t2v',name:'Seedance 2.0 (text→video)'},
+    {id:'minimax-hailuo-02-standard-i2v',name:'Hailuo 02 (also takes start image)'}
+  ],
+  i2v:[
+    {id:'kling-v2.5-turbo-std-i2v',name:'Kling 2.5 Turbo (img→video)',imageField:'image_url'},
+    {id:'seedance-v2.0-i2v',name:'Seedance 2.0 (img→video)',imageField:'image_url'}
+  ],
+  lipsync:[
+    {id:'sync-lipsync',name:'Sync LipSync',category:'video'},
+    {id:'creatify-lipsync',name:'Creatify LipSync',category:'video'},
+    {id:'latentsync-video',name:'LatentSync (video)',category:'video'}
+  ]
+};
+// Cinematography presets folded into the prompt (our own list).
+const CINEMA_PRESETS=[
+  {id:'warm_prime',name:'Warm Cinema Prime',add:'shot on a warm vintage prime lens, soft halation, golden cinematic grade, shallow depth of field'},
+  {id:'anamorphic',name:'Classic Anamorphic',add:'anamorphic widescreen, horizontal lens flares, oval bokeh, filmic contrast'},
+  {id:'16mm',name:'16mm Film',add:'shot on 16mm film, fine grain, naturalistic color, documentary feel'},
+  {id:'70mm',name:'70mm Grand Format',add:'large-format 70mm, ultra-sharp, epic dynamic range, rich color depth'},
+  {id:'clinical',name:'Clinical Sharp',add:'clinically sharp modern prime, crisp detail, clean neutral color, studio lighting'},
+  {id:'macro',name:'Extreme Macro',add:'extreme macro lens, tiny focal plane, dramatic close detail, soft background melt'}
+];
+let cinemaPreset=null;
+
+async function muUpload(file){
+  if(!cfg.muapiKey)throw new Error('Add your MuAPI key in Settings');
+  const fd=new FormData();fd.append('file',file);
+  const r=await fetch(MUAPI_BASE+'/upload_file',{method:'POST',headers:{'x-api-key':cfg.muapiKey},body:fd});
+  if(!r.ok)throw new Error('Upload failed (HTTP '+r.status+')');
+  const d=await r.json();const url=d.url||d.file_url||(d.data&&d.data.url);
+  if(!url)throw new Error('Upload returned no URL');
+  return url;
+}
+async function muGenerate(endpoint,payload,maxAttempts){
+  if(!cfg.muapiKey)throw new Error('Add your MuAPI key in Settings');
+  const headers={'Content-Type':'application/json','x-api-key':cfg.muapiKey};
+  const sub=await fetch(MUAPI_BASE+'/'+endpoint,{method:'POST',headers,body:JSON.stringify(payload)});
+  if(sub.status===401)throw new Error('MuAPI key invalid');
+  if(!sub.ok)throw new Error('Submit failed (HTTP '+sub.status+')');
+  const sd=await sub.json();
+  const id=sd.request_id||sd.id||(sd.data&&sd.data.request_id);
+  if(!id)throw new Error(sd.error||'No request id returned');
+  for(let i=0;i<maxAttempts;i++){
+    await new Promise(r=>setTimeout(r,2000));
+    let pr;try{pr=await fetch(MUAPI_BASE+'/predictions/'+id+'/result',{headers});}catch(_){continue;}
+    if(pr.status>=500)continue;
+    if(!pr.ok)throw new Error('Poll failed (HTTP '+pr.status+')');
+    const pd=await pr.json();
+    const st=(pd.status||'').toLowerCase();
+    if(st==='completed'||st==='succeeded'||st==='success'){
+      const url=(pd.outputs&&pd.outputs[0])||pd.url||(pd.output&&pd.output.url)||(pd.result&&pd.result.url);
+      if(!url)throw new Error('Finished but no output URL');
+      return url;
+    }
+    if(st==='failed'||st==='error')throw new Error(pd.error||'Generation failed');
+  }
+  throw new Error('Timed out waiting for result');
+}
+
+// per-mode history in localStorage
+function histGet(k){try{return JSON.parse(localStorage.getItem('d2u-studio-'+k)||'[]');}catch(_){return[];}}
+function histAdd(k,entry){const l=histGet(k);l.unshift(entry);localStorage.setItem('d2u-studio-'+k,JSON.stringify(l.slice(0,24)));renderHist(k);}
+function renderHist(k){const el=document.getElementById('st-'+k+'-hist');if(!el)return;const l=histGet(k);el.innerHTML=l.map(e=>{const med=e.kind==='video'?`<video src="${e.url}" muted></video>`:`<img src="${e.url}" alt="">`;return`<div class="hist-item" onclick="window.open('${e.url}','_blank')">${med}<div class="hist-cap">${esc((e.name||'asset').slice(0,22))}</div></div>`;}).join('');}
+
+function studioResult(outId,url,kind,name,prompt,histKey){
+  const out=document.getElementById(outId);
+  const media=kind==='video'?`<video src="${url}" controls style="max-width:100%;border:1px solid var(--bd);border-radius:6px"></video>`:`<img src="${url}" style="max-width:100%;border:1px solid var(--bd);border-radius:6px" alt="generated asset">`;
+  const fname=(name||'d2u-asset').replace(/[^a-z0-9_-]+/gi,'_');const ext=kind==='video'?'mp4':'png';
+  out.innerHTML=`${media}<div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap"><a class="btn-sm" href="${url}" download="${fname}.${ext}" target="_blank">Download</a><button class="btn-sm" onclick='saveAsset(${JSON.stringify(kind)},${JSON.stringify(name||'Generated '+kind).replace(/'/g,"&#39;")},${JSON.stringify(prompt).replace(/'/g,"&#39;")},${JSON.stringify(url).replace(/'/g,"&#39;")})'>Save as Project</button></div>`;
+  if(histKey)histAdd(histKey,{url,kind,name:name||prompt.slice(0,22),createdAt:Date.now()});
+}
+
+function setStudio(b,t){document.querySelectorAll('#v-studio .tab').forEach(x=>x.classList.remove('active'));b.classList.add('active');['image','video','lipsync','cinema','web','copy'].forEach(m=>{const el=document.getElementById('studio-'+m);if(el)el.style.display=m===t?'block':'none';});if(t==='video'||t==='lipsync')renderHist(t);if(t==='image')renderHist('img');if(t==='cinema')renderHist('cin');}
+
+// Populate model dropdowns + cinema presets (called from init)
+function buildStudio(){
+  const fill=(id,arr)=>{const el=document.getElementById(id);if(el)el.innerHTML=arr.map(m=>`<option value="${m.id}">${esc(m.name)}</option>`).join('');};
+  fill('st-img-model',[...MEDIA_MODELS.t2i,...MEDIA_MODELS.i2i]);
+  fill('st-vid-model',[...MEDIA_MODELS.t2v,...MEDIA_MODELS.i2v]);
+  fill('st-lip-model',MEDIA_MODELS.lipsync);
+  fill('st-cin-model',MEDIA_MODELS.t2i);
+  const pg=document.getElementById('st-cin-presets');
+  if(pg)pg.innerHTML=CINEMA_PRESETS.map(p=>`<div class="preset-chip" data-p="${p.id}" onclick="pickPreset('${p.id}',this)">${esc(p.name)}</div>`).join('');
+  renderHist('img');renderHist('video');renderHist('lipsync');renderHist('cin');
+}
+function pickPreset(id,el){cinemaPreset=cinemaPreset===id?null:id;document.querySelectorAll('#st-cin-presets .preset-chip').forEach(c=>c.classList.remove('on'));if(cinemaPreset)el.classList.add('on');}
+function onImgEngine(){const mu=document.getElementById('st-img-engine').value==='muapi';document.getElementById('st-img-model-wrap').style.display=mu?'block':'none';document.getElementById('st-img-ref-wrap').style.display=mu?'block':'none';}
+
+function findModel(id){for(const k in MEDIA_MODELS){const m=MEDIA_MODELS[k].find(x=>x.id===id);if(m)return m;}return null;}
+
+async function genImage(){
+  const prompt=document.getElementById('st-img-prompt').value.trim();
+  if(!prompt){notify('Describe the image first','err');return;}
+  const engine=document.getElementById('st-img-engine').value;
+  const size=document.getElementById('st-img-size').value;
+  const name=document.getElementById('st-img-name').value.trim();
+  const out=document.getElementById('st-img-out');
+  out.innerHTML='<div class="empty">Generating image…</div>';notify('Generating image…');
+  try{
+    let url;
+    if(engine==='openai'){
+      if(!cfg.openAiKey)throw new Error('Add your OpenAI key in Settings');
+      const r=await fetch('https://api.openai.com/v1/images/generations',{method:'POST',headers:{'Content-Type':'application/json','Authorization':`Bearer ${cfg.openAiKey}`},body:JSON.stringify({model:'gpt-image-1',prompt:prompt+D2U_BRAND_NOTE,size,n:1})});
+      const d=await r.json();if(d.error)throw new Error(d.error.message);
+      const item=d.data&&d.data[0];url=item&&(item.url||(item.b64_json?('data:image/png;base64,'+item.b64_json):null));
+      if(!url)throw new Error('No image returned');
+    }else{
+      const modelId=document.getElementById('st-img-model').value;const model=findModel(modelId)||{id:modelId};
+      const payload={prompt:prompt+D2U_BRAND_NOTE,aspect_ratio:size.replace('x',':')};
+      const ref=document.getElementById('st-img-ref').files[0];
+      if(ref){const u=await muUpload(ref);payload[model.imageField||'image_url']=u;payload.strength=0.6;}
+      url=await muGenerate(model.id,payload,60);
+    }
+    studioResult('st-img-out',url,'image',name||'Generated image',prompt,'img');
+    notify('Image generated ✓');
+  }catch(e){out.innerHTML='';notify(e.message,'err');}
+}
+
+async function genVideo(){
+  const prompt=document.getElementById('st-vid-prompt').value.trim();
+  if(!prompt){notify('Describe the video first','err');return;}
+  const modelId=document.getElementById('st-vid-model').value;const model=findModel(modelId)||{id:modelId};
+  const out=document.getElementById('st-vid-out');
+  out.innerHTML='<div class="empty">Generating video… this can take a few minutes.</div>';notify('Generating video…');
+  try{
+    const payload={prompt:prompt+D2U_BRAND_NOTE,aspect_ratio:document.getElementById('st-vid-aspect').value,duration:document.getElementById('st-vid-dur').value};
+    const ref=document.getElementById('st-vid-ref').files[0];
+    if(ref){const u=await muUpload(ref);payload[model.imageField||'image_url']=u;}
+    const url=await muGenerate(model.id,payload,900);
+    studioResult('st-vid-out',url,'video','Generated video',prompt,'video');
+    notify('Video generated ✓');
+  }catch(e){out.innerHTML='';notify(e.message,'err');}
+}
+
+async function genLipSync(){
+  const media=document.getElementById('st-lip-media').files[0];
+  const audio=document.getElementById('st-lip-audio').files[0];
+  if(!media||!audio){notify('Add both a source image/video and an audio track','err');return;}
+  const modelId=document.getElementById('st-lip-model').value;
+  const out=document.getElementById('st-lip-out');
+  out.innerHTML='<div class="empty">Uploading & syncing… this can take a few minutes.</div>';notify('Processing lip sync…');
+  try{
+    const mediaUrl=await muUpload(media);const audioUrl=await muUpload(audio);
+    const payload={audio_url:audioUrl};
+    if(/\.(mp4|mov|webm)$/i.test(media.name))payload.video_url=mediaUrl;else payload.image_url=mediaUrl;
+    const pr=document.getElementById('st-lip-prompt').value.trim();if(pr)payload.prompt=pr;
+    const url=await muGenerate(modelId,payload,900);
+    studioResult('st-lip-out',url,'video','Lip sync',pr||'Lip sync result','lipsync');
+    notify('Lip sync complete ✓');
+  }catch(e){out.innerHTML='';notify(e.message,'err');}
+}
+
+async function genCinema(){
+  const base=document.getElementById('st-cin-prompt').value.trim();
+  if(!base){notify('Describe the scene first','err');return;}
+  const preset=CINEMA_PRESETS.find(p=>p.id===cinemaPreset);
+  const prompt=base+(preset?(', '+preset.add):'')+D2U_BRAND_NOTE;
+  const engine=document.getElementById('st-cin-engine').value;
+  const size=document.getElementById('st-cin-size').value;
+  const name=document.getElementById('st-cin-name').value.trim();
+  const out=document.getElementById('st-cin-out');
+  out.innerHTML='<div class="empty">Generating shot…</div>';notify('Generating shot…');
+  try{
+    let url;
+    if(engine==='openai'){
+      if(!cfg.openAiKey)throw new Error('Add your OpenAI key in Settings');
+      const r=await fetch('https://api.openai.com/v1/images/generations',{method:'POST',headers:{'Content-Type':'application/json','Authorization':`Bearer ${cfg.openAiKey}`},body:JSON.stringify({model:'gpt-image-1',prompt,size,n:1})});
+      const d=await r.json();if(d.error)throw new Error(d.error.message);
+      const item=d.data&&d.data[0];url=item&&(item.url||(item.b64_json?('data:image/png;base64,'+item.b64_json):null));
+      if(!url)throw new Error('No image returned');
+    }else{
+      const modelId=document.getElementById('st-cin-model').value;
+      url=await muGenerate(modelId,{prompt,aspect_ratio:size.replace('x',':')},60);
+    }
+    studioResult('st-cin-out',url,'image',name||'Cinema shot',prompt,'cin');
+    notify('Shot generated ✓');
+  }catch(e){out.innerHTML='';notify(e.message,'err');}
+}
+
+async function genWeb(){
+  const prompt=document.getElementById('st-web-prompt').value.trim();
+  if(!prompt){notify('Describe what to build first','err');return;}
+  const kind=document.getElementById('st-web-kind').value;
+  const out=document.getElementById('st-web-out');
+  out.innerHTML='<div class="empty">Generating code…</div>';
+  notify('Generating with '+aiOf(selectedAI).label+'…');
+  try{
+    const code=await callAI(selectedAI,`Build: ${kind}.\n\nRequirement:\n${prompt}\n\nReturn ONLY the code, no explanation. Use D2U brand: red #E8192C, black #080808, off-white #F0EDE8; clean, modern, accessible, responsive.`);
+    out.innerHTML=`<div class="result-body" style="font-family:var(--mn);font-size:12px">${esc(code)}</div><div style="display:flex;gap:8px;margin-top:10px"><button class="btn-sm" onclick='navigator.clipboard.writeText(${JSON.stringify(code).replace(/'/g,"&#39;")});notify("Copied ✓")'>Copy Code</button><button class="btn-sm" onclick='saveAsset("code","Generated: "+${JSON.stringify(prompt.slice(0,40)).replace(/'/g,"&#39;")},${JSON.stringify(prompt).replace(/'/g,"&#39;")},${JSON.stringify(code).replace(/'/g,"&#39;")})'>Save as Project</button></div>`;
+    notify('Code generated ✓');
+  }catch(e){out.innerHTML='';notify(e.message,'err');}
+}
+
+async function genCopy(){
+  const prompt=document.getElementById('st-copy-prompt').value.trim();
+  if(!prompt){notify('Describe the copy you need first','err');return;}
+  const out=document.getElementById('st-copy-out');
+  out.innerHTML='<div class="empty">Writing…</div>';
+  notify('Writing with '+aiOf(selectedAI).label+'…');
+  try{
+    const txt=await callAI(selectedAI,`Write design/marketing copy for D2U. ${prompt}\n\nUse D2U voice — "we" voice, community-centered, outcomes-first.`);
+    out.innerHTML=`<div class="result-body">${esc(txt)}</div><div style="display:flex;gap:8px;margin-top:10px"><button class="btn-sm" onclick='navigator.clipboard.writeText(${JSON.stringify(txt).replace(/'/g,"&#39;")});notify("Copied ✓")'>Copy</button><button class="btn-sm" onclick='saveAsset("copy","Copy: "+${JSON.stringify(prompt.slice(0,40)).replace(/'/g,"&#39;")},${JSON.stringify(prompt).replace(/'/g,"&#39;")},${JSON.stringify(txt).replace(/'/g,"&#39;")})'>Save as Project</button></div>`;
+    notify('Copy generated ✓');
+  }catch(e){out.innerHTML='';notify(e.message,'err');}
+}
+
+function saveAsset(kind,name,prompt,content){
+  const p={id:uid(),name:name||'Studio asset',desc:prompt||'',category:kind==='image'?'Media Production':kind==='code'?'Other':'Social Media',priority:'medium',assignee:document.getElementById('f-who')?.value||TEAM[0],ai:selectedAI,status:'completed',result:content,asset:true,assetKind:kind,synced:false,createdAt:Date.now()};
+  projects.unshift(p);persist();renderAll();notify('Saved as project ✓');nav(document.querySelector('[data-v=projects]'),'projects');
+}
+
+// ── GITHUB ADVISOR ──
+// fetch with a hard timeout so a call can never spin forever
+async function fetchT(url,opts,ms){
+  const ctl=new AbortController();const t=setTimeout(()=>ctl.abort(),ms||20000);
+  try{return await fetch(url,{...(opts||{}),signal:ctl.signal});}
+  catch(e){if(e.name==='AbortError')throw new Error('Request timed out (no response in '+Math.round((ms||20000)/1000)+'s) — check your connection/token');throw e;}
+  finally{clearTimeout(t);}
+}
+async function ghFetch(path){
+  if(!cfg.githubToken)throw new Error('Add a GitHub token in Settings');
+  const r=await fetchT('https://api.github.com'+path,{headers:{'Authorization':`Bearer ${cfg.githubToken}`,'Accept':'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28'}},20000);
+  if(r.status===401)throw new Error('GitHub token invalid or expired (401)');
+  if(r.status===403)throw new Error('GitHub 403 — token lacks scope or rate-limited');
+  if(!r.ok)throw new Error('GitHub error (HTTP '+r.status+')');
+  return r.json();
+}
+async function loadRepos(){
+  notify('Loading repositories…');
+  try{
+    const repos=await ghFetch('/user/repos?per_page=100&sort=updated');
+    const sel=document.getElementById('gh-repo');
+    if(!repos.length){sel.innerHTML='<option value="">No repositories found</option>';notify('No repos found','err');return;}
+    sel.innerHTML=repos.map(r=>`<option value="${esc(r.full_name)}">${esc(r.full_name)}${r.private?' (private)':''}</option>`).join('');
+    notify('Loaded '+repos.length+' repos ✓');
+  }catch(e){notify(e.message,'err');}
+}
+async function analyzeRepo(){
+  const full=document.getElementById('gh-repo').value;
+  if(!full){notify('Load and pick a repository first','err');return;}
+  const focus=document.getElementById('gh-focus').value;
+  const out=document.getElementById('gh-out');
+  out.innerHTML='<div class="empty">Reading repo & analyzing…</div>';
+  notify('Analyzing '+full+'…');
+  try{
+    const meta=await ghFetch('/repos/'+full);
+    let readme='';
+    try{const rd=await ghFetch('/repos/'+full+'/readme');readme=rd.content?atob(rd.content.replace(/\n/g,'')):'';}catch(_){readme='(no README found)';}
+    let langs={};try{langs=await ghFetch('/repos/'+full+'/languages');}catch(_){ }
+    const ctx=`REPO: ${meta.full_name}\nDESCRIPTION: ${meta.description||'(none)'}\nLANGUAGES: ${Object.keys(langs).join(', ')||'unknown'}\nSTARS: ${meta.stargazers_count} · OPEN ISSUES: ${meta.open_issues_count}\n\nREADME (truncated):\n${(readme||'').slice(0,4000)}`;
+    const advice=await callAI(selectedAI,`You are a senior engineer & product advisor. Analyze this GitHub project and give concrete, prioritized advice focused on: ${focus}.\nStructure: 1) Quick read on what this project is 2) Top 5 specific improvements 3) Workflow/automation ideas 4) Where AI could add value. Be specific and actionable.\n\n${ctx}`);
+    out.innerHTML=`<div class="result-body">${esc(advice)}</div><div style="display:flex;gap:8px;margin-top:10px"><button class="btn-sm" onclick='navigator.clipboard.writeText(${JSON.stringify(advice).replace(/'/g,"&#39;")});notify("Copied ✓")'>Copy</button><button class="btn-sm" onclick='saveAsset("github","GitHub: "+${JSON.stringify(full).replace(/'/g,"&#39;")},${JSON.stringify(focus).replace(/'/g,"&#39;")},${JSON.stringify(advice).replace(/'/g,"&#39;")})'>Save as Project</button></div>`;
+    notify('Analysis complete ✓');
+  }catch(e){out.innerHTML='';notify(e.message,'err');}
+}
+
+// ── AI CALLS ──
+async function callAI(ai,prompt){
+  if(ai==='claude'){if(!cfg.claudeKey)throw new Error('No Claude key — add it in Settings');const r=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'Content-Type':'application/json','x-api-key':cfg.claudeKey,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},body:JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:1024,system:D2U_CTX,messages:[{role:'user',content:prompt}]})});const d=await r.json();if(d.content?.[0]?.text)return d.content[0].text;throw new Error(d.error?.message||('Claude error (HTTP '+r.status+')'));}
+  if(ai==='openai'){if(!cfg.openAiKey)throw new Error('No OpenAI key — Settings');const r=await fetch('https://api.openai.com/v1/chat/completions',{method:'POST',headers:{'Content-Type':'application/json','Authorization':`Bearer ${cfg.openAiKey}`},body:JSON.stringify({model:'gpt-4o',max_tokens:1024,messages:[{role:'system',content:D2U_CTX},{role:'user',content:prompt}]})});const d=await r.json();if(d.choices?.[0]?.message?.content)return d.choices[0].message.content;throw new Error(d.error?.message||'OpenAI error');}
+  if(ai==='gemini'){if(!cfg.geminiKey)throw new Error('No Gemini key — Settings');const r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${cfg.geminiKey}`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({contents:[{parts:[{text:D2U_CTX+'\\n\\n'+prompt}]}]})});const d=await r.json();if(d.candidates?.[0]?.content?.parts?.[0]?.text)return d.candidates[0].content.parts[0].text;throw new Error(d.error?.message||'Gemini error');}
+  if(ai==='ollama'){const u=cfg.ollamaUrl||'http://localhost:11434';const r=await fetch(`${u}/api/generate`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model:cfg.ollamaModel||'llama3',prompt:D2U_CTX+'\\n\\n'+prompt,stream:false})});const d=await r.json();if(d.response)return d.response;throw new Error('Ollama not reachable at '+u);}
+}
+
+// ── SETTINGS ──
+// ── DIAGNOSTICS ──
+async function runDiagnostics(){
+  const out=document.getElementById('diag-out');
+  const tests=[
+    {name:'Claude (Anthropic)',need:cfg.claudeKey,run:()=>callAI('claude','ping')},
+    {name:'ChatGPT (OpenAI)',need:cfg.openAiKey,run:()=>callAI('openai','ping')},
+    {name:'Gemini (Google)',need:cfg.geminiKey,run:()=>callAI('gemini','ping')},
+    {name:'Llama (Ollama)',need:true,run:async()=>{const r=await fetchT((cfg.ollamaUrl||'http://localhost:11434')+'/api/tags',{},8000);if(!r.ok)throw new Error('HTTP '+r.status);return r.json();}},
+    {name:'GitHub',need:cfg.githubToken,run:()=>ghFetch('/rate_limit')},
+    {name:'MuAPI (media)',need:cfg.muapiKey,run:async()=>{const r=await fetchT(MUAPI_BASE+'/predictions/diagnostic-noop/result',{headers:{'x-api-key':cfg.muapiKey}},10000);if(r.status===401)throw new Error('key invalid (401)');return true;}}
+  ];
+  out.innerHTML='<div class="empty">Running…</div>';
+  const rows=[];
+  for(const t of tests){
+    if(!t.need){rows.push({n:t.name,ok:null,msg:'no key set — skipped'});continue;}
+    try{await t.run();rows.push({n:t.name,ok:true,msg:'reachable ✓'});}
+    catch(e){rows.push({n:t.name,ok:false,msg:e.message});}
+    out.innerHTML=rows.map(r=>`<div style="display:flex;gap:8px;align-items:center;padding:6px 0;border-bottom:1px solid var(--bd)"><span style="width:14px">${r.ok===null?'○':r.ok?'✅':'❌'}</span><span style="flex:1;font-size:13px">${esc(r.n)}</span><span style="font-size:11px;font-family:var(--mn);color:${r.ok===false?'var(--r)':'var(--mt)'}">${esc(r.msg)}</span></div>`).join('');
+  }
+  const fails=rows.filter(r=>r.ok===false).length;
+  notify(fails?fails+' service(s) failed — see details':'All configured services reachable ✓',fails?'err':'ok');
+}
+
+function saveSettings(){cfg.claudeKey=document.getElementById('cfg-cla').value.trim();cfg.openAiKey=document.getElementById('cfg-oai').value.trim();cfg.geminiKey=document.getElementById('cfg-gem').value.trim();cfg.ollamaUrl=document.getElementById('cfg-url').value.trim()||'http://localhost:11434';cfg.ollamaModel=document.getElementById('cfg-mdl').value.trim()||'llama3';cfg.githubToken=document.getElementById('cfg-gh').value.trim();cfg.muapiKey=document.getElementById('cfg-mu').value.trim();localStorage.setItem('d2u2-cfg',JSON.stringify(cfg));updBadges();notify('Settings saved ✓');}
+function updBadges(){const cl=document.getElementById('cfg-cla')?.value,o=document.getElementById('cfg-oai')?.value,g=document.getElementById('cfg-gem')?.value;const cb=document.getElementById('cla-badge'),ob=document.getElementById('oai-badge'),gb=document.getElementById('gem-badge');if(cb){cb.textContent=cl?'✓ Key set':'○ No key';cb.className='badge-status '+(cl?'badge-ok':'badge-na');}if(ob){ob.textContent=o?'✓ Key set':'○ No key';ob.className='badge-status '+(o?'badge-ok':'badge-na');}if(gb){gb.textContent=g?'✓ Key set':'○ No key';gb.className='badge-status '+(g?'badge-ok':'badge-na');}const gh=document.getElementById('cfg-gh')?.value;const ghb=document.getElementById('gh-badge');if(ghb){ghb.textContent=gh?'✓ Token set':'○ No token';ghb.className='badge-status '+(gh?'badge-ok':'badge-na');}const mu=document.getElementById('cfg-mu')?.value;const mub=document.getElementById('mu-badge');if(mub){mub.textContent=mu?'✓ Key set':'○ No key';mub.className='badge-status '+(mu?'badge-ok':'badge-na');}}
+</script>
+</body>
+</html>

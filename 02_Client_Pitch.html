@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Work Official LLC — AI-Powered Creative &amp; Automation Studio</title>
+<style>
+  :root{
+    --bg:#070809; --ink:#0e1014; --panel:#13161c; --panel2:#181c24; --line:#242a34;
+    --txt:#f3f6fa; --muted:#9aa6b4; --dim:#626d7c;
+    --gold:#e0b25c; --gold2:#f4d79a; --copper:#e08259; --teal:#46e0d4; --violet:#9d7bff;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--txt);line-height:1.65;overflow-x:hidden}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 clamp(16px,4vw,30px)}
+  a{color:inherit}
+  .gold{background:linear-gradient(90deg,var(--gold),var(--gold2));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+
+  /* nav */
+  header{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);background:rgba(7,8,9,.72);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;padding:14px clamp(16px,4vw,30px);max-width:1180px;margin:0 auto}
+  .logo{display:flex;align-items:center;gap:11px}
+  .mark{width:38px;height:38px;border-radius:10px;background:linear-gradient(135deg,var(--gold),var(--copper));display:grid;place-items:center;font-weight:900;color:#1a1206;font-size:17px;box-shadow:0 4px 16px rgba(224,178,92,.4)}
+  .logo b{font-size:15px;letter-spacing:.02em}
+  .navlinks{display:flex;gap:24px;font-size:14px;color:var(--muted)}
+  .navlinks a{text-decoration:none;transition:.15s}.navlinks a:hover{color:var(--txt)}
+  .cta-btn{background:linear-gradient(90deg,var(--gold),var(--copper));color:#1a1206;font-weight:800;font-size:14px;padding:10px 18px;border-radius:10px;text-decoration:none;white-space:nowrap;transition:.15s}
+  .cta-btn:hover{filter:brightness(1.08);transform:translateY(-1px)}
+  @media(max-width:760px){.navlinks{display:none}}
+
+  /* hero */
+  .hero{position:relative;padding:clamp(70px,12vw,140px) 0 clamp(50px,8vw,90px);text-align:center;overflow:hidden}
+  .hero::before{content:"";position:absolute;inset:0;background:
+    radial-gradient(700px 360px at 50% -10%,rgba(224,178,92,.16),transparent 60%),
+    radial-gradient(600px 300px at 15% 30%,rgba(157,123,255,.10),transparent 60%),
+    radial-gradient(600px 300px at 85% 20%,rgba(70,224,212,.08),transparent 60%);z-index:0}
+  .hero>*{position:relative;z-index:1}
+  .kicker{display:inline-block;font-size:12.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);border:1px solid rgba(224,178,92,.35);background:rgba(224,178,92,.07);padding:7px 16px;border-radius:999px;margin-bottom:24px}
+  h1{font-size:clamp(36px,8vw,76px);line-height:1.02;font-weight:900;letter-spacing:-.03em}
+  .hero p.lede{color:var(--muted);font-size:clamp(16px,2.6vw,21px);max-width:680px;margin:22px auto 34px}
+  .hero-cta{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+  .ghost{border:1px solid var(--line);color:var(--txt);padding:13px 24px;border-radius:12px;text-decoration:none;font-weight:700;font-size:15px;transition:.15s}
+  .ghost:hover{border-color:var(--gold)}
+  .big-cta{background:linear-gradient(90deg,var(--gold),var(--copper));color:#1a1206;padding:13px 28px;border-radius:12px;text-decoration:none;font-weight:800;font-size:15px;box-shadow:0 10px 30px rgba(224,178,92,.25);transition:.15s}
+  .big-cta:hover{transform:translateY(-2px);filter:brightness(1.07)}
+  .trust{margin-top:46px;display:flex;gap:clamp(18px,5vw,54px);justify-content:center;flex-wrap:wrap;color:var(--dim);font-size:13px}
+  .trust b{display:block;font-size:26px;font-weight:900;color:var(--txt)}
+
+  section{padding:clamp(54px,9vw,96px) 0}
+  .eyebrow{text-align:center;color:var(--gold);font-size:13px;letter-spacing:.16em;text-transform:uppercase;font-weight:700}
+  h2{text-align:center;font-size:clamp(28px,5vw,46px);font-weight:900;letter-spacing:-.02em;margin:10px 0 14px}
+  .sec-lede{text-align:center;color:var(--muted);max-width:640px;margin:0 auto 48px;font-size:clamp(15px,2.2vw,17px)}
+
+  /* services */
+  .svc{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+  .scard{background:linear-gradient(180deg,var(--panel),var(--panel2));border:1px solid var(--line);border-radius:18px;padding:26px;transition:.2s}
+  .scard:hover{transform:translateY(-4px);border-color:var(--gold);box-shadow:0 20px 40px rgba(0,0,0,.4)}
+  .ic{width:48px;height:48px;border-radius:12px;display:grid;place-items:center;font-size:22px;margin-bottom:16px;background:rgba(224,178,92,.12);border:1px solid rgba(224,178,92,.25)}
+  .scard h3{font-size:18px;margin-bottom:7px}
+  .scard p{color:var(--muted);font-size:14px}
+  @media(max-width:900px){.svc{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:520px){.svc{grid-template-columns:1fr}}
+
+  /* portfolio */
+  .sec-alt{background:linear-gradient(180deg,transparent,rgba(255,255,255,.012),transparent)}
+  .pf{display:grid;grid-template-columns:repeat(12,1fr);gap:16px;grid-auto-rows:170px}
+  .pf .item{border-radius:18px;border:1px solid var(--line);padding:24px;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;transition:.2s}
+  .pf .item:hover{transform:translateY(-4px);border-color:rgba(224,178,92,.5)}
+  .pf .item .cat{font-size:11px;letter-spacing:.1em;text-transform:uppercase;font-weight:800;color:var(--gold)}
+  .pf .item h4{font-size:clamp(17px,2.4vw,22px);margin-top:4px}
+  .pf .item p{color:var(--muted);font-size:13px;margin-top:5px}
+  .pf .item::after{content:"";position:absolute;inset:0;z-index:-1;opacity:.9}
+  .g1{grid-column:span 7;grid-row:span 2;background:linear-gradient(135deg,#1d2533,#11151c)}
+  .g2{grid-column:span 5;background:linear-gradient(135deg,#2a2016,#14110c)}
+  .g3{grid-column:span 5;background:linear-gradient(135deg,#1a2424,#101616)}
+  .g4{grid-column:span 4;background:linear-gradient(135deg,#231a2e,#130f18)}
+  .g5{grid-column:span 4;background:linear-gradient(135deg,#1c2533,#10141b)}
+  .g6{grid-column:span 4;background:linear-gradient(135deg,#2a1d1a,#150f0d)}
+  .g7{grid-column:span 6;background:linear-gradient(135deg,#16212b,#0e1318)}
+  .g8{grid-column:span 6;background:linear-gradient(135deg,#241c2e,#120e17)}
+  @media(max-width:820px){.pf{grid-auto-rows:150px}.g1,.g2,.g3,.g4,.g5,.g6,.g7,.g8{grid-column:span 12;grid-row:span 1}}
+
+  /* stack / why */
+  .why{display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:center}
+  .why ul{list-style:none;margin-top:18px}
+  .why li{display:flex;gap:14px;padding:13px 0;border-bottom:1px solid var(--line)}
+  .why li:last-child{border:0}
+  .why .ci{flex-shrink:0;width:30px;height:30px;border-radius:8px;background:rgba(224,178,92,.14);display:grid;place-items:center;color:var(--gold);font-weight:800}
+  .why h4{font-size:15.5px}.why span{color:var(--muted);font-size:13.5px}
+  .why-card{background:linear-gradient(150deg,rgba(224,178,92,.10),rgba(224,130,89,.04));border:1px solid rgba(224,178,92,.3);border-radius:22px;padding:34px}
+  .why-card .big{font-size:clamp(40px,7vw,64px);font-weight:900}
+  .why-card p{color:var(--muted);margin-top:8px}
+  @media(max-width:820px){.why{grid-template-columns:1fr}}
+
+  /* pricing */
+  .tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;align-items:start}
+  .tier{background:linear-gradient(180deg,var(--panel),var(--panel2));border:1px solid var(--line);border-radius:22px;padding:30px;position:relative}
+  .tier.feat{border-color:var(--gold);box-shadow:0 0 0 1px rgba(224,178,92,.45),0 24px 60px rgba(224,178,92,.14);transform:scale(1.03)}
+  .tier .pill{position:absolute;top:-13px;left:50%;transform:translateX(-50%);background:linear-gradient(90deg,var(--gold),var(--copper));color:#1a1206;font-size:11.5px;font-weight:800;padding:5px 14px;border-radius:8px;letter-spacing:.05em}
+  .tier h3{font-size:21px}.tier .for{color:var(--muted);font-size:13px;margin-bottom:18px}
+  .tier .price{font-size:38px;font-weight:900;letter-spacing:-.02em}
+  .tier .price small{font-size:14px;color:var(--muted);font-weight:600}
+  .tier .mo{color:var(--gold);font-size:14px;margin:6px 0 18px}
+  .tier ul{list-style:none}
+  .tier li{padding:8px 0 8px 26px;position:relative;color:var(--muted);font-size:14px}
+  .tier li::before{content:"✓";position:absolute;left:0;top:8px;color:var(--gold);font-weight:900}
+  .tier .pick{display:block;text-align:center;margin-top:22px;padding:12px;border-radius:11px;font-weight:800;text-decoration:none;transition:.15s}
+  .tier .pick.solid{background:linear-gradient(90deg,var(--gold),var(--copper));color:#1a1206}
+  .tier .pick.line{border:1px solid var(--line);color:var(--txt)}
+  .tier .pick:hover{filter:brightness(1.08)}
+  @media(max-width:820px){.tiers{grid-template-columns:1fr}.tier.feat{transform:none}}
+
+  /* alacarte */
+  .ala{display:grid;grid-template-columns:repeat(2,1fr);gap:10px 30px;max-width:880px;margin:30px auto 0}
+  .ala .row{display:flex;justify-content:space-between;gap:14px;padding:12px 0;border-bottom:1px solid var(--line);font-size:14.5px}
+  .ala .row span{color:var(--muted)}.ala .row b{color:var(--gold);white-space:nowrap}
+  @media(max-width:680px){.ala{grid-template-columns:1fr}}
+
+  /* process */
+  .steps{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;counter-reset:s}
+  .step{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px}
+  .step::before{counter-increment:s;content:"0" counter(s);font-weight:900;font-size:24px;color:var(--gold);opacity:.6}
+  .step h4{font-size:15px;margin:8px 0 4px}.step p{color:var(--muted);font-size:13px}
+  @media(max-width:900px){.steps{grid-template-columns:repeat(2,1fr)}}
+
+  /* final cta */
+  .final{text-align:center;background:radial-gradient(600px 300px at 50% 0,rgba(224,178,92,.15),transparent 60%);border:1px solid var(--line);border-radius:28px;padding:clamp(40px,7vw,72px) 28px;margin-bottom:30px}
+  .final h2{margin-bottom:14px}
+  .final p{color:var(--muted);max-width:560px;margin:0 auto 28px;font-size:17px}
+  .contact{display:flex;gap:24px;justify-content:center;flex-wrap:wrap;margin-top:26px;color:var(--muted);font-size:14px}
+  .contact b{color:var(--txt)}
+
+  footer{border-top:1px solid var(--line);padding:30px 0;color:var(--dim);font-size:13px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <div class="logo"><div class="mark">W</div><b>WORK OFFICIAL <span class="gold">LLC</span></b></div>
+    <nav class="navlinks">
+      <a href="#services">Services</a>
+      <a href="#work">Work</a>
+      <a href="#why">Why us</a>
+      <a href="#pricing">Pricing</a>
+    </nav>
+    <a href="#contact" class="cta-btn">Book a call</a>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap">
+    <span class="kicker">AI-Powered Creative &amp; Automation Studio</span>
+    <h1>We build brands that move<br>at the speed of <span class="gold">AI</span>.</h1>
+    <p class="lede">Websites, films, music, content, and custom AI systems — delivered with agency-grade quality at a pace traditional studios can't match. One team. One stack. Everything you need to launch and scale.</p>
+    <div class="hero-cta">
+      <a href="#pricing" class="big-cta">See packages &amp; pricing</a>
+      <a href="#work" class="ghost">View our work →</a>
+    </div>
+    <div class="trust">
+      <div><b>32+</b>projects delivered</div>
+      <div><b>5</b>service lines</div>
+      <div><b>7</b>platforms connected</div>
+      <div><b>AI</b>at the core</div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="wrap">
+    <div class="eyebrow">What we do</div>
+    <h2>Five studios under one roof</h2>
+    <p class="sec-lede">Most clients need more than one thing. We're built to deliver across the whole journey — strategy, build, launch, and ongoing growth.</p>
+    <div class="svc">
+      <div class="scard"><div class="ic">🌐</div><h3>Web &amp; Digital</h3><p>High-end, fully-embedded websites, landing pages, and interactive pitch decks designed to convert.</p></div>
+      <div class="scard"><div class="ic">🎬</div><h3>Film &amp; Video</h3><p>Development to delivery: script breakdowns, shot lists, VFX tracking, previs, and final QC.</p></div>
+      <div class="scard"><div class="ic">🎵</div><h3>Music &amp; Release</h3><p>Music video treatments, album/EP packaging, artwork, and 30-day release rollouts.</p></div>
+      <div class="scard"><div class="ic">📈</div><h3>Content &amp; Marketing</h3><p>Content calendars, repurposing, YouTube plans, and automated WordPress publishing.</p></div>
+      <div class="scard"><div class="ic">🤖</div><h3>AI Systems</h3><p>We set up your business with the same AI engine we run — memory, automation, and custom agents.</p></div>
+      <div class="scard"><div class="ic">🧠</div><h3>Knowledge Bases</h3><p>Turn your documents into a searchable AI "brain" your whole team can query instantly.</p></div>
+      <div class="scard"><div class="ic">👁️</div><h3>Video Intelligence</h3><p><b style="color:var(--gold)">New.</b> AI video analysis — timestamped insights, pacing, and editorial reports.</p></div>
+      <div class="scard"><div class="ic">⚙️</div><h3>Apps &amp; Tools</h3><p>Custom desktop &amp; web apps — command centers, dashboards, and generative AI tools.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- WORK -->
+<section id="work" class="sec-alt">
+  <div class="wrap">
+    <div class="eyebrow">Selected work</div>
+    <h2>Live, interactive previews</h2>
+    <p class="sec-lede">These aren't screenshots — they're the real, working builds running right here. <b style="color:var(--gold)">Click any preview</b> to explore it full-screen.</p>
+
+    <div class="previews">
+      <div class="pv" onclick="openPv('assets/previews/borngifted.html','BORN GIFTED — Echoes of Us')">
+        <div class="frame"><iframe src="assets/previews/borngifted.html" loading="lazy" scrolling="no" title="BORN GIFTED — Echoes of Us" tabindex="-1"></iframe><div class="scrim"></div><span class="live">★ FEATURED</span></div>
+        <div class="pmeta"><div><div class="cat">Music Site · Artist Brand</div><h4>BORN GIFTED — Echoes of Us</h4></div><span class="launch">Explore ↗</span></div>
+      </div>
+      <div class="pv" onclick="openPv('assets/previews/digital-noir.html','Digital Noir — NFT / Web3 Collection')">
+        <div class="frame"><iframe src="assets/previews/digital-noir.html" loading="lazy" scrolling="no" title="Digital Noir Collection" tabindex="-1"></iframe><div class="scrim"></div><span class="live">● LIVE</span></div>
+        <div class="pmeta"><div><div class="cat">NFT · Web3 · Portfolio</div><h4>Digital Noir — The Goodagains</h4></div><span class="launch">Explore ↗</span></div>
+      </div>
+      <div class="pv" onclick="openPv('assets/previews/personal-site.html','Work Official — Principal Product Engineer')">
+        <div class="frame"><iframe src="assets/previews/personal-site.html" loading="lazy" scrolling="no" title="Personal Engineering Site" tabindex="-1"></iframe><div class="scrim"></div><span class="live">● LIVE</span></div>
+        <div class="pmeta"><div><div class="cat">Website · Personal Brand</div><h4>Creative DAO Portal Site</h4></div><span class="launch">Explore ↗</span></div>
+      </div>
+      <div class="pv" onclick="openPv('assets/previews/acai.html','ACAI — Brand Website')">
+        <div class="frame"><iframe src="assets/previews/acai.html" loading="lazy" scrolling="no" title="ACAI Main Site" tabindex="-1"></iframe><div class="scrim"></div><span class="live">● LIVE</span></div>
+        <div class="pmeta"><div><div class="cat">Website · Brand</div><h4>ACAI Main Site</h4></div><span class="launch">Explore ↗</span></div>
+      </div>
+      <div class="pv" onclick="openPv('assets/previews/the-exchange.html','The Exchange — Film Pitch')">
+        <div class="frame"><iframe src="assets/previews/the-exchange.html" loading="lazy" scrolling="no" title="The Exchange" tabindex="-1"></iframe><div class="scrim"></div><span class="live">● LIVE</span></div>
+        <div class="pmeta"><div><div class="cat">Film · Pitch</div><h4>The Exchange</h4></div><span class="launch">Explore ↗</span></div>
+      </div>
+      <div class="pv" onclick="openPv('assets/previews/glimmer.html','Glimmer &amp; 13th Night — Previs')">
+        <div class="frame"><iframe src="assets/previews/glimmer.html" loading="lazy" scrolling="no" title="Glimmer Previs" tabindex="-1"></iframe><div class="scrim"></div><span class="live">● LIVE</span></div>
+        <div class="pmeta"><div><div class="cat">Series · Previs</div><h4>Glimmer &amp; 13th Night</h4></div><span class="launch">Explore ↗</span></div>
+      </div>
+      <div class="pv" onclick="openPv('assets/previews/mokipops/index.html','MOKIPOPS — Product Pitch')">
+        <div class="frame"><iframe src="assets/previews/mokipops/index.html" loading="lazy" scrolling="no" title="MOKIPOPS" tabindex="-1"></iframe><div class="scrim"></div><span class="live">● LIVE</span></div>
+        <div class="pmeta"><div><div class="cat">Pitch Deck</div><h4>MOKIPOPS</h4></div><span class="launch">Explore ↗</span></div>
+      </div>
+    </div>
+
+    <h3 style="text-align:center;color:var(--muted);font-weight:700;font-size:14px;letter-spacing:.12em;text-transform:uppercase;margin:54px 0 22px">Live on the web</h3>
+    <div class="previews">
+      <a class="pv site" href="https://www.myvo.tv" target="_blank" rel="noopener">
+        <div class="frame"><img class="shot" src="assets/previews/sites/myvo.jpg" loading="lazy" alt="MYVO.tv"><div class="scrim"></div><span class="live web">● LIVE SITE</span></div>
+        <div class="pmeta"><div><div class="cat">Live Site · Streaming Platform</div><h4>MYVO.tv</h4></div><span class="launch">Visit ↗</span></div>
+      </a>
+    </div>
+
+    <h3 style="text-align:center;color:var(--muted);font-weight:700;font-size:14px;letter-spacing:.12em;text-transform:uppercase;margin:54px 0 22px">More from the studio</h3>
+    <div class="previews">
+      <div class="pv" onclick="openPv('assets/previews/prefect-halo/pitch/index.html','The Prefect Halo — Studio Pitch')">
+        <div class="frame"><iframe src="assets/previews/prefect-halo/pitch/index.html" loading="lazy" scrolling="no" title="The Prefect Halo" tabindex="-1"></iframe><div class="scrim"></div><span class="live">● LIVE</span></div>
+        <div class="pmeta"><div><div class="cat">Film · Studio Pitch</div><h4>The Prefect Halo</h4></div><span class="launch">Explore ↗</span></div>
+      </div>
+      <div class="pv" onclick="openPv('assets/previews/d2u-ai-hub.html','D2U AI Hub — Command Center')">
+        <div class="frame"><iframe src="assets/previews/d2u-ai-hub.html" loading="lazy" scrolling="no" title="D2U AI Hub" tabindex="-1"></iframe><div class="scrim"></div><span class="live">● LIVE</span></div>
+        <div class="pmeta"><div><div class="cat">App · AI Tool</div><h4>D2U AI Hub</h4></div><span class="launch">Explore ↗</span></div>
+      </div>
+      <div class="pv" onclick="openPv('assets/previews/digi2u.html','Digi2U — Website')">
+        <div class="frame"><iframe src="assets/previews/digi2u.html" loading="lazy" scrolling="no" title="Digi2U" tabindex="-1"></iframe><div class="scrim"></div><span class="live">● LIVE</span></div>
+        <div class="pmeta"><div><div class="cat">Website · Nonprofit</div><h4>Digi2U.org</h4></div><span class="launch">Explore ↗</span></div>
+      </div>
+      <div class="pv" onclick="openPv('assets/previews/crowe/index.html','MR. CROWE — Documentary')">
+        <div class="frame"><iframe src="assets/previews/crowe/index.html" loading="lazy" scrolling="no" title="MR. CROWE Documentary" tabindex="-1"></iframe><div class="scrim"></div><span class="live">▶ FILM</span></div>
+        <div class="pmeta"><div><div class="cat">Documentary · Screening</div><h4>MR. CROWE</h4></div><span class="launch">Watch ↗</span></div>
+      </div>
+    </div>
+    <p style="text-align:center;color:var(--dim);font-size:13.5px;margin-top:22px">Also in the catalog: <span style="color:var(--muted)">BornGifted Albums 1–7 · Tax Max</span> — full case studies available on request.</p>
+  </div>
+</section>
+
+<!-- WHY -->
+<section id="why">
+  <div class="wrap">
+    <div class="why">
+      <div>
+        <div class="eyebrow" style="text-align:left">The difference</div>
+        <h2 style="text-align:left">Why brands choose Work Official</h2>
+        <p style="color:var(--muted)">We run a proprietary AI production stack — five plugins, an 80-skill workflow framework, and seven connected platforms. It means faster turnarounds, fewer errors, and a team that remembers your brand every time.</p>
+        <ul>
+          <li><div class="ci">⚡</div><div><h4>Speed without the drop in quality</h4><span>Parallel AI agents + automated QC ship agency work in a fraction of the time.</span></div></li>
+          <li><div class="ci">🧠</div><div><h4>We remember your brand</h4><span>Persistent memory means no re-briefing — every project picks up where the last left off.</span></div></li>
+          <li><div class="ci">🎯</div><div><h4>One partner, every deliverable</h4><span>Web, film, music, content &amp; AI — no juggling five vendors.</span></div></li>
+          <li><div class="ci">🔌</div><div><h4>We work inside your tools</h4><span>WordPress, Google Workspace, Notion &amp; more — connected, not copy-pasted.</span></div></li>
+        </ul>
+      </div>
+      <div class="why-card">
+        <div class="big gold">10×</div>
+        <p>Our AI stack lets a lean team deliver the output of a full agency — so you get senior-level work at a rate that makes sense for growing brands.</p>
+        <div style="margin-top:24px;display:grid;grid-template-columns:1fr 1fr;gap:16px">
+          <div><div style="font-size:26px;font-weight:900">32+</div><div style="color:var(--muted);font-size:13px">projects shipped</div></div>
+          <div><div style="font-size:26px;font-weight:900">80+</div><div style="color:var(--muted);font-size:13px">AI skills on tap</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section id="pricing" class="sec-alt">
+  <div class="wrap">
+    <div class="eyebrow">Packages</div>
+    <h2>Pricing that scales with you</h2>
+    <p class="sec-lede">Start with a package or build à la carte. Every engagement includes our AI stack working behind the scenes.</p>
+    <div class="tiers">
+      <div class="tier">
+        <h3>AI Foundation</h3>
+        <div class="for">Solo founders &amp; small businesses</div>
+        <div class="price">$1,500 <small>setup</small></div>
+        <div class="mo">+ $500/mo</div>
+        <ul>
+          <li>AI environment setup</li>
+          <li>1 website or landing page</li>
+          <li>Core automation + memory</li>
+          <li>1 connected platform</li>
+          <li>Email support</li>
+        </ul>
+        <a href="#contact" class="pick line">Get started</a>
+      </div>
+      <div class="tier feat">
+        <span class="pill">Most popular</span>
+        <h3>AI Studio</h3>
+        <div class="for">Brands, creators &amp; growing teams</div>
+        <div class="price">$4,500 <small>setup</small></div>
+        <div class="mo">+ $1,500/mo</div>
+        <ul>
+          <li>Everything in Foundation</li>
+          <li>Website + content system</li>
+          <li>Custom AI skills for your niche</li>
+          <li>3 platforms + automation</li>
+          <li>AI media generation included</li>
+          <li>Priority support</li>
+        </ul>
+        <a href="#contact" class="pick solid">Book a call</a>
+      </div>
+      <div class="tier">
+        <h3>Command Center</h3>
+        <div class="for">Agencies &amp; established teams</div>
+        <div class="price">$12,000+ <small>setup</small></div>
+        <div class="mo">+ $3,500/mo</div>
+        <ul>
+          <li>Everything in Studio</li>
+          <li>Custom app / dashboard build</li>
+          <li>AI knowledge base for your team</li>
+          <li>Multi-seat + training &amp; SOPs</li>
+          <li>Dedicated lead + SLA</li>
+        </ul>
+        <a href="#contact" class="pick line">Talk to us</a>
+      </div>
+    </div>
+
+    <div class="eyebrow" style="margin-top:60px">À la carte</div>
+    <h2 style="font-size:clamp(22px,4vw,32px)">Need just one thing?</h2>
+    <div class="ala">
+      <div class="row"><span>High-end embedded website</span><b>from $2,500</b></div>
+      <div class="row"><span>Landing page</span><b>from $900</b></div>
+      <div class="row"><span>Interactive pitch deck (HTML)</span><b>from $1,200</b></div>
+      <div class="row"><span>AI / Claude setup &amp; consulting</span><b>$1,200/day</b></div>
+      <div class="row"><span>Film/TV script breakdown</span><b>from $750</b></div>
+      <div class="row"><span>Shot list / VFX tracker</span><b>from $600</b></div>
+      <div class="row"><span>Music video treatment</span><b>from $1,200</b></div>
+      <div class="row"><span>Music release rollout (30-day)</span><b>from $850</b></div>
+      <div class="row"><span>Content calendar (30-day)</span><b>from $600</b></div>
+      <div class="row"><span>Content repurpose pack</span><b>from $450</b></div>
+      <div class="row"><span>YouTube video plan</span><b>from $350</b></div>
+      <div class="row"><span>AI video analysis report</span><b>from $250</b></div>
+      <div class="row"><span>AI media generation</span><b>from $400</b></div>
+      <div class="row"><span>WordPress management + autoblog</span><b>from $500/mo</b></div>
+      <div class="row"><span>AI knowledge base setup</span><b>from $1,500</b></div>
+      <div class="row"><span>Producer report / delivery QC</span><b>from $400</b></div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section id="process">
+  <div class="wrap">
+    <div class="eyebrow">How it works</div>
+    <h2>From idea to delivery</h2>
+    <p class="sec-lede">A clear, repeatable process — you always know what's happening and what's next.</p>
+    <div class="steps">
+      <div class="step"><h4>Discover</h4><p>We scope your goals into a clear brief before anything is built.</p></div>
+      <div class="step"><h4>Plan</h4><p>A phased plan with checkpoints — no surprises, no scope creep.</p></div>
+      <div class="step"><h4>Build</h4><p>Our AI stack builds fast while our team directs quality.</p></div>
+      <div class="step"><h4>Review</h4><p>Every deliverable is QC'd before it reaches you.</p></div>
+      <div class="step"><h4>Deliver &amp; grow</h4><p>You get packaged assets + an optional retainer to keep scaling.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section id="contact">
+  <div class="wrap">
+    <div class="final">
+      <div class="eyebrow">Let's build</div>
+      <h2>Ready to move at the speed of AI?</h2>
+      <p>Tell us what you're launching. We'll come back with a plan and a quote — usually within 48 hours.</p>
+      <a href="mailto:digi2uai@gmail.com?subject=Project%20Inquiry%20—%20Work%20Official%20LLC" class="big-cta">Start your project →</a>
+      <div class="contact">
+        <div>📧 <b>digi2uai@gmail.com</b></div>
+        <div>🏢 <b>Work Official LLC</b></div>
+        <div>🎬 <b>Levl Studio</b> · 🌐 <b>Digi2U</b> · 🎵 <b>BornGifted</b></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;width:100%">
+    <span>© 2026 Work Official LLC — AI-Powered Creative &amp; Automation Studio</span>
+    <span>Built with our own AI stack.</span>
+  </div>
+</footer>
+
+<!-- INTERACTIVE PREVIEW STYLES -->
+<style>
+  .previews{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .previews .pv:first-child{grid-column:span 2}
+  .pv{background:linear-gradient(180deg,var(--panel),var(--panel2));border:1px solid var(--line);border-radius:18px;overflow:hidden;cursor:pointer;transition:.2s}
+  .pv:hover{transform:translateY(-4px);border-color:var(--gold);box-shadow:0 24px 50px rgba(0,0,0,.45)}
+  .frame{position:relative;width:100%;height:260px;overflow:hidden;background:#0c0f14;border-bottom:1px solid var(--line)}
+  .frame iframe{border:0;transform-origin:top left;pointer-events:none;background:#fff}
+  .frame .shot{width:100%;height:100%;object-fit:cover;object-position:top center;display:block;background:#0c0f14}
+  a.pv.site{display:block;color:inherit;text-decoration:none}
+  .frame .live.web{color:#5b9cff;border-color:rgba(91,156,255,.4)}
+  .frame .scrim{position:absolute;inset:0;background:linear-gradient(180deg,transparent 60%,rgba(7,8,9,.35));pointer-events:none}
+  .pv:hover .frame .scrim{background:linear-gradient(180deg,rgba(224,178,92,.04),rgba(7,8,9,.2))}
+  .frame .live{position:absolute;top:12px;left:12px;font-size:10.5px;font-weight:800;letter-spacing:.1em;color:#46c46b;background:rgba(7,8,9,.6);border:1px solid rgba(70,196,107,.35);padding:4px 9px;border-radius:7px;backdrop-filter:blur(4px)}
+  .pmeta{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 18px}
+  .pmeta .cat{font-size:11px;letter-spacing:.1em;text-transform:uppercase;font-weight:800;color:var(--gold)}
+  .pmeta h4{font-size:17px;margin-top:3px}
+  .pmeta .launch{font-size:13px;font-weight:800;color:#1a1206;background:linear-gradient(90deg,var(--gold),var(--copper));padding:7px 13px;border-radius:9px;white-space:nowrap}
+  @media(max-width:900px){.previews{grid-template-columns:repeat(2,1fr)}.previews .pv:first-child{grid-column:span 2}}
+  @media(max-width:560px){.previews{grid-template-columns:1fr}.previews .pv:first-child{grid-column:span 1}.frame{height:220px}}
+
+  .modal{position:fixed;inset:0;z-index:100;background:rgba(5,6,7,.86);backdrop-filter:blur(8px);display:none;flex-direction:column;padding:clamp(10px,2vw,26px)}
+  .modal.open{display:flex}
+  .modal-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 4px 14px;color:var(--txt)}
+  .modal-bar #pvTitle{font-weight:800;font-size:clamp(15px,2.4vw,20px)}
+  .modal-bar .grp{display:flex;gap:10px}
+  .mbtn{font-size:13.5px;font-weight:800;padding:9px 15px;border-radius:10px;text-decoration:none;cursor:pointer;border:1px solid var(--line);color:var(--txt);background:var(--panel)}
+  .mbtn.solid{background:linear-gradient(90deg,var(--gold),var(--copper));color:#1a1206;border:0}
+  .mbtn:hover{filter:brightness(1.08)}
+  .modal .stage{flex:1;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#fff;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+  .modal .stage iframe{width:100%;height:100%;border:0;display:block}
+</style>
+
+<!-- FULL-SCREEN PREVIEW MODAL -->
+<div class="modal" id="pvModal" onclick="if(event.target===this)closePv()">
+  <div class="modal-bar">
+    <span id="pvTitle"></span>
+    <div class="grp">
+      <a id="pvOpen" class="mbtn" target="_blank" rel="noopener">Open in new tab ↗</a>
+      <button class="mbtn solid" onclick="closePv()">✕ Close</button>
+    </div>
+  </div>
+  <div class="stage"><iframe id="pvFrame" title="Interactive preview"></iframe></div>
+</div>
+
+<script>
+  // Fit each thumbnail: render the build at desktop width, scale to fill its frame.
+  var BASE_W = 1280;
+  function fitThumbs(){
+    document.querySelectorAll('.frame').forEach(function(f){
+      var ifr = f.querySelector('iframe'); if(!ifr) return;
+      var w = f.clientWidth, h = f.clientHeight, s = w / BASE_W;
+      ifr.style.width = BASE_W + 'px';
+      ifr.style.height = (h / s) + 'px';
+      ifr.style.transform = 'scale(' + s + ')';
+    });
+  }
+  window.addEventListener('load', fitThumbs);
+  window.addEventListener('resize', fitThumbs);
+  setTimeout(fitThumbs, 300); // re-fit after lazy frames settle
+
+  // Modal controls
+  var modal = document.getElementById('pvModal'),
+      pvFrame = document.getElementById('pvFrame'),
+      pvTitle = document.getElementById('pvTitle'),
+      pvOpen = document.getElementById('pvOpen');
+  function openPv(src, title){
+    pvFrame.src = src;
+    pvTitle.innerHTML = title;
+    pvOpen.href = src;
+    modal.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closePv(){
+    modal.classList.remove('open');
+    pvFrame.src = 'about:blank';
+    document.body.style.overflow = '';
+  }
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape') closePv(); });
+</script>
+</body>
+</html>

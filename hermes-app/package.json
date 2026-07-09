@@ -1,0 +1,21 @@
+{
+  "name": "hermes-agent-os",
+  "version": "1.0.0",
+  "description": "HERMES — Agent Operating System (Work Official)",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --mac"
+  },
+  "devDependencies": {
+    "electron": "^33.2.0",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.workofficial.hermes",
+    "productName": "HERMES",
+    "directories": { "output": "release" },
+    "mac": { "category": "public.app-category.productivity", "target": "dmg" },
+    "extraResources": [ { "from": "..", "to": "app-files", "filter": ["**/*.html", "assets/**"] } ]
+  }
+}
